@@ -8,17 +8,20 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://sanskar10100.dev/blog/android-dev-summit-2026/" />
     <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
-    <meta name="description" content="Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…" />
+    <meta name="description" content="Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates." />
     <meta property="og:title" content="Android Dev Summit 2026" />
-    <meta property="og:description" content="Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…" />
+    <meta property="og:description" content="Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/android-dev-summit-2026/" />
-    <meta property="og:image" content="https://sanskar10100.dev/favicon.png" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/android-dev-summit-2026.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="2026-11-04T00:00:00Z" />
     <meta property="article:modified_time" content="2026-11-04T00:00:00Z" />
     <meta property="article:author" content="Sanskar Agrawal" />
-    <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android Dev Summit 2026","description":"Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…","url":"https://sanskar10100.dev/blog/android-dev-summit-2026/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/android-dev-summit-2026/"},"datePublished":"2026-11-04T00:00:00Z","dateModified":"2026-11-04T00:00:00Z","wordCount":187,"image":"https://sanskar10100.dev/favicon.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Android Dev Summit 2026","item":"https://sanskar10100.dev/blog/android-dev-summit-2026/"}]}]</script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/android-dev-summit-2026.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android Dev Summit 2026","description":"Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates.","url":"https://sanskar10100.dev/blog/android-dev-summit-2026/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/android-dev-summit-2026/"},"datePublished":"2026-11-04T00:00:00Z","dateModified":"2026-11-04T00:00:00Z","wordCount":187,"keywords":"android, ai","image":"https://sanskar10100.dev/blog/assets/og/android-dev-summit-2026.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Android Dev Summit 2026","item":"https://sanskar10100.dev/blog/android-dev-summit-2026/"}]}]</script>
     <style>
         :root {
             color-scheme: light dark;
@@ -82,6 +85,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -89,6 +93,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -108,7 +148,13 @@
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -134,8 +180,29 @@
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -148,6 +215,7 @@
     <article>
         <h1>Android Dev Summit 2026</h1>
         <p class="post-meta"><time datetime="2026-11-04">4 November 2026</time> &middot; 1 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=android">#android</a> <a class="tag-pill" href="/blog/?tag=ai">#ai</a></p>
         
         
         <p>Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy.</p>
@@ -161,6 +229,10 @@
 <p>Still sifting through everything, I'm sure there's a lot more to unpack. Full playlist here: <a href="https://www.youtube.com/playlist?list=PLQZJH-fZcZcc" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLQZJH-fZcZcc</a></p>
     </article>
     <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/a-note-on-context-windows/">A note on Context Windows</a></div>
+        <div class="post-nav-next"></div>
+    </nav>
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/android-dev-summit-2026/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
     </footer>

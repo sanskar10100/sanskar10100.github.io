@@ -3,7 +3,8 @@ title: "To CP or not to CP"
 slug: "to-cp-or-not-to-cp"
 date: "2021-11-14"
 updated: "2021-11-14"
-description: "My very personal take on whether CP is important to your career"
+description: "A personal take on whether competitive programming is necessary for a software engineering career."
+tags: ["career"]
 ---
 
 Before we start, I'd like to clarify where I'm coming from. I like Nikola Tesla, Guido van Rossum and Steve Wozniak. Money is important, but it's not as important as doing good engineering.

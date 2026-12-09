@@ -8,17 +8,20 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://sanskar10100.dev/blog/a-note-on-context-windows/" />
     <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
-    <meta name="description" content="In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…" />
+    <meta name="description" content="Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions." />
     <meta property="og:title" content="A note on Context Windows" />
-    <meta property="og:description" content="In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…" />
+    <meta property="og:description" content="Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/a-note-on-context-windows/" />
-    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/a-note-on-context-windows/cover-55a23d6b.png" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/a-note-on-context-windows.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="2026-07-03T00:00:00Z" />
     <meta property="article:modified_time" content="2026-07-03T00:00:00Z" />
     <meta property="article:author" content="Sanskar Agrawal" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"A note on Context Windows","description":"In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…","url":"https://sanskar10100.dev/blog/a-note-on-context-windows/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/a-note-on-context-windows/"},"datePublished":"2026-07-03T00:00:00Z","dateModified":"2026-07-03T00:00:00Z","wordCount":251,"image":"https://sanskar10100.dev/blog/assets/a-note-on-context-windows/cover-55a23d6b.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"A note on Context Windows","item":"https://sanskar10100.dev/blog/a-note-on-context-windows/"}]}]</script>
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/a-note-on-context-windows.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"A note on Context Windows","description":"Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions.","url":"https://sanskar10100.dev/blog/a-note-on-context-windows/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/a-note-on-context-windows/"},"datePublished":"2026-07-03T00:00:00Z","dateModified":"2026-07-03T00:00:00Z","wordCount":251,"keywords":"ai, tooling","image":"https://sanskar10100.dev/blog/assets/og/a-note-on-context-windows.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"A note on Context Windows","item":"https://sanskar10100.dev/blog/a-note-on-context-windows/"}]}]</script>
     <style>
         :root {
             color-scheme: light dark;
@@ -82,6 +85,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -89,6 +93,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -108,7 +148,13 @@
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -134,8 +180,29 @@
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -148,6 +215,7 @@
     <article>
         <h1>A note on Context Windows</h1>
         <p class="post-meta"><time datetime="2026-07-03">3 July 2026</time> &middot; 1 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=ai">#ai</a> <a class="tag-pill" href="/blog/?tag=tooling">#tooling</a></p>
         <figure><img src="/blog/assets/a-note-on-context-windows/cover-55a23d6b.png" alt="A note on Context Windows" /></figure>
         
         <p>In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in, but they compact too late. Opus 4.8 has a million token context window, but retrieval quality falls off after about 200k. Opus 4.7 was actually a huge regression in this, 4.8 has a lower drop off. The bigger effect though is the cost. This comes directly from the horse's mouth, longer context == more cost.</p>
@@ -168,6 +236,10 @@
 <figure><img src="/blog/assets/a-note-on-context-windows/img-3-ed6cf856.png" alt="" loading="lazy" /></figure>
     </article>
     <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/">Drawing Custom Alerts on Top of Bottom Sheets in Jetpack Compose</a></div>
+        <div class="post-nav-next"><span class="post-nav-label">Newer &rarr;</span><a href="/blog/android-dev-summit-2026/">Android Dev Summit 2026</a></div>
+    </nav>
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/a-note-on-context-windows/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
     </footer>

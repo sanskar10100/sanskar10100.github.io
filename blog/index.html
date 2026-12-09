@@ -13,8 +13,11 @@
     <meta property="og:description" content="Articles on Android, Kotlin, Jetpack Compose, and software engineering by Sanskar Agrawal." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/" />
-    <meta property="og:image" content="https://sanskar10100.dev/favicon.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/blog-index.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/blog-index.png" />
     <style>
         :root {
             color-scheme: light dark;
@@ -78,6 +81,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -85,6 +89,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -115,13 +155,38 @@
             width: 100%;
             box-sizing: border-box;
             padding: 8px 12px;
-            margin: 8px 0 24px 0;
+            margin: 8px 0 12px 0;
             font: inherit;
             font-size: 0.95rem;
             border-radius: 6px;
             border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
             background: transparent;
             color: inherit;
+        }
+        .tag-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 24px 0;
+        }
+        .tag-btn {
+            font: inherit;
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            opacity: 0.78;
+        }
+        .tag-btn:hover {
+            opacity: 1;
+        }
+        .tag-btn.active {
+            opacity: 1;
+            font-weight: 600;
+            background: color-mix(in srgb, currentColor 12%, transparent);
         }
         .post-item {
             margin-bottom: 24px;
@@ -141,6 +206,12 @@
             opacity: 0.85;
             margin: 0;
         }
+        .item-tags {
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
         #empty {
             display: none;
             opacity: 0.7;
@@ -155,102 +226,130 @@
         <h1>Blog</h1>
         <a class="rss-link" href="/blog/feed.xml">RSS</a>
     </div>
-    <input type="search" id="search" placeholder="Search articles..." aria-label="Search articles" />
+    <input type="search" id="search" placeholder="Search articles by title, topic, or tag..." aria-label="Search articles" />
+    <div class="tag-bar" role="group" aria-label="Filter by tag">
+        <button type="button" class="tag-btn active" data-tag="">All (19)</button>
+        <button type="button" class="tag-btn" data-tag="android">#android (12)</button>
+        <button type="button" class="tag-btn" data-tag="ai">#ai (7)</button>
+        <button type="button" class="tag-btn" data-tag="kotlin">#kotlin (6)</button>
+        <button type="button" class="tag-btn" data-tag="tooling">#tooling (5)</button>
+        <button type="button" class="tag-btn" data-tag="career">#career (2)</button>
+        <button type="button" class="tag-btn" data-tag="compose">#compose (2)</button>
+    </div>
     <div id="posts">
-    <div class="post-item" data-search="android dev summit 2026 android dev summit 2026 wrapped up last week. some pretty interesting announcements, the team has obviously been busy. standouts for me: still sifting…   2026-11-04">
+    <div class="post-item" data-search="android dev summit 2026 standout announcements from android dev summit 2026: a2ui, android mcp, new graphics backdrop apis, and android cli updates. android ai  2026-11-04" data-tags="android,ai">
         <div class="post-date"><time datetime="2026-11-04">4 November 2026</time></div>
         <div class="post-title"><a href="/blog/android-dev-summit-2026/">Android Dev Summit 2026</a></div>
-        <p class="post-desc">Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…</p>
+        <p class="post-desc">Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#ai</span></div>
     </div>
-    <div class="post-item" data-search="a note on context windows in long agent conversations, developers often lose track of how much context has been used. tools like claude code or codex have auto-compaction built in…   2026-07-03">
+    <div class="post-item" data-search="a note on context windows practical habits for keeping llm context windows lean, accurate, and cost-effective in long coding agent sessions. ai tooling  2026-07-03" data-tags="ai,tooling">
         <div class="post-date"><time datetime="2026-07-03">3 July 2026</time></div>
         <div class="post-title"><a href="/blog/a-note-on-context-windows/">A note on Context Windows</a></div>
-        <p class="post-desc">In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…</p>
+        <p class="post-desc">Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions.</p>
+        <div class="item-tags"><span class="tag-pill">#ai</span> <span class="tag-pill">#tooling</span></div>
     </div>
-    <div class="post-item" data-search="drawing custom alerts on top of bottom sheets in jetpack compose bottom sheets have become ubiquitous in mobile design across android and ios. if you’re using jetpack compose, you’ll likely implement them using either…   2024-10-08">
+    <div class="post-item" data-search="drawing custom alerts on top of bottom sheets in jetpack compose how to render custom global alerts and snackbars above material 3 modalbottomsheet in jetpack compose without z-order glitches. android compose kotlin  2024-10-08" data-tags="android,compose,kotlin">
         <div class="post-date"><time datetime="2024-10-08">8 October 2024</time></div>
         <div class="post-title"><a href="/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/">Drawing Custom Alerts on Top of Bottom Sheets in Jetpack Compose</a></div>
-        <p class="post-desc">Bottom Sheets have become ubiquitous in Mobile design across Android and iOS. If you’re using Jetpack Compose, you’ll likely implement them using either…</p>
+        <p class="post-desc">How to render custom global alerts and snackbars above Material 3 ModalBottomSheet in Jetpack Compose without z-order glitches.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#compose</span> <span class="tag-pill">#kotlin</span></div>
     </div>
-    <div class="post-item" data-search="gemini: a guide to google’s free ai llm offering in 2024 we've got you covered on everything you need to know about google gemini - google's largest and most capable ai model yet, in this blog post.  roro 2024-06-25">
+    <div class="post-item" data-search="gemini: a guide to google’s free ai llm offering in 2024 we've got you covered on everything you need to know about google gemini - google's largest and most capable ai model yet, in this blog post. ai roro 2024-06-25" data-tags="ai">
         <div class="post-date"><time datetime="2024-06-25">25 June 2024</time> &middot; Roro &#8599;</div>
         <div class="post-title"><a href="https://roro.io/blog/gemini-a-guide-to-googles-free-ai-llm-offering-in-2024" target="_blank" rel="noopener">Gemini: A guide to Google’s free AI LLM offering in 2024</a></div>
         <p class="post-desc">We've got you covered on everything you need to know about Google Gemini - Google's largest and most capable AI model yet, in this blog post.</p>
+        <div class="item-tags"><span class="tag-pill">#ai</span></div>
     </div>
-    <div class="post-item" data-search="google i/o 2024: the future of ai is private (and local) discover the latest updates and advancements in ai at google i/o 2024, with a focus on what's new for developers. stay informed about the future of technology and innovation.  roro 2024-05-21">
+    <div class="post-item" data-search="google i/o 2024: the future of ai is private (and local) discover the latest updates and advancements in ai at google i/o 2024, with a focus on what's new for developers. stay informed about the future of technology and innovation. ai android roro 2024-05-21" data-tags="ai,android">
         <div class="post-date"><time datetime="2024-05-21">21 May 2024</time> &middot; Roro &#8599;</div>
         <div class="post-title"><a href="https://roro.io/blog/google-io-2024-the-future-of-ai-is-private-and-local" target="_blank" rel="noopener">Google I/O 2024: The Future of AI is Private (and Local)</a></div>
         <p class="post-desc">Discover the latest updates and advancements in AI at Google I/O 2024, with a focus on what's new for developers. Stay informed about the future of technology and innovation.</p>
+        <div class="item-tags"><span class="tag-pill">#ai</span> <span class="tag-pill">#android</span></div>
     </div>
-    <div class="post-item" data-search="analyzing hybrid mobile app development: pure gold for early startups? learn how building hybrid mobile apps can benefit your business in 2023.  roro 2023-11-09">
+    <div class="post-item" data-search="analyzing hybrid mobile app development: pure gold for early startups? learn how building hybrid mobile apps can benefit your business in 2023. android roro 2023-11-09" data-tags="android">
         <div class="post-date"><time datetime="2023-11-09">9 November 2023</time> &middot; Roro &#8599;</div>
         <div class="post-title"><a href="https://roro.io/blog/analyzing-hybrid-mobile-app-development-pure-gold-for-early-startups" target="_blank" rel="noopener">Analyzing Hybrid Mobile App Development: Pure gold for early startups?</a></div>
         <p class="post-desc">Learn how building hybrid mobile apps can benefit your business in 2023.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span></div>
     </div>
-    <div class="post-item" data-search="automating bluetooth profile switching thanks to copilot chat a task i completed that i wouldn't have (or at least, not without putting several hours into it) without generative ai: i use an arch-based linux distro…   2023-10-09">
+    <div class="post-item" data-search="automating bluetooth profile switching thanks to copilot chat how i used github copilot chat to automate switching bluetooth headset audio profiles on arch linux. ai tooling  2023-10-09" data-tags="ai,tooling">
         <div class="post-date"><time datetime="2023-10-09">9 October 2023</time></div>
         <div class="post-title"><a href="/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/">Automating Bluetooth Profile switching thanks to Copilot Chat</a></div>
-        <p class="post-desc">A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…</p>
+        <p class="post-desc">How I used GitHub Copilot Chat to automate switching Bluetooth headset audio profiles on Arch Linux.</p>
+        <div class="item-tags"><span class="tag-pill">#ai</span> <span class="tag-pill">#tooling</span></div>
     </div>
-    <div class="post-item" data-search="github copilot x: taking developer productivity to the next level copilot x is github’s vision for the future of software development. here are some wonderful new additions that are promised to increase developer productivity manifolds.  roro 2023-06-28">
+    <div class="post-item" data-search="github copilot x: taking developer productivity to the next level copilot x is github’s vision for the future of software development. here are some wonderful new additions that are promised to increase developer productivity manifolds. ai tooling roro 2023-06-28" data-tags="ai,tooling">
         <div class="post-date"><time datetime="2023-06-28">28 June 2023</time> &middot; Roro &#8599;</div>
         <div class="post-title"><a href="https://roro.io/blog/github-copilot-x-taking-developer-productivity-to-the-next-level" target="_blank" rel="noopener">GitHub Copilot X: Taking developer productivity to the next level</a></div>
         <p class="post-desc">Copilot X is GitHub’s vision for the future of Software Development. Here are some wonderful new additions that are promised to increase developer productivity manifolds.</p>
+        <div class="item-tags"><span class="tag-pill">#ai</span> <span class="tag-pill">#tooling</span></div>
     </div>
-    <div class="post-item" data-search="a look into google's health connect health connect is a health data platform for android app developers. explore all about google's health connect here.  roro 2023-06-08">
+    <div class="post-item" data-search="a look into google's health connect health connect is a health data platform for android app developers. explore all about google's health connect here. android roro 2023-06-08" data-tags="android">
         <div class="post-date"><time datetime="2023-06-08">8 June 2023</time> &middot; Roro &#8599;</div>
         <div class="post-title"><a href="https://roro.io/blog/a-look-into-googles-health-connect" target="_blank" rel="noopener">A look into Google's Health Connect</a></div>
         <p class="post-desc">Health Connect is a health data platform for Android app developers. Explore all about Google's Health connect here.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span></div>
     </div>
-    <div class="post-item" data-search="google i/o 2023: unwrapping the dev delights - new toys, tools, and tech galore explore the announcements made at google i/o 2023  roro 2023-05-25">
+    <div class="post-item" data-search="google i/o 2023: unwrapping the dev delights - new toys, tools, and tech galore highlights of the biggest developer announcements, tools, and ai updates from google i/o 2023. android ai roro 2023-05-25" data-tags="android,ai">
         <div class="post-date"><time datetime="2023-05-25">25 May 2023</time> &middot; Roro &#8599;</div>
         <div class="post-title"><a href="https://roro.io/blog/google-io-2023-unwrapping-the-dev-delights---new-toys-tools-and-tech-galore" target="_blank" rel="noopener">Google I/O 2023: Unwrapping the Dev Delights - New Toys, Tools, and Tech Galore</a></div>
-        <p class="post-desc">Explore the announcements made at Google I/O 2023</p>
+        <p class="post-desc">Highlights of the biggest developer announcements, tools, and AI updates from Google I/O 2023.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#ai</span></div>
     </div>
-    <div class="post-item" data-search="context receivers in kotlin: an example context receivers are a new feature introduced in kotlin 1.6.20. they're useful for receiving the context from the call-site when a function is called. to…   2023-02-26">
+    <div class="post-item" data-search="context receivers in kotlin: an example a practical walkthrough of kotlin context receivers with a concrete example showing how call-site context simplifies code. kotlin android  2023-02-26" data-tags="kotlin,android">
         <div class="post-date"><time datetime="2023-02-26">26 February 2023</time></div>
         <div class="post-title"><a href="/blog/context-receivers-in-kotlin-an-example/">Context Receivers in Kotlin: An Example</a></div>
-        <p class="post-desc">Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the context from the call-site when a function is called. To…</p>
+        <p class="post-desc">A practical walkthrough of Kotlin Context Receivers with a concrete example showing how call-site context simplifies code.</p>
+        <div class="item-tags"><span class="tag-pill">#kotlin</span> <span class="tag-pill">#android</span></div>
     </div>
-    <div class="post-item" data-search="integrating google maps, places api, and reverse geocoding with jetpack compose integrating google maps into android apps has been somewhat of a tough nut to crack for developers. with the advent of jetpack compose for building native…   2023-01-08">
+    <div class="post-item" data-search="integrating google maps, places api, and reverse geocoding with jetpack compose step-by-step guide to integrating google maps, places autocomplete, and reverse geocoding in a jetpack compose android app. android compose kotlin  2023-01-08" data-tags="android,compose,kotlin">
         <div class="post-date"><time datetime="2023-01-08">8 January 2023</time></div>
         <div class="post-title"><a href="/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/">Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose</a></div>
-        <p class="post-desc">Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…</p>
+        <p class="post-desc">Step-by-step guide to integrating Google Maps, Places autocomplete, and reverse geocoding in a Jetpack Compose Android app.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#compose</span> <span class="tag-pill">#kotlin</span></div>
     </div>
-    <div class="post-item" data-search="developing for android with a local rest api server when you're building an android app, chances are that it'll be interacting with the internet in some way. more often than not, this is through the use of…   2022-12-26">
+    <div class="post-item" data-search="developing for android with a local rest api server how to connect an android emulator or physical device to a locally running rest api server using adb reverse port forwarding. android tooling  2022-12-26" data-tags="android,tooling">
         <div class="post-date"><time datetime="2022-12-26">26 December 2022</time></div>
         <div class="post-title"><a href="/blog/developing-for-android-with-a-local-rest-api-server/">Developing for Android with a local REST API server</a></div>
-        <p class="post-desc">When you're building an Android app, chances are that it'll be interacting with the internet in some way. More often than not, this is through the use of…</p>
+        <p class="post-desc">How to connect an Android emulator or physical device to a locally running REST API server using adb reverse port forwarding.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#tooling</span></div>
     </div>
-    <div class="post-item" data-search="implementing periodic notifications with workmanager an article on how i implemented daily reminders to log expenses on my app transactions, first using fcm and then workmanager.   2022-04-09">
+    <div class="post-item" data-search="implementing periodic notifications with workmanager an article on how i implemented daily reminders to log expenses on my app transactions, first using fcm and then workmanager. android kotlin  2022-04-09" data-tags="android,kotlin">
         <div class="post-date"><time datetime="2022-04-09">9 April 2022</time></div>
         <div class="post-title"><a href="/blog/implementing-periodic-notifications-with-workmanager/">Implementing Periodic Notifications with WorkManager</a></div>
         <p class="post-desc">An article on how I implemented daily reminders to log expenses on my app Transactions, first using FCM and then WorkManager.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#kotlin</span></div>
     </div>
-    <div class="post-item" data-search="querybuilder: how i wrote a runtime sql query generator for an android app i've been building an app called transactions for some time. as the name suggests, transactions offers you the capability to track your income and expenses…   2022-02-07">
+    <div class="post-item" data-search="querybuilder: how i wrote a runtime sql query generator for an android app how i built a runtime sql query generator for room in an android expense tracker app to support flexible user filtering. android kotlin  2022-02-07" data-tags="android,kotlin">
         <div class="post-date"><time datetime="2022-02-07">7 February 2022</time></div>
         <div class="post-title"><a href="/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/">QueryBuilder: How I wrote a runtime SQL query generator for an Android app</a></div>
-        <p class="post-desc">I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…</p>
+        <p class="post-desc">How I built a runtime SQL query generator for Room in an Android expense tracker app to support flexible user filtering.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#kotlin</span></div>
     </div>
-    <div class="post-item" data-search="how to get a free .tech domain, connect it to github pages and get a free ssl certificate .tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…   2021-12-31">
+    <div class="post-item" data-search="how to get a free .tech domain, connect it to github pages and get a free ssl certificate step-by-step guide to claiming a free .tech domain, wiring it to github pages, and enabling free ssl via cloudflare. tooling  2021-12-31" data-tags="tooling">
         <div class="post-date"><time datetime="2021-12-31">31 December 2021</time></div>
         <div class="post-title"><a href="/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/">How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate</a></div>
-        <p class="post-desc">.tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…</p>
+        <p class="post-desc">Step-by-step guide to claiming a free .tech domain, wiring it to GitHub Pages, and enabling free SSL via Cloudflare.</p>
+        <div class="item-tags"><span class="tag-pill">#tooling</span></div>
     </div>
-    <div class="post-item" data-search="android app shortcuts learn how to build launcher shortcuts into your android apps.   2021-12-11">
+    <div class="post-item" data-search="android app shortcuts learn how to build launcher shortcuts into your android apps. android kotlin  2021-12-11" data-tags="android,kotlin">
         <div class="post-date"><time datetime="2021-12-11">11 December 2021</time></div>
         <div class="post-title"><a href="/blog/android-app-shortcuts/">Android App Shortcuts</a></div>
         <p class="post-desc">Learn how to build launcher shortcuts into your Android apps.</p>
+        <div class="item-tags"><span class="tag-pill">#android</span> <span class="tag-pill">#kotlin</span></div>
     </div>
-    <div class="post-item" data-search="to cp or not to cp my very personal take on whether cp is important to your career   2021-11-14">
+    <div class="post-item" data-search="to cp or not to cp a personal take on whether competitive programming is necessary for a software engineering career. career  2021-11-14" data-tags="career">
         <div class="post-date"><time datetime="2021-11-14">14 November 2021</time></div>
         <div class="post-title"><a href="/blog/to-cp-or-not-to-cp/">To CP or not to CP</a></div>
-        <p class="post-desc">My very personal take on whether CP is important to your career</p>
+        <p class="post-desc">A personal take on whether competitive programming is necessary for a software engineering career.</p>
+        <div class="item-tags"><span class="tag-pill">#career</span></div>
     </div>
-    <div class="post-item" data-search="why it's completely fine to not work at a maang a look at why i think not working at maang is not the end of the world.   2021-11-08">
+    <div class="post-item" data-search="why it's completely fine to not work at a maang a look at why i think not working at maang is not the end of the world. career  2021-11-08" data-tags="career">
         <div class="post-date"><time datetime="2021-11-08">8 November 2021</time></div>
         <div class="post-title"><a href="/blog/why-i-do-not-want-to-work-for-maang/">Why it's completely fine to not work at a MAANG</a></div>
         <p class="post-desc">A look at why I think not working at MAANG is not the end of the world.</p>
+        <div class="item-tags"><span class="tag-pill">#career</span></div>
     </div>
     </div>
     <p id="empty">No matching articles.</p>
@@ -258,17 +357,39 @@
         (function () {
             var input = document.getElementById('search');
             var items = Array.prototype.slice.call(document.querySelectorAll('.post-item'));
+            var buttons = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
             var empty = document.getElementById('empty');
-            input.addEventListener('input', function () {
+            var activeTag = '';
+
+            function apply() {
                 var q = input.value.trim().toLowerCase();
                 var visible = 0;
                 items.forEach(function (el) {
-                    var match = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+                    var tags = (el.getAttribute('data-tags') || '').split(',');
+                    var tagOk = !activeTag || tags.indexOf(activeTag) !== -1;
+                    var textOk = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+                    var match = tagOk && textOk;
                     el.style.display = match ? '' : 'none';
                     if (match) visible++;
                 });
                 empty.style.display = visible === 0 ? 'block' : 'none';
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activeTag = btn.getAttribute('data-tag') || '';
+                    buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+                    apply();
+                });
             });
+
+            input.addEventListener('input', apply);
+
+            var initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag) {
+                var target = buttons.find(function (b) { return b.getAttribute('data-tag') === initTag; });
+                if (target) target.click();
+            }
         })();
     </script>
 </body>

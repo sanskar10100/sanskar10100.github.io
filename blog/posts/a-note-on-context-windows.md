@@ -3,8 +3,9 @@ title: "A note on Context Windows"
 slug: "a-note-on-context-windows"
 date: "2026-07-03"
 updated: "2026-07-03"
-description: "In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…"
+description: "Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions."
 cover: "/blog/assets/a-note-on-context-windows/cover-55a23d6b.png"
+tags: ["ai","tooling"]
 ---
 
 In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in, but they compact too late. Opus 4.8 has a million token context window, but retrieval quality falls off after about 200k. Opus 4.7 was actually a huge regression in this, 4.8 has a lower drop off. The bigger effect though is the cost. This comes directly from the horse's mouth, longer context == more cost.

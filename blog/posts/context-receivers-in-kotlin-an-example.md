@@ -3,8 +3,9 @@ title: "Context Receivers in Kotlin: An Example"
 slug: "context-receivers-in-kotlin-an-example"
 date: "2023-02-26"
 updated: "2023-02-26"
-description: "Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the context from the call-site when a function is called. To…"
+description: "A practical walkthrough of Kotlin Context Receivers with a concrete example showing how call-site context simplifies code."
 cover: "/blog/assets/context-receivers-in-kotlin-an-example/cover-62cbb2e6.png"
+tags: ["kotlin","android"]
 ---
 
 Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the `context` from the call-site when a function is called. To understand it and its utility, let's first take a look at a similar feature available in the language.

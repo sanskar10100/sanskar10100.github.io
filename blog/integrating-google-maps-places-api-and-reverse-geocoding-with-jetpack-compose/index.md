@@ -3,8 +3,9 @@ title: "Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack 
 slug: "integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose"
 date: "2023-01-08"
 updated: "2023-05-02"
-description: "Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…"
+description: "Step-by-step guide to integrating Google Maps, Places autocomplete, and reverse geocoding in a Jetpack Compose Android app."
 cover: "/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png"
+tags: ["android","compose","kotlin"]
 ---
 
 Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native UI on Android, the Google Maps team announced a Map SDK for Compose, available [here](https://github.com/googlemaps/android-maps-compose). However, it is only a piece of the puzzle.

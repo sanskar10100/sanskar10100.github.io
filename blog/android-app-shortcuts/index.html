@@ -13,12 +13,15 @@
     <meta property="og:description" content="Learn how to build launcher shortcuts into your Android apps." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/android-app-shortcuts/" />
-    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/android-app-shortcuts/cover-71852420.jpeg" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/android-app-shortcuts.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="2021-12-11T00:00:00Z" />
     <meta property="article:modified_time" content="2021-12-11T00:00:00Z" />
     <meta property="article:author" content="Sanskar Agrawal" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android App Shortcuts","description":"Learn how to build launcher shortcuts into your Android apps.","url":"https://sanskar10100.dev/blog/android-app-shortcuts/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/android-app-shortcuts/"},"datePublished":"2021-12-11T00:00:00Z","dateModified":"2021-12-11T00:00:00Z","wordCount":294,"image":"https://sanskar10100.dev/blog/assets/android-app-shortcuts/cover-71852420.jpeg","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Android App Shortcuts","item":"https://sanskar10100.dev/blog/android-app-shortcuts/"}]}]</script>
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/android-app-shortcuts.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android App Shortcuts","description":"Learn how to build launcher shortcuts into your Android apps.","url":"https://sanskar10100.dev/blog/android-app-shortcuts/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/android-app-shortcuts/"},"datePublished":"2021-12-11T00:00:00Z","dateModified":"2021-12-11T00:00:00Z","wordCount":294,"keywords":"android, kotlin","image":"https://sanskar10100.dev/blog/assets/og/android-app-shortcuts.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Android App Shortcuts","item":"https://sanskar10100.dev/blog/android-app-shortcuts/"}]}]</script>
     <style>
         :root {
             color-scheme: light dark;
@@ -82,6 +85,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -89,6 +93,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -108,7 +148,13 @@
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -134,8 +180,29 @@
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -148,6 +215,7 @@
     <article>
         <h1>Android App Shortcuts</h1>
         <p class="post-meta"><time datetime="2021-12-11">11 December 2021</time> &middot; 1 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=android">#android</a> <a class="tag-pill" href="/blog/?tag=kotlin">#kotlin</a></p>
         <figure><img src="/blog/assets/android-app-shortcuts/cover-71852420.jpeg" alt="Android App Shortcuts" /></figure>
         <details class="toc">
         <summary>Table of contents</summary>
@@ -162,9 +230,9 @@
 <p>Users can even drag the shortcuts outside to your home screen as demoed below:</p>
 <figure><img src="/blog/assets/android-app-shortcuts/img-2-c7f3b8c2.gif" alt="" loading="lazy" /></figure>
 <p>This has been available since Android Nougat (Android 7.1). Even if your app has a lower minSdkVersion (Around Lollipop or even lower), you can set an attribute <code>tools:targetApi=&quot;n_mr1&quot;</code> in the shortcuts.xml that we'll define soon.</p>
-<h2 id="static-shortcuts">Static Shortcuts</h2>
+<h2 id="static-shortcuts">Static Shortcuts <a class="h-anchor" href="#static-shortcuts" aria-label="Link to this section">#</a></h2>
 <p>In this article, we're gonna look at static shortcuts <strong>only</strong>, which are basically intents that open up different activities in your app. I'll also offer the solution that I used for my fragment-centric app. There are also dynamic shortcuts that apps like WhatsApp and Telegram use which change with time - they won't be covered here. For more information, consider checking the official docs: <a href="https://developer.android.com/guide/topics/ui/shortcuts/" target="_blank" rel="noopener">App Shortcuts</a></p>
-<h2 id="how-to-add-a-static-shortcut">How to add a static shortcut?</h2>
+<h2 id="how-to-add-a-static-shortcut">How to add a static shortcut? <a class="h-anchor" href="#how-to-add-a-static-shortcut" aria-label="Link to this section">#</a></h2>
 <p>Create an Android Resource Directory under <code>res</code> and name it <code>xml</code></p>
 <figure><img src="/blog/assets/android-app-shortcuts/img-3-c5cfd6ad.png" alt="" loading="lazy" /></figure>
 <p>Add a new <strong>XML Resource File</strong> under <code>xml</code> with the name shortcuts</p>
@@ -190,7 +258,7 @@
 <figure><img src="/blog/assets/android-app-shortcuts/img-5-1901020d.png" alt="" loading="lazy" /></figure>
 <p>Add your shortcut meta-data under the host or target <code>activity</code> tag in your <code>AndroidManifests.xml</code> like this:</p>
 <figure><img src="/blog/assets/android-app-shortcuts/img-6-ea65546d.png" alt="" loading="lazy" /></figure>
-<h2 id="optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture</h2>
+<h2 id="optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture <a class="h-anchor" href="#optional-if-youre-using-fragment-centric-architecture" aria-label="Link to this section">#</a></h2>
 <p>If you're using a single activity with multiple fragments or similar architecture in your app, just match the intent action attribute inside your host activity with the one you specified in <code>shortcuts.xml</code>, like this:</p>
 <pre><code class="language-Kotlin">when (intent.action) {
            // If intent action matches, navigate to that fragment.
@@ -199,8 +267,13 @@
 <p>And Ta-Da! You just added an app shortcut! Now users can easily access top destinations in your app, right from the launcher.</p>
     </article>
     <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/to-cp-or-not-to-cp/">To CP or not to CP</a></div>
+        <div class="post-nav-next"><span class="post-nav-label">Newer &rarr;</span><a href="/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/">How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate</a></div>
+    </nav>
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/android-app-shortcuts/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
     </footer>
+    <script>(function(){document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});})();</script>
 </body>
 </html>

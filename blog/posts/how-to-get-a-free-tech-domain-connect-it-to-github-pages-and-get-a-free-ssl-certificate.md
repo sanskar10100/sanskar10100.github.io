@@ -3,8 +3,9 @@ title: "How to get a free .tech domain, connect it to GitHub pages and get a fre
 slug: "how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate"
 date: "2021-12-31"
 updated: "2021-12-31"
-description: ".tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…"
+description: "Step-by-step guide to claiming a free .tech domain, wiring it to GitHub Pages, and enabling free SSL via Cloudflare."
 cover: "/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/cover-dd33d77a.png"
+tags: ["tooling"]
 ---
 
 .tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your website. You can get one for free (for a year) by signing up for the GitHub Student Developer Pack [here](https://education.github.com/pack) 

@@ -5,14 +5,14 @@
     <link>https://sanskar10100.dev/blog/</link>
     <description>Articles on Android, Kotlin, Jetpack Compose, and software engineering by Sanskar Agrawal.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 10:27:21 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 10:51:22 GMT</lastBuildDate>
     <atom:link href="https://sanskar10100.dev/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Android Dev Summit 2026</title>
       <link>https://sanskar10100.dev/blog/android-dev-summit-2026/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/android-dev-summit-2026/</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…</description>
+      <description>Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates.</description>
       <content:encoded><![CDATA[<p>Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy.</p>
 <p>Standouts for me:</p>
 <ul>
@@ -28,7 +28,7 @@
       <link>https://sanskar10100.dev/blog/a-note-on-context-windows/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/a-note-on-context-windows/</guid>
       <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
-      <description>In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…</description>
+      <description>Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions.</description>
       <content:encoded><![CDATA[<p>In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in, but they compact too late. Opus 4.8 has a million token context window, but retrieval quality falls off after about 200k. Opus 4.7 was actually a huge regression in this, 4.8 has a lower drop off. The bigger effect though is the cost. This comes directly from the horse's mouth, longer context == more cost.</p>
 <figure><img src="/blog/assets/a-note-on-context-windows/img-1-806f540f.png" alt="" loading="lazy" /></figure>
 <p>A few things that have worked for me:</p>
@@ -51,11 +51,11 @@
       <link>https://sanskar10100.dev/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/</guid>
       <pubDate>Tue, 08 Oct 2024 00:00:00 GMT</pubDate>
-      <description>Bottom Sheets have become ubiquitous in Mobile design across Android and iOS. If you’re using Jetpack Compose, you’ll likely implement them using either…</description>
+      <description>How to render custom global alerts and snackbars above Material 3 ModalBottomSheet in Jetpack Compose without z-order glitches.</description>
       <content:encoded><![CDATA[<p><a href="https://jetc.dev/issues/236.html" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/As_Seen_In-jetc.dev_Newsletter_Issue_%23236-blue?logo=Jetpack+Compose&amp;logoColor=white" alt="As Seen In - jetc.dev Newsletter Issue #236" loading="lazy" /></a></p>
 <p>Bottom Sheets have become ubiquitous in Mobile design across Android and iOS. If you’re using Jetpack Compose, you’ll likely implement them using either the <code>ModalBottomSheet</code> or the <code>BottomSheetScaffold</code>. The former is more used in my experience, so further references to the bottom sheets in this article will mean <code>ModalBottomSheet</code>. We’ll be using the Material 3 implementation for the component.</p>
 <p>Assume a scenario where we want to display a bottom sheet, and upon some action, show a custom alert message at the top of the screen. This alert should appear on top of the sheet, but it’s not as trivial as it may seem. Let’s start with the custom alert.</p>
-<h2 id="custom-alert">Custom Alert</h2>
+<h2 id="custom-alert">Custom Alert <a class="h-anchor" href="#custom-alert" aria-label="Link to this section">#</a></h2>
 <p>I find the default Snackbar available in Material 3 to be quite restrictive. This is why we’ll design our own, using a <code>Popup</code> composable. It’s part of the Compose UI package and is available with or without Material implementation. From the docs,</p>
 <blockquote><p>A popup is a floating container that appears on top of the current activity It is especially useful for non-modal UI surfaces that remain hidden until they are needed, for example floating menus like Cut/Copy/Paste.</p></blockquote>
 <p>This seems suitable for our use case. Let’s make a custom alert that appears on the top, displays some text, and disappears after 2 seconds. We can use the following code for this purpose.</p>
@@ -119,7 +119,7 @@ private fun Alert(message: String) {
 <p>This results in the following UI being drawn:</p>
 <figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-1-54f480d7.gif" alt="" loading="lazy" /></figure>
 <p>Good enough. Now, we can move on to the Bottom Sheet.</p>
-<h2 id="the-bottom-sheet">The Bottom Sheet</h2>
+<h2 id="the-bottom-sheet">The Bottom Sheet <a class="h-anchor" href="#the-bottom-sheet" aria-label="Link to this section">#</a></h2>
 <p>Let’s create a bottom sheet that asks a user for their name and shows them a welcome alert.</p>
 <pre><code class="language-kotlin">@OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -186,7 +186,7 @@ private fun NameSheet(
 <p>Just switching the library version fixes the issue, and we get this now:</p>
 <figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-3-631cec8c.jpeg" alt="" loading="lazy" /></figure>
 <p>Now, we just need to show the alert when the user inputs their name and hits the done IME action.</p>
-<h2 id="displaying-the-alert-with-bottom-sheet-open">Displaying the Alert with Bottom Sheet open</h2>
+<h2 id="displaying-the-alert-with-bottom-sheet-open">Displaying the Alert with Bottom Sheet open <a class="h-anchor" href="#displaying-the-alert-with-bottom-sheet-open" aria-label="Link to this section">#</a></h2>
 <p>Let’s now use the following code to display an alert when a user inputs their name and hits the done button on the keyboard.</p>
 <pre><code class="language-kotlin">@Composable
 private fun Content() {
@@ -288,7 +288,7 @@ private fun NameSheet(
 <p>We notice that the popup is rendered <strong>behind</strong> the Bottom Sheet’s scrim. This happens because the current implementation of the Bottom Sheet uses <code>Dialog</code> as the base component, which has a higher z-index. We can see the commit here:</p>
 <figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-5-f181af6e.png" alt="" loading="lazy" /></figure>
 <p>This is not the best UX, and we ideally want to draw the alert <strong>on top of</strong> the Bottom Sheet. Two solutions come to mind:</p>
-<h2 id="potential-solution-popup-inside-bottomsheet-content">Potential Solution: Popup inside BottomSheet content</h2>
+<h2 id="potential-solution-popup-inside-bottomsheet-content">Potential Solution: Popup inside BottomSheet content <a class="h-anchor" href="#potential-solution-popup-inside-bottomsheet-content" aria-label="Link to this section">#</a></h2>
 <p>If we draw the <code>Popup</code> inside the Bottom Sheet’s content, it’ll be inside the <code>Dialog</code> in which the Bottom Sheet is displayed and will render on top of it. Let’s modify our code:</p>
 <pre><code class="language-kotlin">@Composable
 private fun Content() {
@@ -382,7 +382,7 @@ private fun NameSheet(
 }</code></pre>
 <p>This doesn’t quite work as intended, because now the Popup has the same container size as the Bottom Sheet, and does not render at the top of the screen (unless the Bottom Sheet is at full height):</p>
 <figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-6-ae2219c1.gif" alt="" loading="lazy" /></figure>
-<h2 id="actual-solution-using-dialog-to-display-the-alert">Actual Solution: Using dialog to display the alert</h2>
+<h2 id="actual-solution-using-dialog-to-display-the-alert">Actual Solution: Using dialog to display the alert <a class="h-anchor" href="#actual-solution-using-dialog-to-display-the-alert" aria-label="Link to this section">#</a></h2>
 <p>This is a workaround I came up with recently: Instead of using a <code>Popup</code> to display the alert, we’ll switch to a <code>Dialog</code> to render it on top of the sheet. This is a bit more complicated since</p>
 <ul>
 <li>Dialogs intercept any clicks on views beneath them, so as long as the alert is visible, the user will not be able to interact with the UI. To solve this issue, we set some <code>WindowManager</code> flags to make the dialog not focusable, resulting in it allowing click passthrough.</li>
@@ -561,7 +561,7 @@ private fun NameSheet(
       <link>https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/</guid>
       <pubDate>Mon, 09 Oct 2023 00:00:00 GMT</pubDate>
-      <description>A task I completed that I wouldn&apos;t have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…</description>
+      <description>How I used GitHub Copilot Chat to automate switching Bluetooth headset audio profiles on Arch Linux.</description>
       <content:encoded><![CDATA[<p>A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI:</p>
 <p>I use an Arch-based Linux distro called Endeavour OS. It's a great OS, but lately, I've been having this issue where my computer wasn't recognizing my Bluetooth headset's mic. The only way to have calls with a mic was to plug in a wired headset.</p>
 <p>After a bit of research, I found out about Bluetooth profiles. Briefly, a typical Bluetooth headset with a mic can operate in two profiles:</p>
@@ -598,16 +598,16 @@ private fun NameSheet(
       <link>https://roro.io/blog/google-io-2023-unwrapping-the-dev-delights---new-toys-tools-and-tech-galore</link>
       <guid isPermaLink="true">https://roro.io/blog/google-io-2023-unwrapping-the-dev-delights---new-toys-tools-and-tech-galore</guid>
       <pubDate>Thu, 25 May 2023 00:00:00 GMT</pubDate>
-      <description>Explore the announcements made at Google I/O 2023</description>
+      <description>Highlights of the biggest developer announcements, tools, and AI updates from Google I/O 2023.</description>
     </item>
     <item>
       <title>Context Receivers in Kotlin: An Example</title>
       <link>https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/</guid>
       <pubDate>Sun, 26 Feb 2023 00:00:00 GMT</pubDate>
-      <description>Context Receivers are a new feature introduced in Kotlin 1.6.20. They&apos;re useful for receiving the context from the call-site when a function is called. To…</description>
+      <description>A practical walkthrough of Kotlin Context Receivers with a concrete example showing how call-site context simplifies code.</description>
       <content:encoded><![CDATA[<p>Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the <code>context</code> from the call-site when a function is called. To understand it and its utility, let's first take a look at a similar feature available in the language.</p>
-<h3 id="extension-functions">Extension Functions</h3>
+<h3 id="extension-functions">Extension Functions <a class="h-anchor" href="#extension-functions" aria-label="Link to this section">#</a></h3>
 <p>In Kotlin, Extension functions have proven to be an extremely useful feature. They can be used to extend the functionality of a class without inheriting it, and prove extremely useful when you have to define utility methods.</p>
 <p>Say you wanted to write a utility method that reverses an integer. You could write something like this:</p>
 <pre><code class="language-kotlin">fun reverse(number: Int): Int {
@@ -634,7 +634,7 @@ println(reverse(12345))</code></pre>
 
 println(12345.reverse())</code></pre>
 <p>When we're using Extension Functions, the object that it is being called upon is called the <strong>receiver.</strong></p>
-<h3 id="limitation-single-receiver">Limitation: Single Receiver</h3>
+<h3 id="limitation-single-receiver">Limitation: Single Receiver <a class="h-anchor" href="#limitation-single-receiver" aria-label="Link to this section">#</a></h3>
 <p>With extension functions, we can only use a single receiver at a time. There are some use cases that warrant the usage of 2 or more receivers.</p>
 <p>As an example, consider the case where we're using <a href="https://developer.android.com/kotlin/flow/stateflow-and-sharedflow" target="_blank" rel="noopener"><code>StateFlow</code></a> instead of <code>LiveData</code> to make the UI reactive to state change. The correct method to collect a <code>StateFlow</code> in a <code>Fragment</code> looks like this:</p>
 <pre><code class="language-kotlin">viewLifecycleOwner.lifecycleScope.launch {
@@ -678,7 +678,7 @@ viewModel.state.collectWithLifecycle(this) {
     // ...
 }</code></pre>
 <p>Now that's neat. Looks a lot like the <code>observe</code> method of a <code>LiveData</code> right?</p>
-<h3 id="context-receivers">Context Receivers</h3>
+<h3 id="context-receivers">Context Receivers <a class="h-anchor" href="#context-receivers" aria-label="Link to this section">#</a></h3>
 <p>Being programmers, we have a bad habit of trying to write clever code, so your mind naturally wonders: What if we could have the <code>Fragment</code> context just be implicitly available in the function body? That'd be great. And that's exactly where Context Receivers help us. For a good explanation of how they work, see <a href="https://kt.academy/article/fk-context-receivers" target="_blank" rel="noopener">this</a>. In short, using context receiver syntax, we can have as many receivers for our function as we'd like, meaning we can get any scope we want. Consider this example:</p>
 <pre><code class="language-kotlin">class A {
     val x = 10
@@ -702,7 +702,7 @@ fun main() {
     }
 }</code></pre>
 <p>No need to pass arguments. We can access <code>x</code> and <code>y</code> inside <code>printValues</code> since when we call it, contexts of both classes <code>A,</code> and <code>B</code> are available, and that's seemingly transferred to our method.</p>
-<h3 id="best-version-of-our-code-using-context-receivers">Best version of our code using Context Receivers</h3>
+<h3 id="best-version-of-our-code-using-context-receivers">Best version of our code using Context Receivers <a class="h-anchor" href="#best-version-of-our-code-using-context-receivers" aria-label="Link to this section">#</a></h3>
 <p>To use Context Receivers on Android, add this to the <code>kotlinOptions</code> block in your app-level <code>build.gradle</code> file:</p>
 <pre><code class="language-kotlin">freeCompilerArgs = [&quot;-Xcontext-receivers&quot;]
 
@@ -742,7 +742,7 @@ viewModel.state.collectWithLifecycle {
       <link>https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/</guid>
       <pubDate>Sun, 08 Jan 2023 00:00:00 GMT</pubDate>
-      <description>Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…</description>
+      <description>Step-by-step guide to integrating Google Maps, Places autocomplete, and reverse geocoding in a Jetpack Compose Android app.</description>
       <content:encoded><![CDATA[<p>Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native UI on Android, the Google Maps team announced a Map SDK for Compose, available <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">here</a>. However, it is only a piece of the puzzle.</p>
 <p>The SDK helps with drawing the map on the screen and gives you a very featureful <code>GoogleMap</code> composable with tons of customization, but if you are looking to build a full-fledged address selection screen akin to Ola, Uber, or Swiggy, you may need to integrate several APIs in addition to this.</p>
 <p>The two most important are:</p>
@@ -755,7 +755,7 @@ viewModel.state.collectWithLifecycle {
 <p>We will build a Map screen where users can select their current location. They can do so either by moving the marker to their desired location or by searching for a place in the <code>TextField</code>. The finished screen will look like this:</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-2-858868ed.jpeg" alt="" loading="lazy" /></figure>
 <p>Let's get started.</p>
-<h2 id="1-google-maps-platform">1. Google Maps Platform</h2>
+<h2 id="1-google-maps-platform">1. Google Maps Platform <a class="h-anchor" href="#1-google-maps-platform" aria-label="Link to this section">#</a></h2>
 <p>To use the Google Maps platform, you must create a Google Cloud project, link it to a billing account, and enable the Google Maps SDK for Android.</p>
 <blockquote><p>At the time of writing, Google Maps provides all projects with $200 credit that recurs monthly. That means that you likely won't be paying anything until you have a lot of users. Your billing account will only be charged if you spend more than $200 in a month.</p></blockquote>
 <p>To do so, follow these steps:</p>
@@ -780,7 +780,7 @@ viewModel.state.collectWithLifecycle {
      properties.getProperty(&quot;MAPS_API_KEY&quot;)
  )</code></pre>
 <p> This will create a new BuildConfig field from the key that you have defined in your <code>local.properties</code> file, which can be used anywhere in the app by referencing <code>BuildConfig.MAPS_API_KEY</code>.</p>
-<h2 id="2-googlemap-composable">2. GoogleMap Composable</h2>
+<h2 id="2-googlemap-composable">2. GoogleMap Composable <a class="h-anchor" href="#2-googlemap-composable" aria-label="Link to this section">#</a></h2>
 <p>To display a Google Map in your Compose-based Android app, you can use the <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">SDK for compose</a>. It wraps an AndroidView under the hood and gives you several good abstractions that'll help you write idiomatic Compose code. Instructions on integrating the SDK are provided via the <a href="https://github.com/googlemaps/android-maps-compose/blob/main/README.md" target="_blank" rel="noopener">README</a> of the project.</p>
 <p>We want our map to initially be focused on the user's current location. To obtain the current location, we'll need</p>
 <ol>
@@ -1047,7 +1047,7 @@ private fun locationEnabled(): Boolean {
 }</code></pre>
 <p>And our app looks like this:</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-3-bd6b25f5.jpeg" alt="" loading="lazy" /></figure>
-<h3 id="lets-add-a-marker">Let's add a marker</h3>
+<h3 id="lets-add-a-marker">Let's add a marker <a class="h-anchor" href="#lets-add-a-marker" aria-label="Link to this section">#</a></h3>
 <p>The <code>GoogleMap</code> composable has a content parameter, so we can pass it more composables that it'll render on the surface. One such Composable is <code>Marker</code>. Here's how you can use it:</p>
 <pre><code class="language-kotlin">GoogleMap(
     modifier = Modifier.fillMaxSize(),
@@ -1060,7 +1060,7 @@ private fun locationEnabled(): Boolean {
     )
 }</code></pre>
 <p>This code emits a marker that's always centered on the map since it uses the map's camera position to derive its own position. The user can move the map to center the marker anywhere they'd like. You can also add attributes like title, snippets and even configure onClick behavior.</p>
-<h2 id="3-places-api">3. Places API</h2>
+<h2 id="3-places-api">3. Places API <a class="h-anchor" href="#3-places-api" aria-label="Link to this section">#</a></h2>
 <p>We use the Places API to provide autocomplete in textfields. Our intention is to achieve UI like this:</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-4-34968af5.gif" alt="" loading="lazy" /></figure>
 <p>Here, the user can search for any place and select a result from the autocomplete. Upon selection, the map moves to the place as well.</p>
@@ -1200,7 +1200,7 @@ fun searchPlaces(query: String) {
             }
     }</code></pre>
 <p>So, as soon as the user selects an autocomplete result in the UI, this method is called and executes an update in the map's camera position. We have successfully implemented the Places Autocomplete API and integrated it with our <code>GoogleMap</code>. yay!</p>
-<h2 id="4-reverse-geocoding-api">4. Reverse Geocoding API</h2>
+<h2 id="4-reverse-geocoding-api">4. Reverse Geocoding API <a class="h-anchor" href="#4-reverse-geocoding-api" aria-label="Link to this section">#</a></h2>
 <p>Now we need to handle the last use-case where the address in the textfield should update whenever the marker is moved. To do this, we use the process of Reverse Geocoding, where we convert lat-long coordinates to an address.</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-5-dcec89b5.gif" alt="" loading="lazy" /></figure>
 <p>Handling this case is sufficiently trivial. First, we move the <code>text</code> state variable that's used by the <code>TextField</code> to the ViewModel. Once that's done, let's add a <code>LaunchedEffect</code> that'll tell us when the camera position has changed:</p>
@@ -1231,15 +1231,15 @@ fun searchPlaces(query: String) {
       <link>https://sanskar10100.dev/blog/developing-for-android-with-a-local-rest-api-server/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/developing-for-android-with-a-local-rest-api-server/</guid>
       <pubDate>Mon, 26 Dec 2022 00:00:00 GMT</pubDate>
-      <description>When you&apos;re building an Android app, chances are that it&apos;ll be interacting with the internet in some way. More often than not, this is through the use of…</description>
+      <description>How to connect an Android emulator or physical device to a locally running REST API server using adb reverse port forwarding.</description>
       <content:encoded><![CDATA[<p>When you're building an Android app, chances are that it'll be interacting with the internet in some way. More often than not, this is through the use of REST API.</p>
-<h2 id="first-a-refresher">First, a refresher</h2>
+<h2 id="first-a-refresher">First, a refresher <a class="h-anchor" href="#first-a-refresher" aria-label="Link to this section">#</a></h2>
 <p>Ideally, you'd have a couple of base URLs, one for production usage, and one for testing purposes. You also have several endpoints which expose your resources, and everything is hosted somewhere on the web, which could be on-premises or on the cloud. When you're building your Android app, you use a library like Retrofit and a JSON converter like gson or Moshi to interact with the API.</p>
 <figure><img src="/blog/assets/developing-for-android-with-a-local-rest-api-server/img-1-e4f00620.png" alt="" loading="lazy" /></figure>
 <p>Here, the segment in bold is your base URL and the text after the <code>/</code>, typically called the last path segment, that's your endpoint.</p>
-<h2 id="what-if-your-api-isnt-hosted-anywhere-yet">What if your API isn't hosted anywhere (yet)?</h2>
+<h2 id="what-if-your-api-isnt-hosted-anywhere-yet">What if your API isn't hosted anywhere (yet)? <a class="h-anchor" href="#what-if-your-api-isnt-hosted-anywhere-yet" aria-label="Link to this section">#</a></h2>
 <p>Say you're working for a smaller company that wants to save on hosting costs or you're working on a personal project and saving on hosting costs, so you don't deploy the 'dev' or 'test' version of your API to a proper server. You can of course run everything locally and work from there, but how do you connect it to your Android app? What's your BASE URL? How does your app access it?</p>
-<h2 id="its-pretty-easy-actually-barely-an-inconvenience">It's pretty easy actually, barely an inconvenience</h2>
+<h2 id="its-pretty-easy-actually-barely-an-inconvenience">It's pretty easy actually, barely an inconvenience <a class="h-anchor" href="#its-pretty-easy-actually-barely-an-inconvenience" aria-label="Link to this section">#</a></h2>
 <p>These steps will allow your app on an Emulator/Physical device to interface with the server running on your development machine:</p>
 <ol>
 <li>Set up the endpoints on Retrofit (or any other networking library that you may use). An endpoint may look like this: <code>/user</code>, <code>/add</code>, <code>/movie/popular</code></li>
@@ -1257,9 +1257,9 @@ fun searchPlaces(query: String) {
 <li>Once your code is set up and your server is running, all you need to do is forward your server port from your development machine to the device that's running your app. This allows your test device to communicate with the server and can be simply achieved using <code>adb</code>, the Android Debug Bridge. If you don't have adb, you can find instructions to install it <a href="https://www.xda-developers.com/install-adb-windows-macos-linux/" target="_blank" rel="noopener">here</a>. Once you have adb, execute this to forward the port: &gt; adb reverse tcp:&lt;port number here&gt; tcp:&lt;port number here&gt; Assuming your server is running on port 3000, your command would be: &gt; adb reverse tcp:3000 tcp:3000 This forwards your development machine's port 3000 to your phone's port 3000. You can forward to any port on your device if you want of course, but we're keeping it the same for simplicity's sake. ---</li>
 </ol>
 <p><mark>Psst, If you're an Android Developer or hobbyist, adb can do a lot more than forwarding ports for you. Some cool examples </mark> <a href="https://gist.github.com/Pulimet/5013acf2cd5b28e55036c82c91bd56d8" target="_blank" rel="noopener">on this github gist</a><mark>.</mark></p>
-<h2 id="thats-it-thats-all-that-you-need-to-do">That's it. That's all that you need to do.</h2>
+<h2 id="thats-it-thats-all-that-you-need-to-do">That's it. That's all that you need to do. <a class="h-anchor" href="#thats-it-thats-all-that-you-need-to-do" aria-label="Link to this section">#</a></h2>
 <p>Some steps need to be done only once, like setting up your endpoints, your manifest, and your BASE URL. Second usage onwards, you just need to spin up your server and forward the right port! You get fast API access while keeping your costs at zero!</p>
-<h2 id="bonus-different-base-urls-for-different-builds">Bonus: Different base URLs for different builds</h2>
+<h2 id="bonus-different-base-urls-for-different-builds">Bonus: Different base URLs for different builds <a class="h-anchor" href="#bonus-different-base-urls-for-different-builds" aria-label="Link to this section">#</a></h2>
 <p>When it comes time to deploy (or maybe your prod server is already deployed?), you might want to keep different versions of your base URL, one for debug, and one for prod at the very least. You can do so by adding a build config field in your app-level <code>build.gradle</code>, and it's extremely easy. All Android projects have two different build types, <code>debug</code> and <code>release</code> by default. You can add more if you like of course, but for these two, you can easily configure different base URLs and even API keys. This is how you do that:</p>
 <figure><img src="/blog/assets/developing-for-android-with-a-local-rest-api-server/img-2-4a04006d.png" alt="" loading="lazy" /></figure>
 <p>So you see, both debug and release variants have a <code>buildConfigField</code>, called <code>BASE_URL</code>. Once that's done, you can use them anywhere in the code by referring <code>BuildConfig.BASE_URL</code> as in here:</p>
@@ -1276,7 +1276,7 @@ fun searchPlaces(query: String) {
       <description>An article on how I implemented daily reminders to log expenses on my app Transactions, first using FCM and then WorkManager.</description>
       <content:encoded><![CDATA[<p>I had some free time on my hands this morning so I decided to work on an <a href="https://github.com/sanskar10100/Transactions/issues/48" target="_blank" rel="noopener">issue</a> for my app <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Transactions</a>. The issue was to add a recurring notification feature that would remind the users of the app to log their transactions for the day.</p>
 <p>So, I did some research, and decided to use one of two ways:</p>
-<h3 id="1-firebase-cloud-messaging-the-easy-way">1. Firebase Cloud Messaging (the easy way)</h3>
+<h3 id="1-firebase-cloud-messaging-the-easy-way">1. Firebase Cloud Messaging (the easy way) <a class="h-anchor" href="#1-firebase-cloud-messaging-the-easy-way" aria-label="Link to this section">#</a></h3>
 <p>Firebase Cloud Messaging is a service that allows you to send notifications or data payload to your Android, iOS, or Web app. Sending background notifications (which only work when your app is in the background) is fairly easy. You can either use the firebase <code>admin-sdk</code> or the notification composer in the Firebase Console to send a notification with an optional payload (image, or key-value pairs) to a target token, a topic that the client device subscribed to, or to all the users of the app altogether. When the app is in the background, the notification appears in the system tray, and tapping it launches the app. It's extremely simple to set up a recurring notification as well, you just have to change the frequency.</p>
 <p>For <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Transactions</a>, I simply added the SDK dependencies to my <code>build.gradle</code> file, ran the app, exited the app (so that it's in the background, foreground notifications work very differently), and used the notification composer to send a test notification. Once that worked, I set up a recurring notification for 10 PM daily.</p>
 <figure><img src="/blog/assets/implementing-periodic-notifications-with-workmanager/img-1-27ce2b2f.png" alt="" loading="lazy" /></figure>
@@ -1286,7 +1286,7 @@ fun searchPlaces(query: String) {
 <li>Users should be able to opt out of this feature if they want to.</li>
 </ul>
 <p>While the second feature could've been implemented by having the app register or deregister from a <code>daily-reminder</code> topic in the FCM, the first one would require either cloud functions or a suitable backend, and I wanted to keep this implementation on-device. So, I moved to the second option.</p>
-<h3 id="2-workmanager-with-periodic-work-requests">2. WorkManager with Periodic work requests</h3>
+<h3 id="2-workmanager-with-periodic-work-requests">2. WorkManager with Periodic work requests <a class="h-anchor" href="#2-workmanager-with-periodic-work-requests" aria-label="Link to this section">#</a></h3>
 <p>I'd taken a <a href="https://developer.android.com/codelabs/android-workmanager" target="_blank" rel="noopener">codelab</a> earlier that taught how to set up notifications with <a href="https://developer.android.com/topic/libraries/architecture/workmanager" target="_blank" rel="noopener">WorkManager</a>. Albeit it was focused on immediate one-time requests, I was aware that <code>WorkManager</code> had the facility of Deferred, Periodic work requests that could execute repeatedly at a fixed interval. I could add some initial delay to this to get the behavior that I wanted.</p>
 <p>I started out by setting up a <code>NotificationHelper</code> Kotlin singleton object, whose purpose was to create the notification channel (required on Android 8+), the <code>PendingIntent</code> that'd launch the app when the notification was tapped, and the notification itself.</p>
 <h4 id="notificationhandler">NotificationHandler</h4>
@@ -1525,30 +1525,30 @@ fun searchPlaces(query: String) {
       <link>https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/</guid>
       <pubDate>Mon, 07 Feb 2022 00:00:00 GMT</pubDate>
-      <description>I&apos;ve been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…</description>
+      <description>How I built a runtime SQL query generator for Room in an Android expense tracker app to support flexible user filtering.</description>
       <content:encoded><![CDATA[<p>I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses made through cash or digital mediums. I mostly wrote it for my personal use, but it caught on with my friends and is now published on the <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Play Store</a>.</p>
-<h3 id="lets-get-some-context-about-transactions-to-understand-the-problem-better">Let's get some context about Transactions to understand the problem better</h3>
+<h3 id="lets-get-some-context-about-transactions-to-understand-the-problem-better">Let's get some context about Transactions to understand the problem better <a class="h-anchor" href="#lets-get-some-context-about-transactions-to-understand-the-problem-better" aria-label="Link to this section">#</a></h3>
 <p>Transactions use Room ORM under the hood. It's an abstraction layer over the SQLite library and allows you to simplify your database operations on Android</p>
 <p>In a typical addition flow in Transactions, the user adds a transaction through the add transaction fragment, which gets parsed and inserted into the database. Then, Room emits a new list of transactions through a Kotlin Flow, which is an observable data type that Room supports natively. So, a typical get query looks like this:</p>
 <pre><code class="language-kotlin">@Query(&quot;SELECT * FROM `transactions`&quot;)
 fun getAllTransactions(): Flow&lt;List&lt;Transaction&gt;&gt;</code></pre>
 <p>This method emits a new list whenever there's a change in the database. This flow is collected in the ViewModel, which then dispatches the list to the UI controller, that is the fragment. The fragment then submits this list to a DiffUtil based RecyclerView adapter, which efficiently updates the list with the differences along with providing the default animations.</p>
-<h3 id="the-challenge-incremental-sorting-and-filtering">The challenge: Incremental Sorting and Filtering</h3>
+<h3 id="the-challenge-incremental-sorting-and-filtering">The challenge: Incremental Sorting and Filtering <a class="h-anchor" href="#the-challenge-incremental-sorting-and-filtering" aria-label="Link to this section">#</a></h3>
 <p>I wanted to implement incremental sorting and filtering in the app. To understand it better, let's say that I only want to see transactions that are labeled as income. On top of that, I only want to see those transactions which carry an amount greater than 500, and then sort those by time. This gives us the pseudo-query</p>
 <pre><code class="language-kotlin">Show me all transactions that are income and which carry an amount greater than 500 ordered by time</code></pre>
 <p>Now, the problem with this incremental filtering approach is that each filter needs to stack on top of the other. How do we implement this?</p>
-<h3 id="solution-1-do-filtering-on-kotlin-lists">Solution 1: Do filtering on Kotlin lists</h3>
+<h3 id="solution-1-do-filtering-on-kotlin-lists">Solution 1: Do filtering on Kotlin lists <a class="h-anchor" href="#solution-1-do-filtering-on-kotlin-lists" aria-label="Link to this section">#</a></h3>
 <p>We of course have the option to get a list of all transactions from the database, and then repeatedly apply the <code>.filter { }</code> or the <code>.sort()</code> method on the resultant lists, but that doesn't seem too efficient. After all, that's what SQL is for. Not using it would be a mistake in this scenario, so I moved to the other choice.</p>
-<h3 id="solution-2-write-custom-dao-methods-for-every-combination">Solution 2: Write custom DAO methods for every combination</h3>
+<h3 id="solution-2-write-custom-dao-methods-for-every-combination">Solution 2: Write custom DAO methods for every combination <a class="h-anchor" href="#solution-2-write-custom-dao-methods-for-every-combination" aria-label="Link to this section">#</a></h3>
 <p>The problem with this approach is that this is extremely repetitive, error-prone and the number of queries that are needed to be saved grows exponentially with every new parameter, which is not scalable at all.</p>
-<h3 id="solution-3-find-a-way-to-feed-the-list-back-a-custom-sql-view-and-then-apply-filtering-on-the-view-incrementally">Solution 3: Find a way to feed the list back a custom SQL view, and then apply filtering on the view incrementally.</h3>
+<h3 id="solution-3-find-a-way-to-feed-the-list-back-a-custom-sql-view-and-then-apply-filtering-on-the-view-incrementally">Solution 3: Find a way to feed the list back a custom SQL view, and then apply filtering on the view incrementally. <a class="h-anchor" href="#solution-3-find-a-way-to-feed-the-list-back-a-custom-sql-view-and-then-apply-filtering-on-the-view-incrementally" aria-label="Link to this section">#</a></h3>
 <p>The problem with this approach is that you have to write a lot of SQLite code bypassing Room, which is incredibly complex for a small project like this.</p>
-<h3 id="my-solution-build-query-in-runtime">My Solution: Build Query in Runtime</h3>
+<h3 id="my-solution-build-query-in-runtime">My Solution: Build Query in Runtime <a class="h-anchor" href="#my-solution-build-query-in-runtime" aria-label="Link to this section">#</a></h3>
 <p>I found that SQL provides an annotation that allows you to execute a custom raw SQL query and observer the resultant. The syntax looks like this:</p>
 <pre><code class="language-kotlin">@RawQuery(observedEntities = [Transaction::class])
 fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transaction&gt;&gt;</code></pre>
 <p>So, now our DAO method takes in a custom query, runs it, and provides us an observable Kotlin Flow (or LiveData) which will update every time there's a change in the queried view. So, now the challenge was to generate the SQL query dynamically based on the filtering parameters that the user has selected at any given instant. To do that, I wrote a QueryBuilder class.</p>
-<h2 id="the-querybuilder">The QueryBuilder</h2>
+<h2 id="the-querybuilder">The QueryBuilder <a class="h-anchor" href="#the-querybuilder" aria-label="Link to this section">#</a></h2>
 <p>So, I first listed out all the possible choices for any particular filter through the use of enums. For example, a Sort Choices enum looked like this:</p>
 <pre><code class="language-kotlin">enum class SortByChoices(val readableString: String) {
     AMOUNT_HIGHEST_FIRST(&quot;Highest Amount First&quot;),
@@ -1621,11 +1621,11 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
       <link>https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/</guid>
       <pubDate>Fri, 31 Dec 2021 00:00:00 GMT</pubDate>
-      <description>.tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…</description>
+      <description>Step-by-step guide to claiming a free .tech domain, wiring it to GitHub Pages, and enabling free SSL via Cloudflare.</description>
       <content:encoded><![CDATA[<p>.tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your website. You can get one for free (for a year) by signing up for the GitHub Student Developer Pack <a href="https://education.github.com/pack" target="_blank" rel="noopener">here</a> </p>
 <figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-1-dd33d77a.png" alt="" loading="lazy" /></figure>
 <p>After you've received the confirmation for the student developer pack, head over to https://get.tech and find a domain you like. During checkout, just authorize with your GitHub account to get the license for free for a year.</p>
-<h2 id="setting-up-the-custom-domain">Setting up the custom domain</h2>
+<h2 id="setting-up-the-custom-domain">Setting up the custom domain <a class="h-anchor" href="#setting-up-the-custom-domain" aria-label="Link to this section">#</a></h2>
 <p>After you get the domain, you'll be redirected to the console. It'll look something like this:</p>
 <figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-2-02d84c6d.png" alt="" loading="lazy" /></figure>
 <p>Open up the list of orders, and navigate to your recently availed domain name. It'll look something like this:</p>
@@ -1649,7 +1649,7 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
 <ul>
 <li>It may take some time (up to 72 hours) for the new DNS to propagate. Head over to your GitHub page settings, and add your custom domain. If GitHub can verify your domain, you're all set up, and can now use your custom domain. If not, then you're gonna have to come back later.</li>
 </ul>
-<h2 id="to-obtain-the-free-ssl-certificate-from-cloudfare">To Obtain the free SSL certificate from CloudFare</h2>
+<h2 id="to-obtain-the-free-ssl-certificate-from-cloudfare">To Obtain the free SSL certificate from CloudFare <a class="h-anchor" href="#to-obtain-the-free-ssl-certificate-from-cloudfare" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Sign up for a Cloudflare account.</li>
 <li>Register your custom domain, as below: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-8-f74c2569.png" alt="image.png" loading="lazy" /></li>
@@ -1673,9 +1673,9 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
 <p>Users can even drag the shortcuts outside to your home screen as demoed below:</p>
 <figure><img src="/blog/assets/android-app-shortcuts/img-2-c7f3b8c2.gif" alt="" loading="lazy" /></figure>
 <p>This has been available since Android Nougat (Android 7.1). Even if your app has a lower minSdkVersion (Around Lollipop or even lower), you can set an attribute <code>tools:targetApi=&quot;n_mr1&quot;</code> in the shortcuts.xml that we'll define soon.</p>
-<h2 id="static-shortcuts">Static Shortcuts</h2>
+<h2 id="static-shortcuts">Static Shortcuts <a class="h-anchor" href="#static-shortcuts" aria-label="Link to this section">#</a></h2>
 <p>In this article, we're gonna look at static shortcuts <strong>only</strong>, which are basically intents that open up different activities in your app. I'll also offer the solution that I used for my fragment-centric app. There are also dynamic shortcuts that apps like WhatsApp and Telegram use which change with time - they won't be covered here. For more information, consider checking the official docs: <a href="https://developer.android.com/guide/topics/ui/shortcuts/" target="_blank" rel="noopener">App Shortcuts</a></p>
-<h2 id="how-to-add-a-static-shortcut">How to add a static shortcut?</h2>
+<h2 id="how-to-add-a-static-shortcut">How to add a static shortcut? <a class="h-anchor" href="#how-to-add-a-static-shortcut" aria-label="Link to this section">#</a></h2>
 <p>Create an Android Resource Directory under <code>res</code> and name it <code>xml</code></p>
 <figure><img src="/blog/assets/android-app-shortcuts/img-3-c5cfd6ad.png" alt="" loading="lazy" /></figure>
 <p>Add a new <strong>XML Resource File</strong> under <code>xml</code> with the name shortcuts</p>
@@ -1701,7 +1701,7 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
 <figure><img src="/blog/assets/android-app-shortcuts/img-5-1901020d.png" alt="" loading="lazy" /></figure>
 <p>Add your shortcut meta-data under the host or target <code>activity</code> tag in your <code>AndroidManifests.xml</code> like this:</p>
 <figure><img src="/blog/assets/android-app-shortcuts/img-6-ea65546d.png" alt="" loading="lazy" /></figure>
-<h2 id="optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture</h2>
+<h2 id="optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture <a class="h-anchor" href="#optional-if-youre-using-fragment-centric-architecture" aria-label="Link to this section">#</a></h2>
 <p>If you're using a single activity with multiple fragments or similar architecture in your app, just match the intent action attribute inside your host activity with the one you specified in <code>shortcuts.xml</code>, like this:</p>
 <pre><code class="language-Kotlin">when (intent.action) {
            // If intent action matches, navigate to that fragment.
@@ -1714,17 +1714,17 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
       <link>https://sanskar10100.dev/blog/to-cp-or-not-to-cp/</link>
       <guid isPermaLink="true">https://sanskar10100.dev/blog/to-cp-or-not-to-cp/</guid>
       <pubDate>Sun, 14 Nov 2021 00:00:00 GMT</pubDate>
-      <description>My very personal take on whether CP is important to your career</description>
+      <description>A personal take on whether competitive programming is necessary for a software engineering career.</description>
       <content:encoded><![CDATA[<p>Before we start, I'd like to clarify where I'm coming from. I like Nikola Tesla, Guido van Rossum and Steve Wozniak. Money is important, but it's not as important as doing good engineering.</p>
-<h3 id="how-is-this-relevant">How is this relevant?</h3>
+<h3 id="how-is-this-relevant">How is this relevant? <a class="h-anchor" href="#how-is-this-relevant" aria-label="Link to this section">#</a></h3>
 <p>I want you to know where I'm coming from, because my opinion will be heavily influenced by my background and my goals. I want to be a good engineer, first and foremost. Money comes later.</p>
-<h3 id="cp-a-refresher">CP: A refresher</h3>
+<h3 id="cp-a-refresher">CP: A refresher <a class="h-anchor" href="#cp-a-refresher" aria-label="Link to this section">#</a></h3>
 <p>Competitive Programming, generally shortened as CP, aka Sport Programming is as the name implies, a sport. It's like a puzzle, a mental exercise, something to tickle your brain. You're given a problem, and you have to solve that problem while facing a set of constraints like limited time, language choice and coding environment. Competitive Programming as a sport has existed for about 3+ decades, and is supported by nearly every tech company on the face of the planet.</p>
-<h3 id="why-do-people-do-competitive-programming">Why do people do competitive programming?</h3>
+<h3 id="why-do-people-do-competitive-programming">Why do people do competitive programming? <a class="h-anchor" href="#why-do-people-do-competitive-programming" aria-label="Link to this section">#</a></h3>
 <p>Why do people like solving Sudoku? It engages your brain's higher functions, stimulates it, and makes the time pass. If you do it long enough you also become really good at it, and can apply the skills learned from it elsewhere in life too. Same goes for competitive programming. When you get in the habit of building solutions quickly within a set of constraints you're basically preparing yourself to do it more and more in real life, making you a better engineer and problem solver. And, if you have a good competitive programming rank, you'll probably get noticed by big tech recruiters.</p>
-<h3 id="the-problem-with-competitive-programming">The problem with Competitive Programming</h3>
+<h3 id="the-problem-with-competitive-programming">The problem with Competitive Programming <a class="h-anchor" href="#the-problem-with-competitive-programming" aria-label="Link to this section">#</a></h3>
 <p>Competitive Programming evolved from a sport which people used to enjoy in their downtime to something that is seen as an entrance to the Big Tech companies now. While this is true to a degree, there are other methods to get into Big Tech. One of them is to just be an excellent engineer. Make good apps, or contribute to open source.</p>
-<h3 id="the-criticism-of-cp">The criticism of CP:</h3>
+<h3 id="the-criticism-of-cp">The criticism of CP: <a class="h-anchor" href="#the-criticism-of-cp" aria-label="Link to this section">#</a></h3>
 <p>The Software community for the most part is as divided on CP as they are on vim vs emacs. There are fighters on both side of the camp and both provide very good arguments as to why their side is correct. Generally, the points that the opposers of CP present are:</p>
 <ul>
 <li>Bad coding habits: Use of macros, tricks, shortcuts, poor variable names</li>
@@ -1732,19 +1732,19 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
 <li>It's a waste of time; programmers should focus their efforts on solving real world problems.</li>
 </ul>
 <p>My biggest gripe with CP is probably the first point mentioned above. If you ever want to see it for yourself, look at Google's HashCode's problems. They're inspired by a real life engineering challenge that Googlers faced during their day-to-day, and your CP macro tricks won't help you solve them, at all.</p>
-<h3 id="the-difference-between-problem-solving-practice-and-cp">The difference between problem solving practice and CP:</h3>
+<h3 id="the-difference-between-problem-solving-practice-and-cp">The difference between problem solving practice and CP: <a class="h-anchor" href="#the-difference-between-problem-solving-practice-and-cp" aria-label="Link to this section">#</a></h3>
 <p>Practicing solving problems is a crucial professional skill for any engineer. But, CP isn't an accurate reflection of the problems that you'll face day to day as an engineer. You'll be more concerned with the overall system and structure of the problem and your solutions will range from thousands to hundreds of thousands of lines of code. But that does not mean that you should absolutely stop solving any algorithmic challenges.</p>
-<h3 id="leetcode-is-important-why">Leetcode is important. Why?</h3>
+<h3 id="leetcode-is-important-why">Leetcode is important. Why? <a class="h-anchor" href="#leetcode-is-important-why" aria-label="Link to this section">#</a></h3>
 <p>Most of the people in colleges, when they start off with problem solving, will head straight to something like Codechef and start taking the challenges. That's good. Solving those puzzles is a valuable skill, but again, it's not reflective of the kind of problem solving you'll be doing in your professional life later on. Build an app, and tackle the bugs that'll inevitably come with it, and that, in my opinion, will make you a far better engineer. Still, solving these challenges is crucial. Why? Because you most companies will give you these challenges during their interview round, and having lots of practice is a good thing.&lt;br /&gt;CS is one of those fields where the interviews are generally tougher than the actual job, so it makes sense that you'd want to practice under the same constraints. But, that's where the differences between Leetcode and Codechef become even more apparent.&lt;br /&gt;When you're on Codechef, solving a challenge, your target is to get an AC (Solution Accepted). You're much less concerned with how you're solving the problem, and whether you're using the correct methodology or not. On the other hand, interviews are not competitions. You'll need to design a good, readable solution that can be communicated properly to the interviewer. Leetcode will help there, since the problems are more foundational in nature, and the focus is on writing clean, structured code without constraints. In an interview you'll probably have some time limit, but even then, the environment will be much more relaxed. You'll get hints from the interviewer along the way, and communication is vital. All this gets lost when you're doing pure CP on Codechef or Codeforces.</p>
-<h3 id="why-i-dont-do-cp">Why I don't do CP</h3>
+<h3 id="why-i-dont-do-cp">Why I don't do CP <a class="h-anchor" href="#why-i-dont-do-cp" aria-label="Link to this section">#</a></h3>
 <p>Because I'd rather be building apps. I like building apps. Even since I played GTA:SA for the first time, I wanted to build cool apps and games, and that's what I do. That's precisely why I'm in this field, and I feel like building is a more appropriate use of my time.</p>
-<h3 id="difficulties">Difficulties</h3>
+<h3 id="difficulties">Difficulties <a class="h-anchor" href="#difficulties" aria-label="Link to this section">#</a></h3>
 <p>We're going through campus placements right now, and the lack of practice in solving coding challenges is really apparent to me. I can get through the easier, foundational problems just fine, but when deep concepts like Dynamic Programming and Backtracking are required, I'm of no use. This hurts my chances, I know, and I'm always thinking about doing more Leetcode and solving some challenges, but then again, I can never bring myself to actually do it. Why? First, because they're difficult, and quite demotivating. Second, I am lazy. That's it. It's not like you can't build apps and solve one problem on Leetcode daily.</p>
-<h3 id="my-recommendation">My recommendation</h3>
+<h3 id="my-recommendation">My recommendation <a class="h-anchor" href="#my-recommendation" aria-label="Link to this section">#</a></h3>
 <p>If you like competitive programming, good for you. You've got a bright future ahead. If you're like me, and think that sport programming is not a good fit for you, build. Keep building good apps. Contribute to open source. There are companies now that hire on the basis of take home assignments and how you tackle an engineering problems rather than having your draw an algorithm on a board.</p>
-<h3 id="but">BUT</h3>
+<h3 id="but">BUT <a class="h-anchor" href="#but" aria-label="Link to this section">#</a></h3>
 <p>If you want to get into Big Tech, I have some sad news for you: you'll need to do Leetcode. There's absolutely no other way around it. The way their assessments work is centerd on solving these algorithmic challenges, where they want to see how well you can design a solution to a problem. Aim to do anywhere between 1 to 3-4 problems on Leetcode daily and you'll be fine. Just keep in mind, that this is not a competition. Focus on writing clean, structured, modular code, and try explaining your solution to people. That'll help more than doing CP.</p>
-<h2 id="in-conclusion">In Conclusion,</h2>
+<h2 id="in-conclusion">In Conclusion, <a class="h-anchor" href="#in-conclusion" aria-label="Link to this section">#</a></h2>
 <p>Doing sport programming boils down a lot to your personal preferences. If you find it stimulating and interesting, by all means, devote your time to it. But, don't do it just because you think it's a gateway to big tech companies. There are other ways to get in, and besides, being a good engineer is far more important in my eyes than working at MAANG. That being said, do try to solve a couple questions daily on Leetcode, but remember to build a clean, modular solution with good conventions. They'll certainly help with your technical interviews.</p>]]></content:encoded>
     </item>
     <item>
@@ -1754,9 +1754,9 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
       <pubDate>Mon, 08 Nov 2021 00:00:00 GMT</pubDate>
       <description>A look at why I think not working at MAANG is not the end of the world.</description>
       <content:encoded><![CDATA[<p>Perhaps a little bit of clarification is in order: I do want to work at Google. They have an amazing engineering culture and excellent tooling for people like me. I'm just not aiming for it like it's the end of the world and the sole goal of my life.</p>
-<h3 id="so-the-first-thing-that-youd-obviously-ask-why-tho">So, the first thing that you'd obviously ask: Why tho?</h3>
+<h3 id="so-the-first-thing-that-youd-obviously-ask-why-tho">So, the first thing that you'd obviously ask: Why tho? <a class="h-anchor" href="#so-the-first-thing-that-youd-obviously-ask-why-tho" aria-label="Link to this section">#</a></h3>
 <p>Why. Alright.&lt;br /&gt;The first and the last thing that I wanna be is a good engineer that creates value. That's it. You don't necessarily have to be at MAANG to do that. You could do that in a homegrown startup or a small to medium company too. <strong>In my opinion, you'd get to create even more value there.</strong></p>
-<h3 id="how-do-i-create-more-value-while-not-working-at-maang">How do I create more value while not working at MAANG?</h3>
+<h3 id="how-do-i-create-more-value-while-not-working-at-maang">How do I create more value while not working at MAANG? <a class="h-anchor" href="#how-do-i-create-more-value-while-not-working-at-maang" aria-label="Link to this section">#</a></h3>
 <p>Let's first go ahead and take a peek at my perception of what this so-called term <em>value</em> means.&lt;br /&gt;When I say I'm creating value, in my mind, I'm doing one of the following things:</p>
 <ul>
 <li>I'm writing good quality code that will help users and earn my company a good profit.</li>
@@ -1771,9 +1771,9 @@ fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transacti
 <li>You can build tools for automation, auditing, and monitoring</li>
 <li>You'll almost be forced to use your engineering skills to solve very unique challenges.</li>
 </ul>
-<h3 id="everything-comes-at-a-price">Everything comes at a price</h3>
+<h3 id="everything-comes-at-a-price">Everything comes at a price <a class="h-anchor" href="#everything-comes-at-a-price" aria-label="Link to this section">#</a></h3>
 <p>You'll probably get less pay, fewer perks, and most probably longer working hours (if you're working at a startup building its first product, bid your work-life balance goodbye). But if you're ultimately happy while working, it won't matter.</p>
-<h3 id="my-personal-take">My personal take</h3>
+<h3 id="my-personal-take">My personal take <a class="h-anchor" href="#my-personal-take" aria-label="Link to this section">#</a></h3>
 <p>The world's top engineering talent works at MAANG, but what most people forget is that most of these people were already the world's topmost engineers before they joined. They were hired at MAANG because they had a knack for good engineering, not because they could solve 40 algorithm questions in 10 minutes. Right now, joining MAANG in India has become a bit like JEE. People are mindlessly completing courses and solving DSA questions like idiots, and in the process forget what Engineering is really about. While I myself occasionally enjoy an algorithmic puzzle every now and then, I find more joy in building cool apps.</p>
 <p>Engineering is about building good products that can help people. You can do that anywhere, MAANG or not.</p>
 <hr />

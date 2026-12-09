@@ -4,6 +4,7 @@ slug: "why-i-do-not-want-to-work-for-maang"
 date: "2021-11-08"
 updated: "2021-11-12"
 description: "A look at why I think not working at MAANG is not the end of the world."
+tags: ["career"]
 ---
 
 Perhaps a little bit of clarification is in order: I do want to work at Google. They have an amazing engineering culture and excellent tooling for people like me. I'm just not aiming for it like it's the end of the world and the sole goal of my life.

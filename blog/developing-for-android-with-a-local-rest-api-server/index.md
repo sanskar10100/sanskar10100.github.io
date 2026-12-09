@@ -3,7 +3,8 @@ title: "Developing for Android with a local REST API server"
 slug: "developing-for-android-with-a-local-rest-api-server"
 date: "2022-12-26"
 updated: "2023-01-09"
-description: "When you're building an Android app, chances are that it'll be interacting with the internet in some way. More often than not, this is through the use of…"
+description: "How to connect an Android emulator or physical device to a locally running REST API server using adb reverse port forwarding."
+tags: ["android","tooling"]
 ---
 
 When you're building an Android app, chances are that it'll be interacting with the internet in some way. More often than not, this is through the use of REST API.

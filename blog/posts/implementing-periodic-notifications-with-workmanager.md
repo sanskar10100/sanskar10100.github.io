@@ -5,6 +5,7 @@ date: "2022-04-09"
 updated: "2023-01-09"
 description: "An article on how I implemented daily reminders to log expenses on my app Transactions, first using FCM and then WorkManager."
 cover: "/blog/assets/implementing-periodic-notifications-with-workmanager/cover-cc44dfbe.png"
+tags: ["android","kotlin"]
 ---
 
 I had some free time on my hands this morning so I decided to work on an [issue](https://github.com/sanskar10100/Transactions/issues/48) for my app [Transactions](https://play.google.com/store/apps/details?id=dev.sanskar.transactions). The issue was to add a recurring notification feature that would remind the users of the app to log their transactions for the day.

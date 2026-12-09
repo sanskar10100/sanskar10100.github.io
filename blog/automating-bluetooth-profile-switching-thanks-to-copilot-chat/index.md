@@ -3,7 +3,8 @@ title: "Automating Bluetooth Profile switching thanks to Copilot Chat"
 slug: "automating-bluetooth-profile-switching-thanks-to-copilot-chat"
 date: "2023-10-09"
 updated: "2023-10-09"
-description: "A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…"
+description: "How I used GitHub Copilot Chat to automate switching Bluetooth headset audio profiles on Arch Linux."
+tags: ["ai","tooling"]
 ---
 
 A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI:

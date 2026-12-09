@@ -3,8 +3,9 @@ title: "Drawing Custom Alerts on Top of Bottom Sheets in Jetpack Compose"
 slug: "drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose"
 date: "2024-10-08"
 updated: "2025-06-27"
-description: "Bottom Sheets have become ubiquitous in Mobile design across Android and iOS. If you’re using Jetpack Compose, you’ll likely implement them using either…"
+description: "How to render custom global alerts and snackbars above Material 3 ModalBottomSheet in Jetpack Compose without z-order glitches."
 cover: "/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/cover-b2dcc560.jpeg"
+tags: ["android","compose","kotlin"]
 ---
 
 [![As Seen In - jetc.dev Newsletter Issue #236](https://img.shields.io/badge/As_Seen_In-jetc.dev_Newsletter_Issue_%23236-blue?logo=Jetpack+Compose&logoColor=white)](https://jetc.dev/issues/236.html)

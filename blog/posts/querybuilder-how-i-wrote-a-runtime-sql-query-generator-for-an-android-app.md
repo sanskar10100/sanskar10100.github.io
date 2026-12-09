@@ -3,8 +3,9 @@ title: "QueryBuilder: How I wrote a runtime SQL query generator for an Android a
 slug: "querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app"
 date: "2022-02-07"
 updated: "2024-10-08"
-description: "I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…"
+description: "How I built a runtime SQL query generator for Room in an Android expense tracker app to support flexible user filtering."
 cover: "/blog/assets/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/cover-ac46c9cf.png"
+tags: ["android","kotlin"]
 ---
 
 I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses made through cash or digital mediums. I mostly wrote it for my personal use, but it caught on with my friends and is now published on the [Play Store](https://play.google.com/store/apps/details?id=dev.sanskar.transactions).

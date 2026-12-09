@@ -8,17 +8,20 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/" />
     <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
-    <meta name="description" content="Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…" />
+    <meta name="description" content="Step-by-step guide to integrating Google Maps, Places autocomplete, and reverse geocoding in a Jetpack Compose Android app." />
     <meta property="og:title" content="Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose" />
-    <meta property="og:description" content="Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…" />
+    <meta property="og:description" content="Step-by-step guide to integrating Google Maps, Places autocomplete, and reverse geocoding in a Jetpack Compose Android app." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/" />
-    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="2023-01-08T00:00:00Z" />
     <meta property="article:modified_time" content="2023-05-02T00:00:00Z" />
     <meta property="article:author" content="Sanskar Agrawal" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose","description":"Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…","url":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/"},"datePublished":"2023-01-08T00:00:00Z","dateModified":"2023-05-02T00:00:00Z","wordCount":1631,"image":"https://sanskar10100.dev/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose","item":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/"}]}]</script>
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose","description":"Step-by-step guide to integrating Google Maps, Places autocomplete, and reverse geocoding in a Jetpack Compose Android app.","url":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/"},"datePublished":"2023-01-08T00:00:00Z","dateModified":"2023-05-02T00:00:00Z","wordCount":1631,"keywords":"android, compose, kotlin","image":"https://sanskar10100.dev/blog/assets/og/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose","item":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/"}]}]</script>
     <style>
         :root {
             color-scheme: light dark;
@@ -82,6 +85,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -89,6 +93,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -108,7 +148,13 @@
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -134,8 +180,29 @@
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -148,6 +215,7 @@
     <article>
         <h1>Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose</h1>
         <p class="post-meta"><time datetime="2023-01-08">8 January 2023</time> &middot; Updated 2 May 2023 &middot; 7 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=android">#android</a> <a class="tag-pill" href="/blog/?tag=compose">#compose</a> <a class="tag-pill" href="/blog/?tag=kotlin">#kotlin</a></p>
         <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png" alt="Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose" /></figure>
         <details class="toc">
         <summary>Table of contents</summary>
@@ -171,7 +239,7 @@
 <p>We will build a Map screen where users can select their current location. They can do so either by moving the marker to their desired location or by searching for a place in the <code>TextField</code>. The finished screen will look like this:</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-2-858868ed.jpeg" alt="" loading="lazy" /></figure>
 <p>Let's get started.</p>
-<h2 id="1-google-maps-platform">1. Google Maps Platform</h2>
+<h2 id="1-google-maps-platform">1. Google Maps Platform <a class="h-anchor" href="#1-google-maps-platform" aria-label="Link to this section">#</a></h2>
 <p>To use the Google Maps platform, you must create a Google Cloud project, link it to a billing account, and enable the Google Maps SDK for Android.</p>
 <blockquote><p>At the time of writing, Google Maps provides all projects with $200 credit that recurs monthly. That means that you likely won't be paying anything until you have a lot of users. Your billing account will only be charged if you spend more than $200 in a month.</p></blockquote>
 <p>To do so, follow these steps:</p>
@@ -196,7 +264,7 @@
      properties.getProperty(&quot;MAPS_API_KEY&quot;)
  )</code></pre>
 <p> This will create a new BuildConfig field from the key that you have defined in your <code>local.properties</code> file, which can be used anywhere in the app by referencing <code>BuildConfig.MAPS_API_KEY</code>.</p>
-<h2 id="2-googlemap-composable">2. GoogleMap Composable</h2>
+<h2 id="2-googlemap-composable">2. GoogleMap Composable <a class="h-anchor" href="#2-googlemap-composable" aria-label="Link to this section">#</a></h2>
 <p>To display a Google Map in your Compose-based Android app, you can use the <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">SDK for compose</a>. It wraps an AndroidView under the hood and gives you several good abstractions that'll help you write idiomatic Compose code. Instructions on integrating the SDK are provided via the <a href="https://github.com/googlemaps/android-maps-compose/blob/main/README.md" target="_blank" rel="noopener">README</a> of the project.</p>
 <p>We want our map to initially be focused on the user's current location. To obtain the current location, we'll need</p>
 <ol>
@@ -463,7 +531,7 @@ private fun locationEnabled(): Boolean {
 }</code></pre>
 <p>And our app looks like this:</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-3-bd6b25f5.jpeg" alt="" loading="lazy" /></figure>
-<h3 id="lets-add-a-marker">Let's add a marker</h3>
+<h3 id="lets-add-a-marker">Let's add a marker <a class="h-anchor" href="#lets-add-a-marker" aria-label="Link to this section">#</a></h3>
 <p>The <code>GoogleMap</code> composable has a content parameter, so we can pass it more composables that it'll render on the surface. One such Composable is <code>Marker</code>. Here's how you can use it:</p>
 <pre><code class="language-kotlin">GoogleMap(
     modifier = Modifier.fillMaxSize(),
@@ -476,7 +544,7 @@ private fun locationEnabled(): Boolean {
     )
 }</code></pre>
 <p>This code emits a marker that's always centered on the map since it uses the map's camera position to derive its own position. The user can move the map to center the marker anywhere they'd like. You can also add attributes like title, snippets and even configure onClick behavior.</p>
-<h2 id="3-places-api">3. Places API</h2>
+<h2 id="3-places-api">3. Places API <a class="h-anchor" href="#3-places-api" aria-label="Link to this section">#</a></h2>
 <p>We use the Places API to provide autocomplete in textfields. Our intention is to achieve UI like this:</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-4-34968af5.gif" alt="" loading="lazy" /></figure>
 <p>Here, the user can search for any place and select a result from the autocomplete. Upon selection, the map moves to the place as well.</p>
@@ -616,7 +684,7 @@ fun searchPlaces(query: String) {
             }
     }</code></pre>
 <p>So, as soon as the user selects an autocomplete result in the UI, this method is called and executes an update in the map's camera position. We have successfully implemented the Places Autocomplete API and integrated it with our <code>GoogleMap</code>. yay!</p>
-<h2 id="4-reverse-geocoding-api">4. Reverse Geocoding API</h2>
+<h2 id="4-reverse-geocoding-api">4. Reverse Geocoding API <a class="h-anchor" href="#4-reverse-geocoding-api" aria-label="Link to this section">#</a></h2>
 <p>Now we need to handle the last use-case where the address in the textfield should update whenever the marker is moved. To do this, we use the process of Reverse Geocoding, where we convert lat-long coordinates to an address.</p>
 <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-5-dcec89b5.gif" alt="" loading="lazy" /></figure>
 <p>Handling this case is sufficiently trivial. First, we move the <code>text</code> state variable that's used by the <code>TextField</code> to the ViewModel. Once that's done, let's add a <code>LaunchedEffect</code> that'll tell us when the camera position has changed:</p>
@@ -643,8 +711,13 @@ fun searchPlaces(query: String) {
 <p><strong>I hope this article was helpful to you. Consider leaving a thumbs up if you liked it.</strong></p>
     </article>
     <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/developing-for-android-with-a-local-rest-api-server/">Developing for Android with a local REST API server</a></div>
+        <div class="post-nav-next"><span class="post-nav-label">Newer &rarr;</span><a href="/blog/context-receivers-in-kotlin-an-example/">Context Receivers in Kotlin: An Example</a></div>
+    </nav>
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
     </footer>
+    <script>(function(){document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});})();</script>
 </body>
 </html>

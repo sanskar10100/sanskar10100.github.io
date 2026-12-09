@@ -3,7 +3,8 @@ title: "Android Dev Summit 2026"
 slug: "android-dev-summit-2026"
 date: "2026-11-04"
 updated: "2026-11-04"
-description: "Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…"
+description: "Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates."
+tags: ["android","ai"]
 ---
 
 Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy.

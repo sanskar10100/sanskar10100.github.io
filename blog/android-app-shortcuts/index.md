@@ -5,6 +5,7 @@ date: "2021-12-11"
 updated: "2021-12-11"
 description: "Learn how to build launcher shortcuts into your Android apps."
 cover: "/blog/assets/android-app-shortcuts/cover-71852420.jpeg"
+tags: ["android","kotlin"]
 ---
 
 Most popular apps on Android phones have launcher shortcuts; app-specific destinations or features that appear when you long tap their icon in the launcher.

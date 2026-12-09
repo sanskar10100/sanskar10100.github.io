@@ -8,17 +8,20 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/" />
     <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
-    <meta name="description" content=".tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…" />
+    <meta name="description" content="Step-by-step guide to claiming a free .tech domain, wiring it to GitHub Pages, and enabling free SSL via Cloudflare." />
     <meta property="og:title" content="How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate" />
-    <meta property="og:description" content=".tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…" />
+    <meta property="og:description" content="Step-by-step guide to claiming a free .tech domain, wiring it to GitHub Pages, and enabling free SSL via Cloudflare." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/" />
-    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/cover-dd33d77a.png" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="2021-12-31T00:00:00Z" />
     <meta property="article:modified_time" content="2021-12-31T00:00:00Z" />
     <meta property="article:author" content="Sanskar Agrawal" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate","description":".tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…","url":"https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/"},"datePublished":"2021-12-31T00:00:00Z","dateModified":"2021-12-31T00:00:00Z","wordCount":532,"image":"https://sanskar10100.dev/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/cover-dd33d77a.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate","item":"https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/"}]}]</script>
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate","description":"Step-by-step guide to claiming a free .tech domain, wiring it to GitHub Pages, and enabling free SSL via Cloudflare.","url":"https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/"},"datePublished":"2021-12-31T00:00:00Z","dateModified":"2021-12-31T00:00:00Z","wordCount":532,"keywords":"tooling","image":"https://sanskar10100.dev/blog/assets/og/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate","item":"https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/"}]}]</script>
     <style>
         :root {
             color-scheme: light dark;
@@ -82,6 +85,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -89,6 +93,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -108,7 +148,13 @@
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -134,8 +180,29 @@
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -148,12 +215,13 @@
     <article>
         <h1>How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate</h1>
         <p class="post-meta"><time datetime="2021-12-31">31 December 2021</time> &middot; 2 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=tooling">#tooling</a></p>
         <figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/cover-dd33d77a.png" alt="How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate" /></figure>
         
         <p>.tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your website. You can get one for free (for a year) by signing up for the GitHub Student Developer Pack <a href="https://education.github.com/pack" target="_blank" rel="noopener">here</a> </p>
 <figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-1-dd33d77a.png" alt="" loading="lazy" /></figure>
 <p>After you've received the confirmation for the student developer pack, head over to https://get.tech and find a domain you like. During checkout, just authorize with your GitHub account to get the license for free for a year.</p>
-<h2 id="setting-up-the-custom-domain">Setting up the custom domain</h2>
+<h2 id="setting-up-the-custom-domain">Setting up the custom domain <a class="h-anchor" href="#setting-up-the-custom-domain" aria-label="Link to this section">#</a></h2>
 <p>After you get the domain, you'll be redirected to the console. It'll look something like this:</p>
 <figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-2-02d84c6d.png" alt="" loading="lazy" /></figure>
 <p>Open up the list of orders, and navigate to your recently availed domain name. It'll look something like this:</p>
@@ -177,7 +245,7 @@
 <ul>
 <li>It may take some time (up to 72 hours) for the new DNS to propagate. Head over to your GitHub page settings, and add your custom domain. If GitHub can verify your domain, you're all set up, and can now use your custom domain. If not, then you're gonna have to come back later.</li>
 </ul>
-<h2 id="to-obtain-the-free-ssl-certificate-from-cloudfare">To Obtain the free SSL certificate from CloudFare</h2>
+<h2 id="to-obtain-the-free-ssl-certificate-from-cloudfare">To Obtain the free SSL certificate from CloudFare <a class="h-anchor" href="#to-obtain-the-free-ssl-certificate-from-cloudfare" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Sign up for a Cloudflare account.</li>
 <li>Register your custom domain, as below: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-8-f74c2569.png" alt="image.png" loading="lazy" /></li>
@@ -191,8 +259,13 @@
 <p>That's it! You just connected your free for 1 year .tech custom domain to your GitHub pages site and got a free universal SSL certificate!</p>
     </article>
     <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/android-app-shortcuts/">Android App Shortcuts</a></div>
+        <div class="post-nav-next"><span class="post-nav-label">Newer &rarr;</span><a href="/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/">QueryBuilder: How I wrote a runtime SQL query generator for an Android app</a></div>
+    </nav>
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
     </footer>
+    <script>(function(){document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});})();</script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const POSTS_DIR = path.join(REPO_ROOT, 'blog', 'posts');
@@ -175,7 +176,10 @@ function renderMarkdown(md) {
       const level = headingMatch[1].length;
       const content = renderInline(headingMatch[2].trim());
       const id = slugifyHeading(headingMatch[2]);
-      out.push(`<h${level} id="${id}">${content}</h${level}>`);
+      const anchor = level === 2 || level === 3
+        ? ` <a class="h-anchor" href="#${id}" aria-label="Link to this section">#</a>`
+        : '';
+      out.push(`<h${level} id="${id}">${content}${anchor}</h${level}>`);
       i++;
       continue;
     }
@@ -328,6 +332,7 @@ const BASE_CSS = `
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -335,6 +340,42 @@ const BASE_CSS = `
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -395,9 +436,9 @@ ${items}
     </details>`;
 }
 
-function buildPostPage(post) {
+function buildPostPage(post, prevPost, nextPost) {
   const url = `${SITE_URL}/blog/${post.slug}/`;
-  const ogImage = post.cover ? `${SITE_URL}${post.cover}` : `${SITE_URL}/favicon.png`;
+  const ogImage = `${SITE_URL}/blog/assets/og/${post.slug}.png`;
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -409,6 +450,7 @@ function buildPostPage(post) {
       datePublished: `${post.date}T00:00:00Z`,
       dateModified: `${post.updated || post.date}T00:00:00Z`,
       wordCount: post.words,
+      keywords: post.tags.join(', '),
       image: ogImage,
       author: {
         '@type': 'Person',
@@ -444,11 +486,28 @@ function buildPostPage(post) {
 
   const readNote = ` &middot; ${post.minutes} min read`;
 
+  const tagsHtml = post.tags.length
+    ? `<p class="post-tags">${post.tags.map((t) => `<a class="tag-pill" href="/blog/?tag=${encodeURIComponent(t)}">#${escapeHtml(t)}</a>`).join(' ')}</p>`
+    : '';
+
   const coverHtml = post.cover
     ? `<figure><img src="${escapeHtml(post.cover)}" alt="${escapeHtml(post.title)}" /></figure>`
     : '';
 
   const tocHtml = buildTocHtml(post.headings);
+
+  const prevNextHtml =
+    prevPost || nextPost
+      ? `<nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev">${prevPost ? `<span class="post-nav-label">&larr; Older</span><a href="/blog/${prevPost.slug}/">${escapeHtml(prevPost.title)}</a>` : ''}</div>
+        <div class="post-nav-next">${nextPost ? `<span class="post-nav-label">Newer &rarr;</span><a href="/blog/${nextPost.slug}/">${escapeHtml(nextPost.title)}</a>` : ''}</div>
+    </nav>`
+      : '';
+
+  const hasCodeBlock = post.html.includes('<pre><code');
+  const copyScript = hasCodeBlock
+    ? `\n    <script>(function(){document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});})();</script>`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -466,17 +525,26 @@ function buildPostPage(post) {
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="${post.date}T00:00:00Z" />
     <meta property="article:modified_time" content="${post.updated || post.date}T00:00:00Z" />
     <meta property="article:author" content="${AUTHOR_NAME}" />
-    <meta name="twitter:card" content="${post.cover ? 'summary_large_image' : 'summary'}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${ogImage}" />
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
     <style>
         ${BASE_CSS}
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -502,8 +570,29 @@ function buildPostPage(post) {
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -516,33 +605,56 @@ function buildPostPage(post) {
     <article>
         <h1>${escapeHtml(post.title)}</h1>
         <p class="post-meta"><time datetime="${post.date}">${formatDate(post.date)}</time>${updatedNote}${readNote}</p>
+        ${tagsHtml}
         ${coverHtml}
         ${tocHtml}
         ${post.html}
     </article>
     <hr />
+    ${prevNextHtml}
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/${post.slug}/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
-    </footer>
+    </footer>${copyScript}
 </body>
 </html>
 `;
 }
 
 function buildBlogIndex(posts) {
+  const tagCounts = new Map();
+  for (const p of posts) {
+    for (const t of p.tags || []) {
+      tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+    }
+  }
+  const allTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+  const tagButtonsHtml = allTags.length
+    ? `<div class="tag-bar" role="group" aria-label="Filter by tag">
+        <button type="button" class="tag-btn active" data-tag="">All (${posts.length})</button>
+        ${allTags.map(([t, c]) => `<button type="button" class="tag-btn" data-tag="${escapeHtml(t)}">#${escapeHtml(t)} (${c})</button>`).join('\n        ')}
+    </div>`
+    : '';
+
   const itemsHtml = posts
     .map((p) => {
       const searchData = escapeHtml(`${p.title} ${p.description} ${(p.tags || []).join(' ')} ${p.source || ''} ${p.date}`.toLowerCase());
+      const tagsAttr = escapeHtml((p.tags || []).join(','));
       const href = p.externalUrl ? escapeHtml(p.externalUrl) : `/blog/${p.slug}/`;
       const linkAttrs = p.externalUrl ? ' target="_blank" rel="noopener"' : '';
       const sourceBadge = p.source ? ` &middot; ${escapeHtml(p.source)} &#8599;` : p.externalUrl ? ' &#8599;' : '';
-      return `    <div class="post-item" data-search="${searchData}">
+      const itemTags = (p.tags || []).length
+        ? `\n        <div class="item-tags">${p.tags.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join(' ')}</div>`
+        : '';
+      return `    <div class="post-item" data-search="${searchData}" data-tags="${tagsAttr}">
         <div class="post-date"><time datetime="${p.date}">${formatDate(p.date)}</time>${sourceBadge}</div>
         <div class="post-title"><a href="${href}"${linkAttrs}>${escapeHtml(p.title)}</a></div>
-        <p class="post-desc">${escapeHtml(p.description)}</p>
+        <p class="post-desc">${escapeHtml(p.description)}</p>${itemTags}
     </div>`;
     })
     .join('\n');
+
+  const ogImage = `${SITE_URL}/blog/assets/og/blog-index.png`;
 
   return `<!doctype html>
 <html lang="en">
@@ -559,8 +671,11 @@ function buildBlogIndex(posts) {
     <meta property="og:description" content="${escapeHtml(SITE_DESC)}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${SITE_URL}/blog/" />
-    <meta property="og:image" content="${SITE_URL}/favicon.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${ogImage}" />
     <style>
         ${BASE_CSS}
         .header-row {
@@ -577,13 +692,38 @@ function buildBlogIndex(posts) {
             width: 100%;
             box-sizing: border-box;
             padding: 8px 12px;
-            margin: 8px 0 24px 0;
+            margin: 8px 0 12px 0;
             font: inherit;
             font-size: 0.95rem;
             border-radius: 6px;
             border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
             background: transparent;
             color: inherit;
+        }
+        .tag-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 24px 0;
+        }
+        .tag-btn {
+            font: inherit;
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            opacity: 0.78;
+        }
+        .tag-btn:hover {
+            opacity: 1;
+        }
+        .tag-btn.active {
+            opacity: 1;
+            font-weight: 600;
+            background: color-mix(in srgb, currentColor 12%, transparent);
         }
         .post-item {
             margin-bottom: 24px;
@@ -603,6 +743,12 @@ function buildBlogIndex(posts) {
             opacity: 0.85;
             margin: 0;
         }
+        .item-tags {
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
         #empty {
             display: none;
             opacity: 0.7;
@@ -617,7 +763,8 @@ function buildBlogIndex(posts) {
         <h1>Blog</h1>
         <a class="rss-link" href="/blog/feed.xml">RSS</a>
     </div>
-    <input type="search" id="search" placeholder="Search articles..." aria-label="Search articles" />
+    <input type="search" id="search" placeholder="Search articles by title, topic, or tag..." aria-label="Search articles" />
+    ${tagButtonsHtml}
     <div id="posts">
 ${itemsHtml}
     </div>
@@ -626,17 +773,39 @@ ${itemsHtml}
         (function () {
             var input = document.getElementById('search');
             var items = Array.prototype.slice.call(document.querySelectorAll('.post-item'));
+            var buttons = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
             var empty = document.getElementById('empty');
-            input.addEventListener('input', function () {
+            var activeTag = '';
+
+            function apply() {
                 var q = input.value.trim().toLowerCase();
                 var visible = 0;
                 items.forEach(function (el) {
-                    var match = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+                    var tags = (el.getAttribute('data-tags') || '').split(',');
+                    var tagOk = !activeTag || tags.indexOf(activeTag) !== -1;
+                    var textOk = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+                    var match = tagOk && textOk;
                     el.style.display = match ? '' : 'none';
                     if (match) visible++;
                 });
                 empty.style.display = visible === 0 ? 'block' : 'none';
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activeTag = btn.getAttribute('data-tag') || '';
+                    buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+                    apply();
+                });
             });
+
+            input.addEventListener('input', apply);
+
+            var initTag = new URLSearchParams(window.location.search).get('tag');
+            if (initTag) {
+                var target = buttons.find(function (b) { return b.getAttribute('data-tag') === initTag; });
+                if (target) target.click();
+            }
         })();
     </script>
 </body>
@@ -753,6 +922,7 @@ function main() {
   for (const file of files) {
     const raw = fs.readFileSync(path.join(POSTS_DIR, file), 'utf8');
     const { meta, body } = parseFrontmatter(raw);
+    if (meta.draft === true || meta.draft === 'true') continue;
     const slug = meta.slug || file.replace(/\.md$/, '');
     const externalUrl = meta.externalUrl || '';
     const source = meta.source || '';
@@ -781,12 +951,37 @@ function main() {
   // Sort newest first
   posts.sort((a, b) => b.date.localeCompare(a.date));
 
+  const localPosts = posts.filter((p) => !p.externalUrl);
+
+  // Generate OG social cards (1200x630 PNG)
+  const ogDir = path.join(BLOG_DIR, 'assets', 'og');
+  const ogScript = path.join(REPO_ROOT, 'scripts', 'generate-og.py');
+  if (fs.existsSync(ogScript)) {
+    const ogJobs = [
+      {
+        outPath: path.join(ogDir, 'blog-index.png'),
+        title: SITE_TITLE,
+        subtitle: SITE_DESC,
+        meta: `${posts.length} articles`,
+      },
+      ...localPosts.map((p) => ({
+        outPath: path.join(ogDir, `${p.slug}.png`),
+        title: p.title,
+        subtitle: p.description,
+        meta: `${formatDate(p.date)} · ${p.minutes} min read`,
+      })),
+    ];
+    execFileSync('python3', [ogScript], { input: JSON.stringify(ogJobs) });
+  }
+
   // Write individual post pages + raw markdown mirrors (local posts only)
-  for (const post of posts) {
-    if (post.externalUrl) continue;
+  for (let i = 0; i < localPosts.length; i++) {
+    const post = localPosts[i];
+    const nextPost = i > 0 ? localPosts[i - 1] : null; // newer
+    const prevPost = i < localPosts.length - 1 ? localPosts[i + 1] : null; // older
     const postDir = path.join(BLOG_DIR, post.slug);
     fs.mkdirSync(postDir, { recursive: true });
-    fs.writeFileSync(path.join(postDir, 'index.html'), buildPostPage(post));
+    fs.writeFileSync(path.join(postDir, 'index.html'), buildPostPage(post, prevPost, nextPost));
     fs.writeFileSync(path.join(postDir, 'index.md'), post.raw);
   }
 

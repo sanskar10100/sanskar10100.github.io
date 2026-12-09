@@ -8,17 +8,20 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/" />
     <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
-    <meta name="description" content="Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the context from the call-site when a function is called. To…" />
+    <meta name="description" content="A practical walkthrough of Kotlin Context Receivers with a concrete example showing how call-site context simplifies code." />
     <meta property="og:title" content="Context Receivers in Kotlin: An Example" />
-    <meta property="og:description" content="Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the context from the call-site when a function is called. To…" />
+    <meta property="og:description" content="A practical walkthrough of Kotlin Context Receivers with a concrete example showing how call-site context simplifies code." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/" />
-    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/context-receivers-in-kotlin-an-example/cover-62cbb2e6.png" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/context-receivers-in-kotlin-an-example.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="article:published_time" content="2023-02-26T00:00:00Z" />
     <meta property="article:modified_time" content="2023-02-26T00:00:00Z" />
     <meta property="article:author" content="Sanskar Agrawal" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Context Receivers in Kotlin: An Example","description":"Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the context from the call-site when a function is called. To…","url":"https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/"},"datePublished":"2023-02-26T00:00:00Z","dateModified":"2023-02-26T00:00:00Z","wordCount":606,"image":"https://sanskar10100.dev/blog/assets/context-receivers-in-kotlin-an-example/cover-62cbb2e6.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Context Receivers in Kotlin: An Example","item":"https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/"}]}]</script>
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/context-receivers-in-kotlin-an-example.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Context Receivers in Kotlin: An Example","description":"A practical walkthrough of Kotlin Context Receivers with a concrete example showing how call-site context simplifies code.","url":"https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/"},"datePublished":"2023-02-26T00:00:00Z","dateModified":"2023-02-26T00:00:00Z","wordCount":606,"keywords":"kotlin, android","image":"https://sanskar10100.dev/blog/assets/og/context-receivers-in-kotlin-an-example.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Context Receivers in Kotlin: An Example","item":"https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/"}]}]</script>
     <style>
         :root {
             color-scheme: light dark;
@@ -82,6 +85,7 @@
             border-radius: 4px;
         }
         pre {
+            position: relative;
             overflow-x: auto;
             padding: 12px 14px;
             border-radius: 6px;
@@ -89,6 +93,42 @@
             background: color-mix(in srgb, currentColor 5%, transparent);
             font-size: 0.9rem;
             line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
         }
         code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -108,7 +148,13 @@
         .post-meta {
             font-size: 0.9rem;
             opacity: 0.7;
-            margin: -8px 0 24px 0;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
         .toc {
             margin: 0 0 24px 0;
@@ -134,8 +180,29 @@
             font-size: 0.88rem;
             opacity: 0.9;
         }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
         .post-footer {
-            margin-top: 32px;
+            margin-top: 16px;
             font-size: 0.9rem;
             opacity: 0.8;
         }
@@ -148,6 +215,7 @@
     <article>
         <h1>Context Receivers in Kotlin: An Example</h1>
         <p class="post-meta"><time datetime="2023-02-26">26 February 2023</time> &middot; 3 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=kotlin">#kotlin</a> <a class="tag-pill" href="/blog/?tag=android">#android</a></p>
         <figure><img src="/blog/assets/context-receivers-in-kotlin-an-example/cover-62cbb2e6.png" alt="Context Receivers in Kotlin: An Example" /></figure>
         <details class="toc">
         <summary>Table of contents</summary>
@@ -159,7 +227,7 @@
         </ul>
     </details>
         <p>Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the <code>context</code> from the call-site when a function is called. To understand it and its utility, let's first take a look at a similar feature available in the language.</p>
-<h3 id="extension-functions">Extension Functions</h3>
+<h3 id="extension-functions">Extension Functions <a class="h-anchor" href="#extension-functions" aria-label="Link to this section">#</a></h3>
 <p>In Kotlin, Extension functions have proven to be an extremely useful feature. They can be used to extend the functionality of a class without inheriting it, and prove extremely useful when you have to define utility methods.</p>
 <p>Say you wanted to write a utility method that reverses an integer. You could write something like this:</p>
 <pre><code class="language-kotlin">fun reverse(number: Int): Int {
@@ -186,7 +254,7 @@ println(reverse(12345))</code></pre>
 
 println(12345.reverse())</code></pre>
 <p>When we're using Extension Functions, the object that it is being called upon is called the <strong>receiver.</strong></p>
-<h3 id="limitation-single-receiver">Limitation: Single Receiver</h3>
+<h3 id="limitation-single-receiver">Limitation: Single Receiver <a class="h-anchor" href="#limitation-single-receiver" aria-label="Link to this section">#</a></h3>
 <p>With extension functions, we can only use a single receiver at a time. There are some use cases that warrant the usage of 2 or more receivers.</p>
 <p>As an example, consider the case where we're using <a href="https://developer.android.com/kotlin/flow/stateflow-and-sharedflow" target="_blank" rel="noopener"><code>StateFlow</code></a> instead of <code>LiveData</code> to make the UI reactive to state change. The correct method to collect a <code>StateFlow</code> in a <code>Fragment</code> looks like this:</p>
 <pre><code class="language-kotlin">viewLifecycleOwner.lifecycleScope.launch {
@@ -230,7 +298,7 @@ viewModel.state.collectWithLifecycle(this) {
     // ...
 }</code></pre>
 <p>Now that's neat. Looks a lot like the <code>observe</code> method of a <code>LiveData</code> right?</p>
-<h3 id="context-receivers">Context Receivers</h3>
+<h3 id="context-receivers">Context Receivers <a class="h-anchor" href="#context-receivers" aria-label="Link to this section">#</a></h3>
 <p>Being programmers, we have a bad habit of trying to write clever code, so your mind naturally wonders: What if we could have the <code>Fragment</code> context just be implicitly available in the function body? That'd be great. And that's exactly where Context Receivers help us. For a good explanation of how they work, see <a href="https://kt.academy/article/fk-context-receivers" target="_blank" rel="noopener">this</a>. In short, using context receiver syntax, we can have as many receivers for our function as we'd like, meaning we can get any scope we want. Consider this example:</p>
 <pre><code class="language-kotlin">class A {
     val x = 10
@@ -254,7 +322,7 @@ fun main() {
     }
 }</code></pre>
 <p>No need to pass arguments. We can access <code>x</code> and <code>y</code> inside <code>printValues</code> since when we call it, contexts of both classes <code>A,</code> and <code>B</code> are available, and that's seemingly transferred to our method.</p>
-<h3 id="best-version-of-our-code-using-context-receivers">Best version of our code using Context Receivers</h3>
+<h3 id="best-version-of-our-code-using-context-receivers">Best version of our code using Context Receivers <a class="h-anchor" href="#best-version-of-our-code-using-context-receivers" aria-label="Link to this section">#</a></h3>
 <p>To use Context Receivers on Android, add this to the <code>kotlinOptions</code> block in your app-level <code>build.gradle</code> file:</p>
 <pre><code class="language-kotlin">freeCompilerArgs = [&quot;-Xcontext-receivers&quot;]
 
@@ -290,8 +358,13 @@ viewModel.state.collectWithLifecycle {
 <p>Arrivederci!</p>
     </article>
     <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/">Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose</a></div>
+        <div class="post-nav-next"><span class="post-nav-label">Newer &rarr;</span><a href="/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/">Automating Bluetooth Profile switching thanks to Copilot Chat</a></div>
+    </nav>
     <footer class="post-footer">
         <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/context-receivers-in-kotlin-an-example/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
     </footer>
+    <script>(function(){document.querySelectorAll('pre').forEach(function(pre){var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);});};pre.appendChild(b);});})();</script>
 </body>
 </html>
