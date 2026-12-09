@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Android Dev Summit 2026 — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/android-dev-summit-2026/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…" />
+    <meta property="og:title" content="Android Dev Summit 2026" />
+    <meta property="og:description" content="Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/android-dev-summit-2026/" />
+    <meta property="og:image" content="https://sanskar10100.dev/favicon.png" />
+    <meta property="article:published_time" content="2026-11-04T00:00:00Z" />
+    <meta property="article:modified_time" content="2026-11-04T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android Dev Summit 2026","description":"Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…","url":"https://sanskar10100.dev/blog/android-dev-summit-2026/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/android-dev-summit-2026/"},"datePublished":"2026-11-04T00:00:00Z","dateModified":"2026-11-04T00:00:00Z","wordCount":187,"image":"https://sanskar10100.dev/favicon.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Android Dev Summit 2026","item":"https://sanskar10100.dev/blog/android-dev-summit-2026/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 24px 0;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-footer {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>Android Dev Summit 2026</h1>
+        <p class="post-meta"><time datetime="2026-11-04">4 November 2026</time> &middot; 1 min read</p>
+        
+        
+        <p>Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy.</p>
+<p>Standouts for me:</p>
+<ul>
+<li>A2UI: Most interesting is that the agents can patch the UI and it's all very seamless with transitions, especially here: <a href="https://www.youtube.com/live/8Lmv7LGgL4E?t=1565" target="_blank" rel="noopener">https://www.youtube.com/live/8Lmv7LGgL4E?t=1565</a></li>
+<li>Android MCP: App Functions were already in preview, but nice to see them finally evolving into a system wide MCP solution. An important boundary will be what goes to a server MCP vs what remains an app level MCP. Anything with offline function, like a local expense manager would probably opt for the latter.</li>
+<li>New Graphics APIs: Most important for me personally is the new backdrop APIs. A common UI pattern lately, hoping that the native implementation will bring better performance.</li>
+<li>Android CLI updates: My agents already work on top of the android cli now. Everything from rendering previews to running the app. android prototype seems like a great way to build a faster verification loop without having to go through e2e steps.</li>
+</ul>
+<p>Still sifting through everything, I'm sure there's a lot more to unpack. Full playlist here: <a href="https://www.youtube.com/playlist?list=PLQZJH-fZcZcc" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLQZJH-fZcZcc</a></p>
+    </article>
+    <hr />
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/android-dev-summit-2026/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>

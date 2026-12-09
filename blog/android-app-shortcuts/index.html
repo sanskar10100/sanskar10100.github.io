@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Android App Shortcuts — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/android-app-shortcuts/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="Learn how to build launcher shortcuts into your Android apps." />
+    <meta property="og:title" content="Android App Shortcuts" />
+    <meta property="og:description" content="Learn how to build launcher shortcuts into your Android apps." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/android-app-shortcuts/" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/android-app-shortcuts/cover-71852420.jpeg" />
+    <meta property="article:published_time" content="2021-12-11T00:00:00Z" />
+    <meta property="article:modified_time" content="2021-12-11T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android App Shortcuts","description":"Learn how to build launcher shortcuts into your Android apps.","url":"https://sanskar10100.dev/blog/android-app-shortcuts/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/android-app-shortcuts/"},"datePublished":"2021-12-11T00:00:00Z","dateModified":"2021-12-11T00:00:00Z","wordCount":294,"image":"https://sanskar10100.dev/blog/assets/android-app-shortcuts/cover-71852420.jpeg","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Android App Shortcuts","item":"https://sanskar10100.dev/blog/android-app-shortcuts/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 24px 0;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-footer {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>Android App Shortcuts</h1>
+        <p class="post-meta"><time datetime="2021-12-11">11 December 2021</time> &middot; 1 min read</p>
+        <figure><img src="/blog/assets/android-app-shortcuts/cover-71852420.jpeg" alt="Android App Shortcuts" /></figure>
+        <details class="toc">
+        <summary>Table of contents</summary>
+        <ul>
+<li class="toc-l2"><a href="#static-shortcuts">Static Shortcuts</a></li>
+<li class="toc-l2"><a href="#how-to-add-a-static-shortcut">How to add a static shortcut?</a></li>
+<li class="toc-l2"><a href="#optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture</a></li>
+        </ul>
+    </details>
+        <p>Most popular apps on Android phones have launcher shortcuts; app-specific destinations or features that appear when you long tap their icon in the launcher.</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-1-71852420.jpeg" alt="App Shortcuts" loading="lazy" /><figcaption>App Shortcuts</figcaption></figure>
+<p>Users can even drag the shortcuts outside to your home screen as demoed below:</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-2-c7f3b8c2.gif" alt="" loading="lazy" /></figure>
+<p>This has been available since Android Nougat (Android 7.1). Even if your app has a lower minSdkVersion (Around Lollipop or even lower), you can set an attribute <code>tools:targetApi=&quot;n_mr1&quot;</code> in the shortcuts.xml that we'll define soon.</p>
+<h2 id="static-shortcuts">Static Shortcuts</h2>
+<p>In this article, we're gonna look at static shortcuts <strong>only</strong>, which are basically intents that open up different activities in your app. I'll also offer the solution that I used for my fragment-centric app. There are also dynamic shortcuts that apps like WhatsApp and Telegram use which change with time - they won't be covered here. For more information, consider checking the official docs: <a href="https://developer.android.com/guide/topics/ui/shortcuts/" target="_blank" rel="noopener">App Shortcuts</a></p>
+<h2 id="how-to-add-a-static-shortcut">How to add a static shortcut?</h2>
+<p>Create an Android Resource Directory under <code>res</code> and name it <code>xml</code></p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-3-c5cfd6ad.png" alt="" loading="lazy" /></figure>
+<p>Add a new <strong>XML Resource File</strong> under <code>xml</code> with the name shortcuts</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-4-6dfd95dc.png" alt="" loading="lazy" /></figure>
+<p>A newly generated shortcuts.xml appears. Replace it with this XML:</p>
+<pre><code class="language-XML">&lt;shortcuts xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;shortcut
+        android:shortcutId=&quot;your_id_here&quot;
+        android:enabled=&quot;true&quot;
+        android:icon=&quot;your_icon_drawable_here&quot;
+        android:shortcutShortLabel=&quot;your_string_resource_label_here&quot;
+        android:shortcutLongLabel=&quot;your_string_resource_long_label_here&quot;
+        tools:targetApi=&quot;n_mr1&quot;&gt;
+        &lt;intent
+            android:action=&quot;some_action_name&quot;
+            android:targetPackage=&quot;your.package.name&quot; 
+            android:targetClass=&quot;activity.package.name&quot; /&gt;
+    &lt;/shortcut&gt;
+    &lt;!-- More Shortcut Tags --&gt;
+&lt;/shortcuts&gt;</code></pre>
+<p>Here is a screenshot of mine:</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-5-1901020d.png" alt="" loading="lazy" /></figure>
+<p>Add your shortcut meta-data under the host or target <code>activity</code> tag in your <code>AndroidManifests.xml</code> like this:</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-6-ea65546d.png" alt="" loading="lazy" /></figure>
+<h2 id="optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture</h2>
+<p>If you're using a single activity with multiple fragments or similar architecture in your app, just match the intent action attribute inside your host activity with the one you specified in <code>shortcuts.xml</code>, like this:</p>
+<pre><code class="language-Kotlin">when (intent.action) {
+           // If intent action matches, navigate to that fragment.
+            &quot;shortcut_add_transaction&quot; -&gt; navController.navigate(HomeFragmentDirections.actionHomeFragmentToAddTransactionFragment())
+}</code></pre>
+<p>And Ta-Da! You just added an app shortcut! Now users can easily access top destinations in your app, right from the launcher.</p>
+    </article>
+    <hr />
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/android-app-shortcuts/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>

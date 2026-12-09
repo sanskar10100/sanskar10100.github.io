@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…" />
+    <meta property="og:title" content="Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose" />
+    <meta property="og:description" content="Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png" />
+    <meta property="article:published_time" content="2023-01-08T00:00:00Z" />
+    <meta property="article:modified_time" content="2023-05-02T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose","description":"Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…","url":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/"},"datePublished":"2023-01-08T00:00:00Z","dateModified":"2023-05-02T00:00:00Z","wordCount":1631,"image":"https://sanskar10100.dev/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose","item":"https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 24px 0;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-footer {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose</h1>
+        <p class="post-meta"><time datetime="2023-01-08">8 January 2023</time> &middot; Updated 2 May 2023 &middot; 7 min read</p>
+        <figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/cover-0df1fd15.png" alt="Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose" /></figure>
+        <details class="toc">
+        <summary>Table of contents</summary>
+        <ul>
+<li class="toc-l2"><a href="#1-google-maps-platform">1. Google Maps Platform</a></li>
+<li class="toc-l2"><a href="#2-googlemap-composable">2. GoogleMap Composable</a></li>
+<li class="toc-l3"><a href="#lets-add-a-marker">Let's add a marker</a></li>
+<li class="toc-l2"><a href="#3-places-api">3. Places API</a></li>
+<li class="toc-l2"><a href="#4-reverse-geocoding-api">4. Reverse Geocoding API</a></li>
+        </ul>
+    </details>
+        <p>Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native UI on Android, the Google Maps team announced a Map SDK for Compose, available <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">here</a>. However, it is only a piece of the puzzle.</p>
+<p>The SDK helps with drawing the map on the screen and gives you a very featureful <code>GoogleMap</code> composable with tons of customization, but if you are looking to build a full-fledged address selection screen akin to Ola, Uber, or Swiggy, you may need to integrate several APIs in addition to this.</p>
+<p>The two most important are:</p>
+<ol>
+<li><a href="https://developers.google.com/maps/documentation/places/android-sdk/overview" target="_blank" rel="noopener">Places API</a>, used to facilitate <strong>autocomplete</strong> and provide details for a place on the map. <img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-1-c8f70ca0.png" alt="" loading="lazy" /></li>
+<li><a href="https://developer.android.com/reference/android/location/Geocoder" target="_blank" rel="noopener">Geocoding API</a>, used to convert between lat-long coordinates and the textual address for a point.</li>
+</ol>
+<p>Let's walk through their implementation.</p>
+<h1 id="our-goal">Our Goal</h1>
+<p>We will build a Map screen where users can select their current location. They can do so either by moving the marker to their desired location or by searching for a place in the <code>TextField</code>. The finished screen will look like this:</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-2-858868ed.jpeg" alt="" loading="lazy" /></figure>
+<p>Let's get started.</p>
+<h2 id="1-google-maps-platform">1. Google Maps Platform</h2>
+<p>To use the Google Maps platform, you must create a Google Cloud project, link it to a billing account, and enable the Google Maps SDK for Android.</p>
+<blockquote><p>At the time of writing, Google Maps provides all projects with $200 credit that recurs monthly. That means that you likely won't be paying anything until you have a lot of users. Your billing account will only be charged if you spend more than $200 in a month.</p></blockquote>
+<p>To do so, follow these steps:</p>
+<ol>
+<li>Create a Google Cloud Project and/or enable <strong>Maps SDK for Android, Places API,</strong> and <strong>Geocoding</strong> API. Extensive instructions and direct links are available <a href="https://developers.google.com/maps/documentation/android-sdk/cloud-setup" target="_blank" rel="noopener">here</a></li>
+<li>Obtain an API key by following the instructions <a href="https://developers.google.com/maps/documentation/android-sdk/get-api-key" target="_blank" rel="noopener">here</a>. This API key will be used to authenticate your app with the Google Maps service. &gt; <strong>It's recommended to restrict the API key to your app by following the instructions in the</strong> <a href="https://developers.google.com/maps/documentation/android-sdk/get-api-key#restrict_key" target="_blank" rel="noopener">doc</a><strong>. This prevents misuse of your API key if it's leaked.</strong></li>
+<li>Set up your app to use the Google Maps platform, and specify the API key in the manifest. Instructions <a href="https://developers.google.com/maps/documentation/android-sdk/config#step_2_set_up_the_sdk" target="_blank" rel="noopener">here</a>.</li>
+<li>By now, you should've added your API key to your <code>local.properties</code> name <code>MAPS_API_KEY</code>. We'll need the key later for interacting with the Places API, so create a buildConfigField for it. In your app-level <code>build.gradle</code>, add the following code inside the <code>defaultConfig</code> block:</li>
+</ol>
+<pre><code class="language-java"> Properties properties = new Properties()
+ if (rootProject.file(&quot;local.properties&quot;).exists()) {
+     properties.load(
+             rootProject
+             .file(&quot;local.properties&quot;)
+             .newDataInputStream()
+     )
+ }
+
+ buildConfigField(
+     &quot;String&quot;,
+     &quot;MAPS_API_KEY&quot;,
+     properties.getProperty(&quot;MAPS_API_KEY&quot;)
+ )</code></pre>
+<p> This will create a new BuildConfig field from the key that you have defined in your <code>local.properties</code> file, which can be used anywhere in the app by referencing <code>BuildConfig.MAPS_API_KEY</code>.</p>
+<h2 id="2-googlemap-composable">2. GoogleMap Composable</h2>
+<p>To display a Google Map in your Compose-based Android app, you can use the <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">SDK for compose</a>. It wraps an AndroidView under the hood and gives you several good abstractions that'll help you write idiomatic Compose code. Instructions on integrating the SDK are provided via the <a href="https://github.com/googlemaps/android-maps-compose/blob/main/README.md" target="_blank" rel="noopener">README</a> of the project.</p>
+<p>We want our map to initially be focused on the user's current location. To obtain the current location, we'll need</p>
+<ol>
+<li><code>ACCESS_FINE_LOCATION</code> permission</li>
+<li>Location enabled in the settings</li>
+</ol>
+<p>To represent all these states, we can construct a sealed class:</p>
+<pre><code class="language-kotlin">sealed class LocationState {
+    object NoPermission: LocationState()
+    object LocationDisabled: LocationState()
+    object LocationLoading: LocationState()
+    data class LocationAvailable(val location: LatLng): LocationState()
+    object Error: LocationState()
+}</code></pre>
+<p>This is an extremely simplified version. A production app will have more complex state interactions.</p>
+<p>Now, we'll build our <code>ViewModel</code> for the screen, which will act as the state holder, containing an instance of the above-defined sealed class. It'll also be responsible for fetching and updating the current location. To do so, we'll use the <code>FusedLocationProviderClient</code>. You can read more about it <a href="https://developer.android.com/training/location/retrieve-current" target="_blank" rel="noopener">here</a>. Currently, our <code>ViewModel</code> looks like this:</p>
+<pre><code class="language-kotlin">class LocationViewModel : ViewModel() {
+    lateinit var fusedLocationClient: FusedLocationProviderClient
+
+    var locationState by mutableStateOf&lt;LocationState&gt;(LocationState.NoPermission)
+
+    @SuppressLint(&quot;MissingPermission&quot;)
+    fun getCurrentLocation() {
+        locationState = LocationState.LocationLoading
+        fusedLocationClient
+            .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+            .addOnSuccessListener { location -&gt;
+                locationState = if (location == null &amp;&amp; locationState !is LocationState.LocationAvailable) {
+                    LocationState.Error
+                } else {
+                    LocationState.LocationAvailable(LatLng(location.latitude, location.longitude))
+                }
+            }
+    }
+}</code></pre>
+<p>Note that the <code>fusedLocationClient</code> is a <code>lateinit</code> object, so we'll need to instantiate it in the fragment's <code>onCreate</code>:</p>
+<pre><code class="language-kotlin">override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    viewModel.fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
+}</code></pre>
+<p>Now, let's define a couple of self-explanatory utility functions in the fragment (they can also be made extension functions or stored separately in a util file with the activity being an argument):</p>
+<pre><code class="language-kotlin">private fun requestLocationEnable() {
+    activity?.let {
+        val locationRequest = LocationRequest.create()
+        val builder = LocationSettingsRequest
+            .Builder()
+            .addLocationRequest(locationRequest)
+        val task = LocationServices
+            .getSettingsClient(it)
+            .checkLocationSettings(builder.build())
+            .addOnSuccessListener {
+                if (it.locationSettingsStates?.isLocationPresent == true) {
+                    viewModel.getCurrentLocation()
+                }
+            }
+            .addOnFailureListener {
+                if (it is ResolvableApiException) {
+                    try {
+                        it.startResolutionForResult(requireActivity(), 999)
+                    } catch (e : IntentSender.SendIntentException) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+
+    }
+}
+
+private fun locationEnabled(): Boolean {
+    val locationManager = requireActivity().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    return LocationManagerCompat.isLocationEnabled(locationManager)
+}</code></pre>
+<p>With our states and utility methods defined, we finally move to our composable. We can use the <a href="https://google.github.io/accompanist/permissions/" target="_blank" rel="noopener">Permissions</a> Library from the Accompanist collection to request location permission.</p>
+<pre><code class="language-kotlin">val locationPermissionState = rememberMultiplePermissionsState(
+    listOf(
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION
+    )
+)</code></pre>
+<p>Then we can add a <code>LaunchedEffect</code> to update the state when the permission state changes. If they are granted, we check for the location is enabled, and if that's also enabled, we ask the <code>ViewModel</code> to get the current location.</p>
+<pre><code class="language-kotlin">LaunchedEffect(locationPermissionState.allPermissionsGranted) {
+    if (locationPermissionState.allPermissionsGranted) {
+        if (locationEnabled()) {
+            viewModel.getCurrentLocation()
+        } else {
+            viewModel.locationState = LocationState.LocationDisabled
+        }
+    }
+}</code></pre>
+<p>Lastly, we define what UI will be rendered on basis of the location state:</p>
+<pre><code class="language-kotlin">AnimatedContent(
+    viewModel.locationState
+) { state -&gt;
+    when (state) {
+        is LocationState.NoPermission -&gt; {
+            Column {
+                Text(&quot;We need location permission to continue&quot;)
+                Button(onClick = { locationPermissionState.launchMultiplePermissionRequest() }) {
+                    Text(&quot;Request permission&quot;)
+                }
+            }
+        }
+        is LocationState.LocationDisabled -&gt; {
+            Column {
+                Text(&quot;We need location to continue&quot;)
+                Button(onClick = { requestLocationEnable() }) {
+                    Text(&quot;Enable location&quot;)
+                }
+            }
+        }
+        is LocationState.LocationLoading -&gt; {
+            Text(&quot;Loading Map&quot;)
+        }
+        is LocationState.Error -&gt; {
+            Column {
+                Text(&quot;Error fetching your location&quot;)
+                Button(onClick = { viewModel.getCurrentLocation() }) {
+                    Text(&quot;Retry&quot;)
+                }
+            }
+        }
+        is LocationState.LocationAvailable -&gt; {
+            val cameraPositionState = rememberCameraPositionState {
+                position = CameraPosition.fromLatLngZoom(state.location, 15f)
+            }
+            val mapUiSettings by remember { mutableStateOf(MapUiSettings()) }
+            val mapProperties by remember { mutableStateOf(MapProperties(isMyLocationEnabled = true)) }
+
+            GoogleMap(
+                modifier = Modifier.fillMaxSize(),
+                cameraPositionState = cameraPositionState,
+                uiSettings = mapUiSettings,
+                properties = mapProperties
+            )
+        }
+    }
+}</code></pre>
+<p>In the <code>GoogleMap</code> composable, we can see that it fills the entire screen and takes a Camera Position State, which is responsible for what the user sees on the screen. In our code, the position is set to the user's location that's been obtained through the <code>fusedLocationProvider</code>. It also takes a <code>MapUiSettings</code> object, where you can tweak the visibility of elements like zoom buttons and my location button. Additionally, in <code>MapProperties</code> you can define attributes like the map type, style, and whether the user location is enabled.</p>
+<p>Our complete fragment looks like this at the moment:</p>
+<pre><code class="language-kotlin">class LocationFragment : Fragment() {
+
+    private val viewModel by viewModels&lt;LocationViewModel&gt;()
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                LocationScreen()
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        viewModel.fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
+    }
+
+    @OptIn(ExperimentalPermissionsApi::class, ExperimentalAnimationApi::class)
+    @Composable
+    fun LocationScreen(modifier: Modifier = Modifier) {
+        val locationPermissionState = rememberMultiplePermissionsState(
+            listOf(
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            )
+        )
+
+        LaunchedEffect(locationPermissionState.allPermissionsGranted) {
+            if (locationPermissionState.allPermissionsGranted) {
+                if (locationEnabled()) {
+                    viewModel.getCurrentLocation()
+                } else {
+                    viewModel.locationState = LocationState.LocationDisabled
+                }
+            }
+        }
+
+        AnimatedContent(
+            viewModel.locationState
+        ) { state -&gt;
+            when (state) {
+                is LocationState.NoPermission -&gt; {
+                    Column {
+                        Text(&quot;We need location permission to continue&quot;)
+                        Button(onClick = { locationPermissionState.launchMultiplePermissionRequest() }) {
+                            Text(&quot;Request permission&quot;)
+                        }
+                    }
+                }
+                is LocationState.LocationDisabled -&gt; {
+                    Column {
+                        Text(&quot;We need location to continue&quot;)
+                        Button(onClick = { requestLocationEnable() }) {
+                            Text(&quot;Enable location&quot;)
+                        }
+                    }
+                }
+                is LocationState.LocationLoading -&gt; {
+                    Text(&quot;Loading Map&quot;)
+                }
+                is LocationState.Error -&gt; {
+                    Column {
+                        Text(&quot;Error fetching your location&quot;)
+                        Button(onClick = { viewModel.getCurrentLocation() }) {
+                            Text(&quot;Retry&quot;)
+                        }
+                    }
+                }
+                is LocationState.LocationAvailable -&gt; {
+                    val cameraPositionState = rememberCameraPositionState {
+                        position = CameraPosition.fromLatLngZoom(state.location, 15f)
+                    }
+                    val mapUiSettings by remember { mutableStateOf(MapUiSettings()) }
+                    val mapProperties by remember { mutableStateOf(MapProperties(isMyLocationEnabled = true)) }
+
+                    GoogleMap(
+                        modifier = Modifier.fillMaxSize(),
+                        cameraPositionState = cameraPositionState,
+                        uiSettings = mapUiSettings,
+                        properties = mapProperties
+                    )
+                }
+            }
+        }
+    }
+
+    private fun locationEnabled(): Boolean {
+        val locationManager = requireActivity().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        return LocationManagerCompat.isLocationEnabled(locationManager)
+    }
+
+    private fun requestLocationEnable() {
+        activity?.let {
+            val locationRequest = LocationRequest.create()
+            val builder = LocationSettingsRequest
+                .Builder()
+                .addLocationRequest(locationRequest)
+            val task = LocationServices
+                .getSettingsClient(it)
+                .checkLocationSettings(builder.build())
+                .addOnSuccessListener {
+                    if (it.locationSettingsStates?.isLocationPresent == true) {
+                        viewModel.getCurrentLocation()
+                    }
+                }
+                .addOnFailureListener {
+                    if (it is ResolvableApiException) {
+                        try {
+                            it.startResolutionForResult(requireActivity(), 999)
+                        } catch (e : IntentSender.SendIntentException) {
+                            e.printStackTrace()
+                        }
+                    }
+                }
+
+        }
+    }
+}</code></pre>
+<p>And our app looks like this:</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-3-bd6b25f5.jpeg" alt="" loading="lazy" /></figure>
+<h3 id="lets-add-a-marker">Let's add a marker</h3>
+<p>The <code>GoogleMap</code> composable has a content parameter, so we can pass it more composables that it'll render on the surface. One such Composable is <code>Marker</code>. Here's how you can use it:</p>
+<pre><code class="language-kotlin">GoogleMap(
+    modifier = Modifier.fillMaxSize(),
+    cameraPositionState = cameraPositionState,
+    uiSettings = mapUiSettings,
+    properties = mapProperties
+) {
+    Marker(
+        state = rememberMarkerState(position = state.location)
+    )
+}</code></pre>
+<p>This code emits a marker that's always centered on the map since it uses the map's camera position to derive its own position. The user can move the map to center the marker anywhere they'd like. You can also add attributes like title, snippets and even configure onClick behavior.</p>
+<h2 id="3-places-api">3. Places API</h2>
+<p>We use the Places API to provide autocomplete in textfields. Our intention is to achieve UI like this:</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-4-34968af5.gif" alt="" loading="lazy" /></figure>
+<p>Here, the user can search for any place and select a result from the autocomplete. Upon selection, the map moves to the place as well.</p>
+<p><strong>Prerequisites:</strong></p>
+<p>To use the places API, first ensure it's enabled in the <a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener">Google Cloud Console</a>.</p>
+<p>Afterward, add this library to your app-level <code>build.gradle</code>:</p>
+<pre><code class="language-kotlin">dependencies {
+    implementation 'com.google.android.libraries.places:places:3.0.0'
+}</code></pre>
+<p>That's it, we're now ready to use the Places API.</p>
+<p>It's time to add a TextField to our composable so that the user can search for places. We can add one to the bottom of the map using a <code>Box</code>. See the code below:</p>
+<pre><code class="language-kotlin">Box(
+    modifier = Modifier.fillMaxSize()
+) {
+    GoogleMap(
+        modifier = Modifier.fillMaxSize(),
+        cameraPositionState = cameraPositionState,
+        uiSettings = mapUiSettings,
+        properties = mapProperties,
+        onMapClick = {
+            scope.launch {
+                cameraPositionState.animate(CameraUpdateFactory.newLatLng(it))
+            }
+        }
+    )
+
+    Surface(
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .padding(8.dp)
+            .fillMaxWidth(),
+        color = Color.White,
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            var text by remember { mutableStateOf(&quot;&quot;) }
+
+            AnimatedVisibility(
+                viewModel.locationAutofill.isNotEmpty(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+            ) {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(viewModel.locationAutofill) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp)
+                                .clickWithRipple {
+                                    text = it.address
+                                    viewModel.locationAutofill.clear()
+                                    viewModel.getCoordinates(it)
+                                }
+                        ) {
+                            Text(it.address)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+            OutlinedTextField(
+                value = text,
+                onValueChange = {
+                    text = it
+                    viewModel.searchPlaces(it)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+            )
+        }
+    }
+}</code></pre>
+<p>We add a surface towards the bottom of the map, and use a column to position a textfield. There's a LazyColumn above that which appears when there are autofill results.</p>
+<p>To handle places autocomplete results, we construct a data class. It contains a full address and a place ID, which we can use to obtain the lat-long for the place.</p>
+<pre><code class="language-kotlin">data class AutocompleteResult(
+    val address: String,
+    val placeId: String
+)</code></pre>
+<p>Then, we use a <code>SnapshotStateList</code>, which is a state-aware list that'll store any autofill results that are made available via the search.</p>
+<pre><code class="language-kotlin">val locationAutofill = mutableStateListOf&lt;AutocompleteResult&gt;()</code></pre>
+<p>Now, whenever the user inputs a query, the <code>searchPlaces</code> method in the ViewModel is called:</p>
+<pre><code class="language-kotlin">private var job: Job? = null
+
+fun searchPlaces(query: String) {
+    job?.cancel()
+    locationAutofill.clear()
+    job = viewModelScope.launch {
+        val request = FindAutocompletePredictionsRequest
+            .builder()
+            .setQuery(query)
+            .build()
+        placesClient
+            .findAutocompletePredictions(request)
+            .addOnSuccessListener { response -&gt;
+                locationAutofill += response.autocompletePredictions.map {
+                    AutocompleteResult(
+                        it.getFullText(null).toString(),
+                        it.placeId
+                    )
+                }
+            }
+            .addOnFailureListener {
+                it.printStackTrace()
+                println(it.cause)
+                println(it.message)
+            }
+    }
+}</code></pre>
+<p>Notice the use of a <code>CoroutineJob</code> to handle debouncing. Since this method is called every time the user inputs a new character in the field, it can be called quite often, resulting in numerous expensive searches. To reduce the amount, we perform the whole operation inside a Coroutine, which is canceled whenever the method is called. This ensures that the method is called only for the last input character.</p>
+<p>The API has several filters like country, location, and radius available which you can use to optimize your results.</p>
+<p>When autocomplete results are available, the <code>SnapshotStateList</code> is updated with them, and the changes are immediately reflected in the UI. Now, to handle movement to the place on which the user has clicked, we define a new state object called <code>currentLatLang</code>.</p>
+<pre><code class="language-kotlin">var currentLatLong by mutableStateOf(LatLng(0.0, 0.0))</code></pre>
+<p>In our composable, we have a LaunchedEffect that's triggered everytime this state updates. It executes a camera movement:</p>
+<pre><code class="language-kotlin">LaunchedEffect(viewModel.currentLatLong) {
+    cameraPositionState.animate(CameraUpdateFactory.newLatLng(viewModel.currentLatLong))
+}</code></pre>
+<p>Now, to update this state object, we call the <code>getCoordinates</code> method. Remember, in our autocomplete results, we have a place ID, not coordinates. To get the lat-long for a place ID, we can use this code:</p>
+<pre><code class="language-kotlin">fun getCoordinates(result: AutocompleteResult) {
+        val placeFields = listOf(Place.Field.LAT_LNG)
+        val request = FetchPlaceRequest.newInstance(result.placeId, placeFields)
+        placesClient.fetchPlace(request)
+            .addOnSuccessListener {
+                if (it != null) {
+                    currentLatLong = it.place.latLng!!
+                }
+            }
+            .addOnFailureListener {
+                it.printStackTrace()
+            }
+    }</code></pre>
+<p>So, as soon as the user selects an autocomplete result in the UI, this method is called and executes an update in the map's camera position. We have successfully implemented the Places Autocomplete API and integrated it with our <code>GoogleMap</code>. yay!</p>
+<h2 id="4-reverse-geocoding-api">4. Reverse Geocoding API</h2>
+<p>Now we need to handle the last use-case where the address in the textfield should update whenever the marker is moved. To do this, we use the process of Reverse Geocoding, where we convert lat-long coordinates to an address.</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-5-dcec89b5.gif" alt="" loading="lazy" /></figure>
+<p>Handling this case is sufficiently trivial. First, we move the <code>text</code> state variable that's used by the <code>TextField</code> to the ViewModel. Once that's done, let's add a <code>LaunchedEffect</code> that'll tell us when the camera position has changed:</p>
+<pre><code class="language-kotlin">LaunchedEffect(cameraPositionState.isMoving) {
+    if (!cameraPositionState.isMoving) {
+        viewModel.getAddress(cameraPositionState.position.target)
+    }
+}</code></pre>
+<p>This effect is triggered everytime the camera settles down after moving. In our ViewModel, we simply use the Geocoding API to produce an address:</p>
+<pre><code class="language-kotlin">fun getAddress(latLng: LatLng) {
+        viewModelScope.launch {
+            val address = geoCoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+            text = address?.get(0)?.getAddressLine(0).toString()
+        }
+    }</code></pre>
+<p>Since <code>text</code> is the state variable for the <code>TextField</code>, changing it results in the UI being updated as well. And with that, we've achieved all our goals.</p>
+<h1 id="end-result">End Result</h1>
+<p>Otherwise, see <a href="https://user-images.githubusercontent.com/22092047/211208551-d61c4eb2-0890-48c2-9524-42e09c444c0c.mp4" target="_blank" rel="noopener">here</a></p>
+<h1 id="final-words-and-code">Final Words and Code</h1>
+<p>We have successfully built the screen as per the stated goal. There may be <strong>rough edges and bugs</strong> throughout the code, it's meant to be used as a sample of how to implement these features and integrate them with one another.</p>
+<p>After a little bit of cleanup, the codes look like below:</p>
+<div class="embed-gist"><script src="https://gist.github.com/sanskar10100/eeff4187c12dec8510ad895ad72a2a6a.js"></script><noscript><a href="https://gist.github.com/sanskar10100/eeff4187c12dec8510ad895ad72a2a6a" target="_blank" rel="noopener">https://gist.github.com/sanskar10100/eeff4187c12dec8510ad895ad72a2a6a</a></noscript></div>
+<hr />
+<p><strong>I hope this article was helpful to you. Consider leaving a thumbs up if you liked it.</strong></p>
+    </article>
+    <hr />
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>

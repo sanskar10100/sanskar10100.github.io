@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Automating Bluetooth Profile switching thanks to Copilot Chat — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…" />
+    <meta property="og:title" content="Automating Bluetooth Profile switching thanks to Copilot Chat" />
+    <meta property="og:description" content="A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/" />
+    <meta property="og:image" content="https://sanskar10100.dev/favicon.png" />
+    <meta property="article:published_time" content="2023-10-09T00:00:00Z" />
+    <meta property="article:modified_time" content="2023-10-09T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Automating Bluetooth Profile switching thanks to Copilot Chat","description":"A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…","url":"https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/"},"datePublished":"2023-10-09T00:00:00Z","dateModified":"2023-10-09T00:00:00Z","wordCount":420,"image":"https://sanskar10100.dev/favicon.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"Automating Bluetooth Profile switching thanks to Copilot Chat","item":"https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 24px 0;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-footer {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>Automating Bluetooth Profile switching thanks to Copilot Chat</h1>
+        <p class="post-meta"><time datetime="2023-10-09">9 October 2023</time> &middot; 2 min read</p>
+        
+        
+        <p>A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI:</p>
+<p>I use an Arch-based Linux distro called Endeavour OS. It's a great OS, but lately, I've been having this issue where my computer wasn't recognizing my Bluetooth headset's mic. The only way to have calls with a mic was to plug in a wired headset.</p>
+<p>After a bit of research, I found out about Bluetooth profiles. Briefly, a typical Bluetooth headset with a mic can operate in two profiles:</p>
+<ol>
+<li>A2DP: High audio quality, but no mic</li>
+<li>HFP/HSP: Low audio quality, but can use mic for calls.</li>
+</ol>
+<p>Generally, an OS switches between these profiles depending on the task. When on a call, HFP/HSP is used. During music playback, A2DP is used. My computer wasn't switching between them, and that's why I wasn't able to use the mic.</p>
+<p>I could change the profile either through the command line or through the GUI console. However, this was rather cumbersome to do before and after every call. So, I resorted to writing a script that can be run to switch the profiles. This though, would require extracting a lot of information from the console, and quite a bit of grep commands.</p>
+<p>Since I'm not that big of an expert in shell programming, I used Copilot Chat from GitHub. I supplied it output of <code>pactl list cards</code>, and from there with a little bit of back and forth, we arrived at a script that can toggle profiles for any of my headsets.</p>
+<p>Since I use KDE, I easily created a desktop icon with a dedicated keyboard shortcut and put it in my panel for easy access. Now until I find a permanent solution, this works wonderfully.</p>
+<p>Without tools like ChatGPT or GitHub Copilot Chat, I would've never written the script and kept using the console to switch between profiles. Admittedly, I'd have gotten rather fast at it, but this wasn't the best solution.</p>
+<p>This supplants my belief that Generative AI tools can augment developer productivity, by allowing us to venture into areas where we otherwise wouldn't. It's not like Copilot gave me the right commands in the first go. It took about 30 minutes of back and forth and someone with the knowledge of operating the terminal to arrive at the correct script, but it's a nice start!</p>
+<p>I see this partnership becoming only productive in the future. Excited to see what it holds.</p>
+<p>PS: The script in question:</p>
+<div class="embed-gist"><script src="https://gist.github.com/sanskar10100/fa2eb78bcf431cec28dde509dd797288.js"></script><noscript><a href="https://gist.github.com/sanskar10100/fa2eb78bcf431cec28dde509dd797288" target="_blank" rel="noopener">https://gist.github.com/sanskar10100/fa2eb78bcf431cec28dde509dd797288</a></noscript></div>
+    </article>
+    <hr />
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>

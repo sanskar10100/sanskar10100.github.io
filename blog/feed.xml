@@ -1,0 +1,1783 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Sanskar Agrawal&apos;s Blog</title>
+    <link>https://sanskar10100.dev/blog/</link>
+    <description>Articles on Android, Kotlin, Jetpack Compose, and software engineering by Sanskar Agrawal.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 09 Dec 2026 10:27:21 GMT</lastBuildDate>
+    <atom:link href="https://sanskar10100.dev/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android Dev Summit 2026</title>
+      <link>https://sanskar10100.dev/blog/android-dev-summit-2026/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/android-dev-summit-2026/</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy. Standouts for me: Still sifting…</description>
+      <content:encoded><![CDATA[<p>Android Dev Summit 2026 wrapped up last week. Some pretty interesting announcements, the team has obviously been busy.</p>
+<p>Standouts for me:</p>
+<ul>
+<li>A2UI: Most interesting is that the agents can patch the UI and it's all very seamless with transitions, especially here: <a href="https://www.youtube.com/live/8Lmv7LGgL4E?t=1565" target="_blank" rel="noopener">https://www.youtube.com/live/8Lmv7LGgL4E?t=1565</a></li>
+<li>Android MCP: App Functions were already in preview, but nice to see them finally evolving into a system wide MCP solution. An important boundary will be what goes to a server MCP vs what remains an app level MCP. Anything with offline function, like a local expense manager would probably opt for the latter.</li>
+<li>New Graphics APIs: Most important for me personally is the new backdrop APIs. A common UI pattern lately, hoping that the native implementation will bring better performance.</li>
+<li>Android CLI updates: My agents already work on top of the android cli now. Everything from rendering previews to running the app. android prototype seems like a great way to build a faster verification loop without having to go through e2e steps.</li>
+</ul>
+<p>Still sifting through everything, I'm sure there's a lot more to unpack. Full playlist here: <a href="https://www.youtube.com/playlist?list=PLQZJH-fZcZcc" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PLQZJH-fZcZcc</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>A note on Context Windows</title>
+      <link>https://sanskar10100.dev/blog/a-note-on-context-windows/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/a-note-on-context-windows/</guid>
+      <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
+      <description>In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in…</description>
+      <content:encoded><![CDATA[<p>In long agent conversations, Developers often lose track of how much context has been used. Tools like Claude Code or Codex have auto-compaction built in, but they compact too late. Opus 4.8 has a million token context window, but retrieval quality falls off after about 200k. Opus 4.7 was actually a huge regression in this, 4.8 has a lower drop off. The bigger effect though is the cost. This comes directly from the horse's mouth, longer context == more cost.</p>
+<figure><img src="/blog/assets/a-note-on-context-windows/img-1-806f540f.png" alt="" loading="lazy" /></figure>
+<p>A few things that have worked for me:</p>
+<ul>
+<li>Use <code>/context</code> or <code>/status</code> to see where you currently are.</li>
+<li>Use <code>/statusline</code> to add context and more information to the bottom of your terminal</li>
+</ul>
+<figure><img src="/blog/assets/a-note-on-context-windows/img-2-b8a8fd71.png" alt="" loading="lazy" /></figure>
+<ul>
+<li><code>/compact</code> often, in both Codex and Claude Code</li>
+<li>Start new conversations frequently (like one per bugfix). Use the <code>/new</code> or <code>/clear</code> command</li>
+<li>Keep a small <code>AGENTS.md</code>/<code>CLAUDE.md</code> file. Avoid repeating instructions.</li>
+<li>Use fewer and smaller MCPs, skills and subagents. Every skill and subagent you have are injected into the initial prompt, inflating context. MCPs are loaded on-demand, but descriptions are still sent for the model to decide. By 3-4 turns you're already exceeding the optimal window. I have seen people use 20+ MCPs! Don't do that. Think about what needs to be scoped to the user vs the project.</li>
+<li>Spawn subagents. They give a small, concise results to your main agent, preventing context inflation. Also better retrieval! Most agents spawn them without your intervention.</li>
+</ul>
+<figure><img src="/blog/assets/a-note-on-context-windows/img-3-ed6cf856.png" alt="" loading="lazy" /></figure>]]></content:encoded>
+    </item>
+    <item>
+      <title>Drawing Custom Alerts on Top of Bottom Sheets in Jetpack Compose</title>
+      <link>https://sanskar10100.dev/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/</guid>
+      <pubDate>Tue, 08 Oct 2024 00:00:00 GMT</pubDate>
+      <description>Bottom Sheets have become ubiquitous in Mobile design across Android and iOS. If you’re using Jetpack Compose, you’ll likely implement them using either…</description>
+      <content:encoded><![CDATA[<p><a href="https://jetc.dev/issues/236.html" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/As_Seen_In-jetc.dev_Newsletter_Issue_%23236-blue?logo=Jetpack+Compose&amp;logoColor=white" alt="As Seen In - jetc.dev Newsletter Issue #236" loading="lazy" /></a></p>
+<p>Bottom Sheets have become ubiquitous in Mobile design across Android and iOS. If you’re using Jetpack Compose, you’ll likely implement them using either the <code>ModalBottomSheet</code> or the <code>BottomSheetScaffold</code>. The former is more used in my experience, so further references to the bottom sheets in this article will mean <code>ModalBottomSheet</code>. We’ll be using the Material 3 implementation for the component.</p>
+<p>Assume a scenario where we want to display a bottom sheet, and upon some action, show a custom alert message at the top of the screen. This alert should appear on top of the sheet, but it’s not as trivial as it may seem. Let’s start with the custom alert.</p>
+<h2 id="custom-alert">Custom Alert</h2>
+<p>I find the default Snackbar available in Material 3 to be quite restrictive. This is why we’ll design our own, using a <code>Popup</code> composable. It’s part of the Compose UI package and is available with or without Material implementation. From the docs,</p>
+<blockquote><p>A popup is a floating container that appears on top of the current activity It is especially useful for non-modal UI surfaces that remain hidden until they are needed, for example floating menus like Cut/Copy/Paste.</p></blockquote>
+<p>This seems suitable for our use case. Let’s make a custom alert that appears on the top, displays some text, and disappears after 2 seconds. We can use the following code for this purpose.</p>
+<pre><code class="language-kotlin">@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun Content() {
+    var showAlert by remember { mutableStateOf(&quot;&quot;) }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0x55242424))
+    ) {
+        Button(
+            onClick = { showAlert = &quot;Hello, world!&quot; },
+            modifier = Modifier.align(Alignment.Center)
+        ) {
+            Text(&quot;Click me!&quot;)
+        }
+    }
+
+    Popup(
+        alignment = Alignment.TopCenter,
+        properties = PopupProperties(
+            dismissOnClickOutside = false,
+            dismissOnBackPress = false,
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        AnimatedVisibility(
+            modifier = Modifier.fillMaxWidth(),
+            visible = showAlert.isNotBlank(),
+            enter = expandVertically(),
+            exit = shrinkVertically()
+        ) {
+            LaunchedEffect(Unit) {
+                delay(2000)
+                showAlert = &quot;&quot;
+            }
+
+            Alert(message = showAlert)
+        }
+    }
+}
+
+@Composable
+private fun Alert(message: String) {
+    Text(
+        text = message,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 32.dp)
+            .shadow(5.dp)
+            .background(Color.White)
+            .padding(vertical = 16.dp),
+        textAlign = TextAlign.Center
+    )
+}</code></pre>
+<p>💡</p>
+<p>Please note that the above code is very specific and unoptimized for the sake of brevity.</p>
+<p>This results in the following UI being drawn:</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-1-54f480d7.gif" alt="" loading="lazy" /></figure>
+<p>Good enough. Now, we can move on to the Bottom Sheet.</p>
+<h2 id="the-bottom-sheet">The Bottom Sheet</h2>
+<p>Let’s create a bottom sheet that asks a user for their name and shows them a welcome alert.</p>
+<pre><code class="language-kotlin">@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun Content() {
+    var showSheet by remember { mutableStateOf(false) }
+
+    if (showSheet) {
+        NameSheet(
+            onDismiss = { showSheet = false },
+            onNameInput = { name -&gt;
+                // TODO show alert
+            }
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0x55242424))
+    ) {
+        Button(
+            onClick = { showSheet = true },
+            modifier = Modifier.align(Alignment.Center)
+        ) {
+            Text(&quot;Show Sheet&quot;)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NameSheet(
+    onDismiss: () -&gt; Unit,
+    onNameInput: (String) -&gt; Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss
+    ) {
+        var name by remember { mutableStateOf(&quot;&quot;) }
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(&quot;Hi!, What's your name?&quot;) },
+            placeholder = { Text(&quot;John Doe&quot;) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { onNameInput(name) }
+            ),
+            singleLine = true
+        )
+    }
+}</code></pre>
+<p>Upon rendering, we find that the UI can be a bit better. The scrims don’t draw correctly on the system bar, and the navigation bar insets are not being consumed by the sheet. This is not ideal since apps on Android 15 draw content edge-to-edge.</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-2-ddefa10f.jpeg" alt="" loading="lazy" /></figure>
+<p>This is a bug in the earlier versions of Material3. A fix was published in May with the release of Version <a href="https://developer.android.com/jetpack/androidx/releases/compose-material3#1.3.0-alpha06" target="_blank" rel="noopener">1.3.0-alpha06</a> of Material 3 for Compose. Since 1.3.0 stable is available now, we will use that:</p>
+<pre><code class="language-kotlin">implementation(&quot;androidx.compose.material3:material3:1.3.0&quot;)</code></pre>
+<p>Just switching the library version fixes the issue, and we get this now:</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-3-631cec8c.jpeg" alt="" loading="lazy" /></figure>
+<p>Now, we just need to show the alert when the user inputs their name and hits the done IME action.</p>
+<h2 id="displaying-the-alert-with-bottom-sheet-open">Displaying the Alert with Bottom Sheet open</h2>
+<p>Let’s now use the following code to display an alert when a user inputs their name and hits the done button on the keyboard.</p>
+<pre><code class="language-kotlin">@Composable
+private fun Content() {
+    var showAlert by remember { mutableStateOf(&quot;&quot;) }
+    var showSheet by remember { mutableStateOf(false) }
+
+    if (showSheet) {
+        NameSheet(
+            onDismiss = { showSheet = false },
+            onNameInput = { name -&gt;
+                showAlert = &quot;Hello, $name!&quot;
+            }
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0x55242424))
+    ) {
+        Button(
+            onClick = { showSheet = true },
+            modifier = Modifier.align(Alignment.Center)
+        ) {
+            Text(&quot;Show Sheet&quot;)
+        }
+    }
+
+    Popup(
+        alignment = Alignment.TopCenter,
+        properties = PopupProperties(
+            dismissOnClickOutside = false,
+            dismissOnBackPress = false,
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        AnimatedVisibility(
+            modifier = Modifier.fillMaxWidth(),
+            visible = showAlert.isNotBlank(),
+            enter = expandVertically(),
+            exit = shrinkVertically()
+        ) {
+            LaunchedEffect(Unit) {
+                delay(2000)
+                showAlert = &quot;&quot;
+            }
+
+            Alert(message = showAlert)
+        }
+    }
+}
+
+@Composable
+private fun Alert(message: String) {
+    Text(
+        text = message,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 32.dp)
+            .shadow(5.dp)
+            .background(Color.White)
+            .padding(vertical = 16.dp),
+        textAlign = TextAlign.Center
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NameSheet(
+    onDismiss: () -&gt; Unit,
+    onNameInput: (String) -&gt; Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss
+    ) {
+        var name by remember { mutableStateOf(&quot;&quot;) }
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(&quot;Hi!, What's your name?&quot;) },
+            placeholder = { Text(&quot;John Doe&quot;) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { onNameInput(name) }
+            ),
+            singleLine = true
+        )
+    }
+}</code></pre>
+<p>Let’s see the output:</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-4-e6b0df9b.gif" alt="" loading="lazy" /></figure>
+<p>We notice that the popup is rendered <strong>behind</strong> the Bottom Sheet’s scrim. This happens because the current implementation of the Bottom Sheet uses <code>Dialog</code> as the base component, which has a higher z-index. We can see the commit here:</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-5-f181af6e.png" alt="" loading="lazy" /></figure>
+<p>This is not the best UX, and we ideally want to draw the alert <strong>on top of</strong> the Bottom Sheet. Two solutions come to mind:</p>
+<h2 id="potential-solution-popup-inside-bottomsheet-content">Potential Solution: Popup inside BottomSheet content</h2>
+<p>If we draw the <code>Popup</code> inside the Bottom Sheet’s content, it’ll be inside the <code>Dialog</code> in which the Bottom Sheet is displayed and will render on top of it. Let’s modify our code:</p>
+<pre><code class="language-kotlin">@Composable
+private fun Content() {
+    var showSheet by remember { mutableStateOf(false) }
+
+    if (showSheet) {
+        NameSheet(onDismiss = { showSheet = false },)
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0x55242424))
+    ) {
+        Button(
+            onClick = { showSheet = true },
+            modifier = Modifier.align(Alignment.Center)
+        ) {
+            Text(&quot;Show Sheet&quot;)
+        }
+    }
+}
+
+@Composable
+private fun Alert(message: String) {
+    Text(
+        text = message,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 32.dp)
+            .shadow(5.dp)
+            .background(Color.White)
+            .padding(vertical = 16.dp),
+        textAlign = TextAlign.Center
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NameSheet(
+    onDismiss: () -&gt; Unit,
+) {
+    var showAlert by remember { mutableStateOf(&quot;&quot;) }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss
+    ) {
+        var name by remember { mutableStateOf(&quot;&quot;) }
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(&quot;Hi!, What's your name?&quot;) },
+            placeholder = { Text(&quot;John Doe&quot;) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { showAlert = &quot;Hello, $name!&quot; }
+            ),
+            singleLine = true
+        )
+
+        Popup(
+            alignment = Alignment.TopCenter,
+            properties = PopupProperties(
+                dismissOnClickOutside = false,
+                dismissOnBackPress = false,
+                usePlatformDefaultWidth = false
+            )
+        ) {
+            AnimatedVisibility(
+                modifier = Modifier.fillMaxWidth(),
+                visible = showAlert.isNotBlank(),
+                enter = expandVertically(),
+                exit = shrinkVertically()
+            ) {
+                LaunchedEffect(Unit) {
+                    delay(2000)
+                    showAlert = &quot;&quot;
+                }
+
+                Alert(message = showAlert)
+            }
+        }
+    }
+}</code></pre>
+<p>This doesn’t quite work as intended, because now the Popup has the same container size as the Bottom Sheet, and does not render at the top of the screen (unless the Bottom Sheet is at full height):</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-6-ae2219c1.gif" alt="" loading="lazy" /></figure>
+<h2 id="actual-solution-using-dialog-to-display-the-alert">Actual Solution: Using dialog to display the alert</h2>
+<p>This is a workaround I came up with recently: Instead of using a <code>Popup</code> to display the alert, we’ll switch to a <code>Dialog</code> to render it on top of the sheet. This is a bit more complicated since</p>
+<ul>
+<li>Dialogs intercept any clicks on views beneath them, so as long as the alert is visible, the user will not be able to interact with the UI. To solve this issue, we set some <code>WindowManager</code> flags to make the dialog not focusable, resulting in it allowing click passthrough.</li>
+<li>The dialog cannot be a persistent part of the UI like the <code>Popup</code>. It must be added to the tree <strong>after</strong> the sheet so that it obtains a higher z-index.</li>
+</ul>
+<p>Let’s look at code that implements both of these scenarios:</p>
+<pre><code class="language-kotlin">@Composable
+private fun Content() {
+    var showAlert by remember { mutableStateOf(&quot;&quot;) }
+    var showSheet by remember { mutableStateOf(false) }
+
+    if (showSheet) {
+        NameSheet(
+            onDismiss = { showSheet = false },
+            onNameInput = { name -&gt;
+                showAlert = &quot;Hello, $name!&quot;
+            }
+        )
+    }
+
+    // Screen content
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0x55242424))
+    ) {
+        Button(
+            onClick = { showSheet = true },
+            modifier = Modifier.align(Alignment.Center)
+        ) {
+            Text(&quot;Show Sheet&quot;)
+        }
+    }
+
+    if (showAlert.isNotBlank()) {
+        Alert(showAlert) { showAlert = &quot;&quot; }
+    }
+}
+
+@Composable
+private fun Alert(
+    message: String,
+    onDismiss: () -&gt; Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            dismissOnClickOutside = false,
+            dismissOnBackPress = false,
+            usePlatformDefaultWidth = false
+        )
+    ) {
+        (LocalView.current.parent as DialogWindowProvider).window.apply {
+            setDimAmount(0f)
+            addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+            addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
+        }
+
+        AnimatedVisibility(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 8.dp)
+                .padding(horizontal = 16.dp)
+                .wrapContentHeight(Alignment.Top),
+            visible = message.isNotBlank(),
+            enter = expandVertically(),
+            exit = shrinkVertically()
+        ) {
+            LaunchedEffect(Unit) {
+                delay(2000)
+                onDismiss()
+            }
+
+            Text(
+                text = message,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 32.dp)
+                    .shadow(5.dp)
+                    .background(Color.White)
+                    .padding(vertical = 16.dp),
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NameSheet(
+    onDismiss: () -&gt; Unit,
+    onNameInput: (String) -&gt; Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss
+    ) {
+        var name by remember { mutableStateOf(&quot;&quot;) }
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(&quot;Hi!, What's your name?&quot;) },
+            placeholder = { Text(&quot;John Doe&quot;) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { onNameInput(name) }
+            ),
+            singleLine = true
+        )
+    }
+}</code></pre>
+<p>Since this is relatively complex, let’s walk over some bits that require further elucidation:</p>
+<ul>
+<li></li>
+</ul>
+<pre><code class="language-kotlin">    if (showAlert.isNotBlank()) {
+        Alert(showAlert) { showAlert = &quot;&quot; }
+    }</code></pre>
+<p> Earlier, our <code>Popup</code> was a consistent part of the UI tree, but as explained above, the dialog needs to be added <strong>after</strong> the sheet for it to appear higher.</p>
+<ul>
+<li></li>
+</ul>
+<pre><code class="language-kotlin">    (LocalView.current.parent as DialogWindowProvider).window.apply {
+        setDimAmount(0f)
+        addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+        addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
+    }</code></pre>
+<p> Since we need to change the window properties, we obtain an instance through the <code>DialogWindowProvider</code> interface. Then, we set the dim amount to 0, so that the Dialog doesn’t draw any shadow behind it. Additionally, we set two layout flags that make the dialog not touchable or focusable, causing it to pass clicks to views beneath it, allowing interaction with the UI as long as the alert is visible.</p>
+<ul>
+<li></li>
+</ul>
+<pre><code class="language-kotlin">    AnimatedVisibility(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 8.dp)
+            .padding(horizontal = 16.dp)
+            .wrapContentHeight(Alignment.Top),</code></pre>
+<p> Since there isn’t a direct and easy method to provide the position of a dialog, we instead measure the content to take up the entire screen, and then only draw in the area that is required. Essentially, we’re actually rendering the dialog over all of the screen space, but only the alert is visible since we wrap it to the height of the content, which is the Text. This can be extended to have Images, Icons, etc.</p>
+<p>This implementation outputs the intended behavior:</p>
+<figure><img src="/blog/assets/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/img-7-40dd772e.gif" alt="" loading="lazy" /></figure>
+<p>💡</p>
+<p>There’s still a minor issue here with how the Animation is happening, but that can be adjusted by adding a slight delay, allowing the <code>Dialog</code> to be added to the tree first, and then for the animation to happen.</p>
+<p>This largely satisfies the requirement we stated at the start of the article, and can be used as the global snackbar at the root of your app in conjunction with a <code>CompositionLocal</code> to provide access to the Snackbar stream. To read how you can do that, consult this post:</p>
+<div class="embed-wrap"><iframe class="embed-frame" src="https://www.linkedin.com/embed/feed/update/urn:li:share:7212518142042853377" height="520" frameborder="0" allowfullscreen loading="lazy" title="Embedded LinkedIn post"></iframe></div>
+<p>Thanks for reading, any feedback is welcome!</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Gemini: A guide to Google’s free AI LLM offering in 2024</title>
+      <link>https://roro.io/blog/gemini-a-guide-to-googles-free-ai-llm-offering-in-2024</link>
+      <guid isPermaLink="true">https://roro.io/blog/gemini-a-guide-to-googles-free-ai-llm-offering-in-2024</guid>
+      <pubDate>Tue, 25 Jun 2024 00:00:00 GMT</pubDate>
+      <description>We&apos;ve got you covered on everything you need to know about Google Gemini - Google&apos;s largest and most capable AI model yet, in this blog post.</description>
+    </item>
+    <item>
+      <title>Google I/O 2024: The Future of AI is Private (and Local)</title>
+      <link>https://roro.io/blog/google-io-2024-the-future-of-ai-is-private-and-local</link>
+      <guid isPermaLink="true">https://roro.io/blog/google-io-2024-the-future-of-ai-is-private-and-local</guid>
+      <pubDate>Tue, 21 May 2024 00:00:00 GMT</pubDate>
+      <description>Discover the latest updates and advancements in AI at Google I/O 2024, with a focus on what&apos;s new for developers. Stay informed about the future of technology and innovation.</description>
+    </item>
+    <item>
+      <title>Analyzing Hybrid Mobile App Development: Pure gold for early startups?</title>
+      <link>https://roro.io/blog/analyzing-hybrid-mobile-app-development-pure-gold-for-early-startups</link>
+      <guid isPermaLink="true">https://roro.io/blog/analyzing-hybrid-mobile-app-development-pure-gold-for-early-startups</guid>
+      <pubDate>Thu, 09 Nov 2023 00:00:00 GMT</pubDate>
+      <description>Learn how building hybrid mobile apps can benefit your business in 2023.</description>
+    </item>
+    <item>
+      <title>Automating Bluetooth Profile switching thanks to Copilot Chat</title>
+      <link>https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/automating-bluetooth-profile-switching-thanks-to-copilot-chat/</guid>
+      <pubDate>Mon, 09 Oct 2023 00:00:00 GMT</pubDate>
+      <description>A task I completed that I wouldn&apos;t have (or at least, not without putting several hours into it) without Generative AI: I use an Arch-based Linux distro…</description>
+      <content:encoded><![CDATA[<p>A task I completed that I wouldn't have (or at least, not without putting several hours into it) without Generative AI:</p>
+<p>I use an Arch-based Linux distro called Endeavour OS. It's a great OS, but lately, I've been having this issue where my computer wasn't recognizing my Bluetooth headset's mic. The only way to have calls with a mic was to plug in a wired headset.</p>
+<p>After a bit of research, I found out about Bluetooth profiles. Briefly, a typical Bluetooth headset with a mic can operate in two profiles:</p>
+<ol>
+<li>A2DP: High audio quality, but no mic</li>
+<li>HFP/HSP: Low audio quality, but can use mic for calls.</li>
+</ol>
+<p>Generally, an OS switches between these profiles depending on the task. When on a call, HFP/HSP is used. During music playback, A2DP is used. My computer wasn't switching between them, and that's why I wasn't able to use the mic.</p>
+<p>I could change the profile either through the command line or through the GUI console. However, this was rather cumbersome to do before and after every call. So, I resorted to writing a script that can be run to switch the profiles. This though, would require extracting a lot of information from the console, and quite a bit of grep commands.</p>
+<p>Since I'm not that big of an expert in shell programming, I used Copilot Chat from GitHub. I supplied it output of <code>pactl list cards</code>, and from there with a little bit of back and forth, we arrived at a script that can toggle profiles for any of my headsets.</p>
+<p>Since I use KDE, I easily created a desktop icon with a dedicated keyboard shortcut and put it in my panel for easy access. Now until I find a permanent solution, this works wonderfully.</p>
+<p>Without tools like ChatGPT or GitHub Copilot Chat, I would've never written the script and kept using the console to switch between profiles. Admittedly, I'd have gotten rather fast at it, but this wasn't the best solution.</p>
+<p>This supplants my belief that Generative AI tools can augment developer productivity, by allowing us to venture into areas where we otherwise wouldn't. It's not like Copilot gave me the right commands in the first go. It took about 30 minutes of back and forth and someone with the knowledge of operating the terminal to arrive at the correct script, but it's a nice start!</p>
+<p>I see this partnership becoming only productive in the future. Excited to see what it holds.</p>
+<p>PS: The script in question:</p>
+<div class="embed-gist"><script src="https://gist.github.com/sanskar10100/fa2eb78bcf431cec28dde509dd797288.js"></script><noscript><a href="https://gist.github.com/sanskar10100/fa2eb78bcf431cec28dde509dd797288" target="_blank" rel="noopener">https://gist.github.com/sanskar10100/fa2eb78bcf431cec28dde509dd797288</a></noscript></div>]]></content:encoded>
+    </item>
+    <item>
+      <title>GitHub Copilot X: Taking developer productivity to the next level</title>
+      <link>https://roro.io/blog/github-copilot-x-taking-developer-productivity-to-the-next-level</link>
+      <guid isPermaLink="true">https://roro.io/blog/github-copilot-x-taking-developer-productivity-to-the-next-level</guid>
+      <pubDate>Wed, 28 Jun 2023 00:00:00 GMT</pubDate>
+      <description>Copilot X is GitHub’s vision for the future of Software Development. Here are some wonderful new additions that are promised to increase developer productivity manifolds.</description>
+    </item>
+    <item>
+      <title>A look into Google&apos;s Health Connect</title>
+      <link>https://roro.io/blog/a-look-into-googles-health-connect</link>
+      <guid isPermaLink="true">https://roro.io/blog/a-look-into-googles-health-connect</guid>
+      <pubDate>Thu, 08 Jun 2023 00:00:00 GMT</pubDate>
+      <description>Health Connect is a health data platform for Android app developers. Explore all about Google&apos;s Health connect here.</description>
+    </item>
+    <item>
+      <title>Google I/O 2023: Unwrapping the Dev Delights - New Toys, Tools, and Tech Galore</title>
+      <link>https://roro.io/blog/google-io-2023-unwrapping-the-dev-delights---new-toys-tools-and-tech-galore</link>
+      <guid isPermaLink="true">https://roro.io/blog/google-io-2023-unwrapping-the-dev-delights---new-toys-tools-and-tech-galore</guid>
+      <pubDate>Thu, 25 May 2023 00:00:00 GMT</pubDate>
+      <description>Explore the announcements made at Google I/O 2023</description>
+    </item>
+    <item>
+      <title>Context Receivers in Kotlin: An Example</title>
+      <link>https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/context-receivers-in-kotlin-an-example/</guid>
+      <pubDate>Sun, 26 Feb 2023 00:00:00 GMT</pubDate>
+      <description>Context Receivers are a new feature introduced in Kotlin 1.6.20. They&apos;re useful for receiving the context from the call-site when a function is called. To…</description>
+      <content:encoded><![CDATA[<p>Context Receivers are a new feature introduced in Kotlin 1.6.20. They're useful for receiving the <code>context</code> from the call-site when a function is called. To understand it and its utility, let's first take a look at a similar feature available in the language.</p>
+<h3 id="extension-functions">Extension Functions</h3>
+<p>In Kotlin, Extension functions have proven to be an extremely useful feature. They can be used to extend the functionality of a class without inheriting it, and prove extremely useful when you have to define utility methods.</p>
+<p>Say you wanted to write a utility method that reverses an integer. You could write something like this:</p>
+<pre><code class="language-kotlin">fun reverse(number: Int): Int {
+    var sum = 0
+    var num = number
+    while (num != 0) {
+        sum = (sum * 10) + (num % 10)
+        num /= 10
+    }
+    return sum
+}
+
+println(reverse(12345))</code></pre>
+<p>With extension functions, you can define an additional method on the <code>Int</code> the class itself, and call that on any integer you'd like:</p>
+<pre><code class="language-kotlin">fun Int.reverse(): Int {
+    var sum = 0
+    var num = this
+    while (num != 0) {
+        sum = (sum * 10) + (num % 10)
+        num /= 10
+    }
+    return sum
+}
+
+println(12345.reverse())</code></pre>
+<p>When we're using Extension Functions, the object that it is being called upon is called the <strong>receiver.</strong></p>
+<h3 id="limitation-single-receiver">Limitation: Single Receiver</h3>
+<p>With extension functions, we can only use a single receiver at a time. There are some use cases that warrant the usage of 2 or more receivers.</p>
+<p>As an example, consider the case where we're using <a href="https://developer.android.com/kotlin/flow/stateflow-and-sharedflow" target="_blank" rel="noopener"><code>StateFlow</code></a> instead of <code>LiveData</code> to make the UI reactive to state change. The correct method to collect a <code>StateFlow</code> in a <code>Fragment</code> looks like this:</p>
+<pre><code class="language-kotlin">viewLifecycleOwner.lifecycleScope.launch {
+    repeatOnLifecycle(Lifecycle.State.STARTED) {
+        viewModel.state.collect {
+            binding.toolbar.text = it.titleText
+            // ...
+        }
+    }
+}</code></pre>
+<p>This is rather verbose, and if the pattern is being used in several places, you'd obviously like to convert this to a utility function that'd make things simpler. A very simple definition is presented below:</p>
+<pre><code class="language-kotlin">fun Fragment.collectStateFlow(body: suspend CoroutineScope.() -&gt; Unit) {
+    viewLifecycleOwner.lifecycleScope.launch {
+        repeatOnLifecycle(Lifecycle.State.STARTED) {
+            body()
+        }
+    }
+}
+
+// In Fragment
+collectStateFlow {
+    viewModel.state.collect {
+        binding.toolbar.text = it.titleText
+        // ...
+    }
+}</code></pre>
+<p>What if we wanted to take this a step further, and eliminate the additional line to collect the <code>StateFlow</code> too? We can define an extension function on <code>Flow</code> or <code>StateFlow</code> that can collect emissions while handling the lifecycle under the hood. <strong>Here's where we run into a problem.</strong> If we define an extension function on <code>StateFlow</code>, it can <em>only</em> <em>receive</em> the <code>StateFlow</code>. In other words, only methods that can be called on a StateFlow will be inside the function, since it'll have the context of the <code>StateFlow</code> it has been called on. Hence, we'll have to pass the Fragment as an argument to the function:</p>
+<pre><code class="language-kotlin">fun &lt;T&gt; StateFlow&lt;T&gt;.collectWithLifecycle(fragment: Fragment, block: (T) -&gt; Unit) {
+    fragment.viewLifecycleOwner.lifecycleScope.launch {
+        fragment.repeatOnLifecycle(Lifecycle.State.CREATED) {
+            this@collectWithLifecycle.collect {
+                block(it)
+            }
+        }
+    }
+}
+
+// In Fragment
+viewModel.state.collectWithLifecycle(this) {
+    binding.toolbar.text = it.titleText
+    // ...
+}</code></pre>
+<p>Now that's neat. Looks a lot like the <code>observe</code> method of a <code>LiveData</code> right?</p>
+<h3 id="context-receivers">Context Receivers</h3>
+<p>Being programmers, we have a bad habit of trying to write clever code, so your mind naturally wonders: What if we could have the <code>Fragment</code> context just be implicitly available in the function body? That'd be great. And that's exactly where Context Receivers help us. For a good explanation of how they work, see <a href="https://kt.academy/article/fk-context-receivers" target="_blank" rel="noopener">this</a>. In short, using context receiver syntax, we can have as many receivers for our function as we'd like, meaning we can get any scope we want. Consider this example:</p>
+<pre><code class="language-kotlin">class A {
+    val x = 10
+}
+
+class B {
+    val y = 20
+}
+
+context(A, B)
+fun printValues() { 
+    println(x)
+    println(y)
+}
+
+fun main() {
+    A().apply {
+        with(B()) {
+            printValues()
+        }
+    }
+}</code></pre>
+<p>No need to pass arguments. We can access <code>x</code> and <code>y</code> inside <code>printValues</code> since when we call it, contexts of both classes <code>A,</code> and <code>B</code> are available, and that's seemingly transferred to our method.</p>
+<h3 id="best-version-of-our-code-using-context-receivers">Best version of our code using Context Receivers</h3>
+<p>To use Context Receivers on Android, add this to the <code>kotlinOptions</code> block in your app-level <code>build.gradle</code> file:</p>
+<pre><code class="language-kotlin">freeCompilerArgs = [&quot;-Xcontext-receivers&quot;]
+
+// Overall
+kotlinOptions {
+    jvmTarget = '1.8'
+    freeCompilerArgs = [&quot;-Xcontext-receivers&quot;]
+}</code></pre>
+<p>Additionally, you need to be using <strong>Kotlin 1.6.20 or higher.</strong></p>
+<p>Once we've enabled the feature, we can write a utility method like this:</p>
+<pre><code class="language-kotlin">context(Fragment)
+fun &lt;T&gt; StateFlow&lt;T&gt;.collectWithLifecycle(block: (T) -&gt; Unit) {
+    viewLifecycleOwner.lifecycleScope.launch {
+        repeatOnLifecycle(Lifecycle.State.CREATED) {
+            this@collectWithLifecycle.collect {
+                block(it)
+            }
+        }
+    }
+}
+
+// In Fragment
+viewModel.state.collectWithLifecycle {
+    binding.toolbar.text = it.titleText
+    // ...
+}</code></pre>
+<p>This eliminates all boilerplate we need to write while collecting a <code>StateFlow</code>.</p>
+<blockquote><p><strong>Tip</strong>: Instead of <code>StateFlow&lt;T&gt;</code>, use <code>Flow&lt;T&gt;</code> to use with all <code>Flow</code> derivates such as <code>SharedFlow</code> and <code>StateFlow</code>.</p></blockquote>
+<hr />
+<blockquote><p><strong>Tip:</strong> To use with <code>Activity</code>, replace <code>Fragment</code> with <code>Activity</code> as the receiver in the code, and remove <code>viewLifecycleOwner</code> since it's not necessary with an <code>Activity</code>.</p></blockquote>
+<hr />
+<blockquote><p><strong>Tip:</strong> Compose already has an API for this. <a href="https://medium.com/androiddevelopers/consuming-flows-safely-in-jetpack-compose-cde014d0d5a3" target="_blank" rel="noopener">See here</a>.</p></blockquote>
+<p>Arrivederci!</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Integrating Google Maps, Places API, and Reverse Geocoding with Jetpack Compose</title>
+      <link>https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/</guid>
+      <pubDate>Sun, 08 Jan 2023 00:00:00 GMT</pubDate>
+      <description>Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native…</description>
+      <content:encoded><![CDATA[<p>Integrating Google maps into Android apps has been somewhat of a tough nut to crack for developers. With the advent of Jetpack Compose for building native UI on Android, the Google Maps team announced a Map SDK for Compose, available <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">here</a>. However, it is only a piece of the puzzle.</p>
+<p>The SDK helps with drawing the map on the screen and gives you a very featureful <code>GoogleMap</code> composable with tons of customization, but if you are looking to build a full-fledged address selection screen akin to Ola, Uber, or Swiggy, you may need to integrate several APIs in addition to this.</p>
+<p>The two most important are:</p>
+<ol>
+<li><a href="https://developers.google.com/maps/documentation/places/android-sdk/overview" target="_blank" rel="noopener">Places API</a>, used to facilitate <strong>autocomplete</strong> and provide details for a place on the map. <img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-1-c8f70ca0.png" alt="" loading="lazy" /></li>
+<li><a href="https://developer.android.com/reference/android/location/Geocoder" target="_blank" rel="noopener">Geocoding API</a>, used to convert between lat-long coordinates and the textual address for a point.</li>
+</ol>
+<p>Let's walk through their implementation.</p>
+<h1 id="our-goal">Our Goal</h1>
+<p>We will build a Map screen where users can select their current location. They can do so either by moving the marker to their desired location or by searching for a place in the <code>TextField</code>. The finished screen will look like this:</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-2-858868ed.jpeg" alt="" loading="lazy" /></figure>
+<p>Let's get started.</p>
+<h2 id="1-google-maps-platform">1. Google Maps Platform</h2>
+<p>To use the Google Maps platform, you must create a Google Cloud project, link it to a billing account, and enable the Google Maps SDK for Android.</p>
+<blockquote><p>At the time of writing, Google Maps provides all projects with $200 credit that recurs monthly. That means that you likely won't be paying anything until you have a lot of users. Your billing account will only be charged if you spend more than $200 in a month.</p></blockquote>
+<p>To do so, follow these steps:</p>
+<ol>
+<li>Create a Google Cloud Project and/or enable <strong>Maps SDK for Android, Places API,</strong> and <strong>Geocoding</strong> API. Extensive instructions and direct links are available <a href="https://developers.google.com/maps/documentation/android-sdk/cloud-setup" target="_blank" rel="noopener">here</a></li>
+<li>Obtain an API key by following the instructions <a href="https://developers.google.com/maps/documentation/android-sdk/get-api-key" target="_blank" rel="noopener">here</a>. This API key will be used to authenticate your app with the Google Maps service. &gt; <strong>It's recommended to restrict the API key to your app by following the instructions in the</strong> <a href="https://developers.google.com/maps/documentation/android-sdk/get-api-key#restrict_key" target="_blank" rel="noopener">doc</a><strong>. This prevents misuse of your API key if it's leaked.</strong></li>
+<li>Set up your app to use the Google Maps platform, and specify the API key in the manifest. Instructions <a href="https://developers.google.com/maps/documentation/android-sdk/config#step_2_set_up_the_sdk" target="_blank" rel="noopener">here</a>.</li>
+<li>By now, you should've added your API key to your <code>local.properties</code> name <code>MAPS_API_KEY</code>. We'll need the key later for interacting with the Places API, so create a buildConfigField for it. In your app-level <code>build.gradle</code>, add the following code inside the <code>defaultConfig</code> block:</li>
+</ol>
+<pre><code class="language-java"> Properties properties = new Properties()
+ if (rootProject.file(&quot;local.properties&quot;).exists()) {
+     properties.load(
+             rootProject
+             .file(&quot;local.properties&quot;)
+             .newDataInputStream()
+     )
+ }
+
+ buildConfigField(
+     &quot;String&quot;,
+     &quot;MAPS_API_KEY&quot;,
+     properties.getProperty(&quot;MAPS_API_KEY&quot;)
+ )</code></pre>
+<p> This will create a new BuildConfig field from the key that you have defined in your <code>local.properties</code> file, which can be used anywhere in the app by referencing <code>BuildConfig.MAPS_API_KEY</code>.</p>
+<h2 id="2-googlemap-composable">2. GoogleMap Composable</h2>
+<p>To display a Google Map in your Compose-based Android app, you can use the <a href="https://github.com/googlemaps/android-maps-compose" target="_blank" rel="noopener">SDK for compose</a>. It wraps an AndroidView under the hood and gives you several good abstractions that'll help you write idiomatic Compose code. Instructions on integrating the SDK are provided via the <a href="https://github.com/googlemaps/android-maps-compose/blob/main/README.md" target="_blank" rel="noopener">README</a> of the project.</p>
+<p>We want our map to initially be focused on the user's current location. To obtain the current location, we'll need</p>
+<ol>
+<li><code>ACCESS_FINE_LOCATION</code> permission</li>
+<li>Location enabled in the settings</li>
+</ol>
+<p>To represent all these states, we can construct a sealed class:</p>
+<pre><code class="language-kotlin">sealed class LocationState {
+    object NoPermission: LocationState()
+    object LocationDisabled: LocationState()
+    object LocationLoading: LocationState()
+    data class LocationAvailable(val location: LatLng): LocationState()
+    object Error: LocationState()
+}</code></pre>
+<p>This is an extremely simplified version. A production app will have more complex state interactions.</p>
+<p>Now, we'll build our <code>ViewModel</code> for the screen, which will act as the state holder, containing an instance of the above-defined sealed class. It'll also be responsible for fetching and updating the current location. To do so, we'll use the <code>FusedLocationProviderClient</code>. You can read more about it <a href="https://developer.android.com/training/location/retrieve-current" target="_blank" rel="noopener">here</a>. Currently, our <code>ViewModel</code> looks like this:</p>
+<pre><code class="language-kotlin">class LocationViewModel : ViewModel() {
+    lateinit var fusedLocationClient: FusedLocationProviderClient
+
+    var locationState by mutableStateOf&lt;LocationState&gt;(LocationState.NoPermission)
+
+    @SuppressLint(&quot;MissingPermission&quot;)
+    fun getCurrentLocation() {
+        locationState = LocationState.LocationLoading
+        fusedLocationClient
+            .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+            .addOnSuccessListener { location -&gt;
+                locationState = if (location == null &amp;&amp; locationState !is LocationState.LocationAvailable) {
+                    LocationState.Error
+                } else {
+                    LocationState.LocationAvailable(LatLng(location.latitude, location.longitude))
+                }
+            }
+    }
+}</code></pre>
+<p>Note that the <code>fusedLocationClient</code> is a <code>lateinit</code> object, so we'll need to instantiate it in the fragment's <code>onCreate</code>:</p>
+<pre><code class="language-kotlin">override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    viewModel.fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
+}</code></pre>
+<p>Now, let's define a couple of self-explanatory utility functions in the fragment (they can also be made extension functions or stored separately in a util file with the activity being an argument):</p>
+<pre><code class="language-kotlin">private fun requestLocationEnable() {
+    activity?.let {
+        val locationRequest = LocationRequest.create()
+        val builder = LocationSettingsRequest
+            .Builder()
+            .addLocationRequest(locationRequest)
+        val task = LocationServices
+            .getSettingsClient(it)
+            .checkLocationSettings(builder.build())
+            .addOnSuccessListener {
+                if (it.locationSettingsStates?.isLocationPresent == true) {
+                    viewModel.getCurrentLocation()
+                }
+            }
+            .addOnFailureListener {
+                if (it is ResolvableApiException) {
+                    try {
+                        it.startResolutionForResult(requireActivity(), 999)
+                    } catch (e : IntentSender.SendIntentException) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+
+    }
+}
+
+private fun locationEnabled(): Boolean {
+    val locationManager = requireActivity().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    return LocationManagerCompat.isLocationEnabled(locationManager)
+}</code></pre>
+<p>With our states and utility methods defined, we finally move to our composable. We can use the <a href="https://google.github.io/accompanist/permissions/" target="_blank" rel="noopener">Permissions</a> Library from the Accompanist collection to request location permission.</p>
+<pre><code class="language-kotlin">val locationPermissionState = rememberMultiplePermissionsState(
+    listOf(
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION
+    )
+)</code></pre>
+<p>Then we can add a <code>LaunchedEffect</code> to update the state when the permission state changes. If they are granted, we check for the location is enabled, and if that's also enabled, we ask the <code>ViewModel</code> to get the current location.</p>
+<pre><code class="language-kotlin">LaunchedEffect(locationPermissionState.allPermissionsGranted) {
+    if (locationPermissionState.allPermissionsGranted) {
+        if (locationEnabled()) {
+            viewModel.getCurrentLocation()
+        } else {
+            viewModel.locationState = LocationState.LocationDisabled
+        }
+    }
+}</code></pre>
+<p>Lastly, we define what UI will be rendered on basis of the location state:</p>
+<pre><code class="language-kotlin">AnimatedContent(
+    viewModel.locationState
+) { state -&gt;
+    when (state) {
+        is LocationState.NoPermission -&gt; {
+            Column {
+                Text(&quot;We need location permission to continue&quot;)
+                Button(onClick = { locationPermissionState.launchMultiplePermissionRequest() }) {
+                    Text(&quot;Request permission&quot;)
+                }
+            }
+        }
+        is LocationState.LocationDisabled -&gt; {
+            Column {
+                Text(&quot;We need location to continue&quot;)
+                Button(onClick = { requestLocationEnable() }) {
+                    Text(&quot;Enable location&quot;)
+                }
+            }
+        }
+        is LocationState.LocationLoading -&gt; {
+            Text(&quot;Loading Map&quot;)
+        }
+        is LocationState.Error -&gt; {
+            Column {
+                Text(&quot;Error fetching your location&quot;)
+                Button(onClick = { viewModel.getCurrentLocation() }) {
+                    Text(&quot;Retry&quot;)
+                }
+            }
+        }
+        is LocationState.LocationAvailable -&gt; {
+            val cameraPositionState = rememberCameraPositionState {
+                position = CameraPosition.fromLatLngZoom(state.location, 15f)
+            }
+            val mapUiSettings by remember { mutableStateOf(MapUiSettings()) }
+            val mapProperties by remember { mutableStateOf(MapProperties(isMyLocationEnabled = true)) }
+
+            GoogleMap(
+                modifier = Modifier.fillMaxSize(),
+                cameraPositionState = cameraPositionState,
+                uiSettings = mapUiSettings,
+                properties = mapProperties
+            )
+        }
+    }
+}</code></pre>
+<p>In the <code>GoogleMap</code> composable, we can see that it fills the entire screen and takes a Camera Position State, which is responsible for what the user sees on the screen. In our code, the position is set to the user's location that's been obtained through the <code>fusedLocationProvider</code>. It also takes a <code>MapUiSettings</code> object, where you can tweak the visibility of elements like zoom buttons and my location button. Additionally, in <code>MapProperties</code> you can define attributes like the map type, style, and whether the user location is enabled.</p>
+<p>Our complete fragment looks like this at the moment:</p>
+<pre><code class="language-kotlin">class LocationFragment : Fragment() {
+
+    private val viewModel by viewModels&lt;LocationViewModel&gt;()
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                LocationScreen()
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        viewModel.fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
+    }
+
+    @OptIn(ExperimentalPermissionsApi::class, ExperimentalAnimationApi::class)
+    @Composable
+    fun LocationScreen(modifier: Modifier = Modifier) {
+        val locationPermissionState = rememberMultiplePermissionsState(
+            listOf(
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            )
+        )
+
+        LaunchedEffect(locationPermissionState.allPermissionsGranted) {
+            if (locationPermissionState.allPermissionsGranted) {
+                if (locationEnabled()) {
+                    viewModel.getCurrentLocation()
+                } else {
+                    viewModel.locationState = LocationState.LocationDisabled
+                }
+            }
+        }
+
+        AnimatedContent(
+            viewModel.locationState
+        ) { state -&gt;
+            when (state) {
+                is LocationState.NoPermission -&gt; {
+                    Column {
+                        Text(&quot;We need location permission to continue&quot;)
+                        Button(onClick = { locationPermissionState.launchMultiplePermissionRequest() }) {
+                            Text(&quot;Request permission&quot;)
+                        }
+                    }
+                }
+                is LocationState.LocationDisabled -&gt; {
+                    Column {
+                        Text(&quot;We need location to continue&quot;)
+                        Button(onClick = { requestLocationEnable() }) {
+                            Text(&quot;Enable location&quot;)
+                        }
+                    }
+                }
+                is LocationState.LocationLoading -&gt; {
+                    Text(&quot;Loading Map&quot;)
+                }
+                is LocationState.Error -&gt; {
+                    Column {
+                        Text(&quot;Error fetching your location&quot;)
+                        Button(onClick = { viewModel.getCurrentLocation() }) {
+                            Text(&quot;Retry&quot;)
+                        }
+                    }
+                }
+                is LocationState.LocationAvailable -&gt; {
+                    val cameraPositionState = rememberCameraPositionState {
+                        position = CameraPosition.fromLatLngZoom(state.location, 15f)
+                    }
+                    val mapUiSettings by remember { mutableStateOf(MapUiSettings()) }
+                    val mapProperties by remember { mutableStateOf(MapProperties(isMyLocationEnabled = true)) }
+
+                    GoogleMap(
+                        modifier = Modifier.fillMaxSize(),
+                        cameraPositionState = cameraPositionState,
+                        uiSettings = mapUiSettings,
+                        properties = mapProperties
+                    )
+                }
+            }
+        }
+    }
+
+    private fun locationEnabled(): Boolean {
+        val locationManager = requireActivity().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        return LocationManagerCompat.isLocationEnabled(locationManager)
+    }
+
+    private fun requestLocationEnable() {
+        activity?.let {
+            val locationRequest = LocationRequest.create()
+            val builder = LocationSettingsRequest
+                .Builder()
+                .addLocationRequest(locationRequest)
+            val task = LocationServices
+                .getSettingsClient(it)
+                .checkLocationSettings(builder.build())
+                .addOnSuccessListener {
+                    if (it.locationSettingsStates?.isLocationPresent == true) {
+                        viewModel.getCurrentLocation()
+                    }
+                }
+                .addOnFailureListener {
+                    if (it is ResolvableApiException) {
+                        try {
+                            it.startResolutionForResult(requireActivity(), 999)
+                        } catch (e : IntentSender.SendIntentException) {
+                            e.printStackTrace()
+                        }
+                    }
+                }
+
+        }
+    }
+}</code></pre>
+<p>And our app looks like this:</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-3-bd6b25f5.jpeg" alt="" loading="lazy" /></figure>
+<h3 id="lets-add-a-marker">Let's add a marker</h3>
+<p>The <code>GoogleMap</code> composable has a content parameter, so we can pass it more composables that it'll render on the surface. One such Composable is <code>Marker</code>. Here's how you can use it:</p>
+<pre><code class="language-kotlin">GoogleMap(
+    modifier = Modifier.fillMaxSize(),
+    cameraPositionState = cameraPositionState,
+    uiSettings = mapUiSettings,
+    properties = mapProperties
+) {
+    Marker(
+        state = rememberMarkerState(position = state.location)
+    )
+}</code></pre>
+<p>This code emits a marker that's always centered on the map since it uses the map's camera position to derive its own position. The user can move the map to center the marker anywhere they'd like. You can also add attributes like title, snippets and even configure onClick behavior.</p>
+<h2 id="3-places-api">3. Places API</h2>
+<p>We use the Places API to provide autocomplete in textfields. Our intention is to achieve UI like this:</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-4-34968af5.gif" alt="" loading="lazy" /></figure>
+<p>Here, the user can search for any place and select a result from the autocomplete. Upon selection, the map moves to the place as well.</p>
+<p><strong>Prerequisites:</strong></p>
+<p>To use the places API, first ensure it's enabled in the <a href="https://console.cloud.google.com/apis/library/places-backend.googleapis.com" target="_blank" rel="noopener">Google Cloud Console</a>.</p>
+<p>Afterward, add this library to your app-level <code>build.gradle</code>:</p>
+<pre><code class="language-kotlin">dependencies {
+    implementation 'com.google.android.libraries.places:places:3.0.0'
+}</code></pre>
+<p>That's it, we're now ready to use the Places API.</p>
+<p>It's time to add a TextField to our composable so that the user can search for places. We can add one to the bottom of the map using a <code>Box</code>. See the code below:</p>
+<pre><code class="language-kotlin">Box(
+    modifier = Modifier.fillMaxSize()
+) {
+    GoogleMap(
+        modifier = Modifier.fillMaxSize(),
+        cameraPositionState = cameraPositionState,
+        uiSettings = mapUiSettings,
+        properties = mapProperties,
+        onMapClick = {
+            scope.launch {
+                cameraPositionState.animate(CameraUpdateFactory.newLatLng(it))
+            }
+        }
+    )
+
+    Surface(
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .padding(8.dp)
+            .fillMaxWidth(),
+        color = Color.White,
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            var text by remember { mutableStateOf(&quot;&quot;) }
+
+            AnimatedVisibility(
+                viewModel.locationAutofill.isNotEmpty(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+            ) {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(viewModel.locationAutofill) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp)
+                                .clickWithRipple {
+                                    text = it.address
+                                    viewModel.locationAutofill.clear()
+                                    viewModel.getCoordinates(it)
+                                }
+                        ) {
+                            Text(it.address)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+            OutlinedTextField(
+                value = text,
+                onValueChange = {
+                    text = it
+                    viewModel.searchPlaces(it)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+            )
+        }
+    }
+}</code></pre>
+<p>We add a surface towards the bottom of the map, and use a column to position a textfield. There's a LazyColumn above that which appears when there are autofill results.</p>
+<p>To handle places autocomplete results, we construct a data class. It contains a full address and a place ID, which we can use to obtain the lat-long for the place.</p>
+<pre><code class="language-kotlin">data class AutocompleteResult(
+    val address: String,
+    val placeId: String
+)</code></pre>
+<p>Then, we use a <code>SnapshotStateList</code>, which is a state-aware list that'll store any autofill results that are made available via the search.</p>
+<pre><code class="language-kotlin">val locationAutofill = mutableStateListOf&lt;AutocompleteResult&gt;()</code></pre>
+<p>Now, whenever the user inputs a query, the <code>searchPlaces</code> method in the ViewModel is called:</p>
+<pre><code class="language-kotlin">private var job: Job? = null
+
+fun searchPlaces(query: String) {
+    job?.cancel()
+    locationAutofill.clear()
+    job = viewModelScope.launch {
+        val request = FindAutocompletePredictionsRequest
+            .builder()
+            .setQuery(query)
+            .build()
+        placesClient
+            .findAutocompletePredictions(request)
+            .addOnSuccessListener { response -&gt;
+                locationAutofill += response.autocompletePredictions.map {
+                    AutocompleteResult(
+                        it.getFullText(null).toString(),
+                        it.placeId
+                    )
+                }
+            }
+            .addOnFailureListener {
+                it.printStackTrace()
+                println(it.cause)
+                println(it.message)
+            }
+    }
+}</code></pre>
+<p>Notice the use of a <code>CoroutineJob</code> to handle debouncing. Since this method is called every time the user inputs a new character in the field, it can be called quite often, resulting in numerous expensive searches. To reduce the amount, we perform the whole operation inside a Coroutine, which is canceled whenever the method is called. This ensures that the method is called only for the last input character.</p>
+<p>The API has several filters like country, location, and radius available which you can use to optimize your results.</p>
+<p>When autocomplete results are available, the <code>SnapshotStateList</code> is updated with them, and the changes are immediately reflected in the UI. Now, to handle movement to the place on which the user has clicked, we define a new state object called <code>currentLatLang</code>.</p>
+<pre><code class="language-kotlin">var currentLatLong by mutableStateOf(LatLng(0.0, 0.0))</code></pre>
+<p>In our composable, we have a LaunchedEffect that's triggered everytime this state updates. It executes a camera movement:</p>
+<pre><code class="language-kotlin">LaunchedEffect(viewModel.currentLatLong) {
+    cameraPositionState.animate(CameraUpdateFactory.newLatLng(viewModel.currentLatLong))
+}</code></pre>
+<p>Now, to update this state object, we call the <code>getCoordinates</code> method. Remember, in our autocomplete results, we have a place ID, not coordinates. To get the lat-long for a place ID, we can use this code:</p>
+<pre><code class="language-kotlin">fun getCoordinates(result: AutocompleteResult) {
+        val placeFields = listOf(Place.Field.LAT_LNG)
+        val request = FetchPlaceRequest.newInstance(result.placeId, placeFields)
+        placesClient.fetchPlace(request)
+            .addOnSuccessListener {
+                if (it != null) {
+                    currentLatLong = it.place.latLng!!
+                }
+            }
+            .addOnFailureListener {
+                it.printStackTrace()
+            }
+    }</code></pre>
+<p>So, as soon as the user selects an autocomplete result in the UI, this method is called and executes an update in the map's camera position. We have successfully implemented the Places Autocomplete API and integrated it with our <code>GoogleMap</code>. yay!</p>
+<h2 id="4-reverse-geocoding-api">4. Reverse Geocoding API</h2>
+<p>Now we need to handle the last use-case where the address in the textfield should update whenever the marker is moved. To do this, we use the process of Reverse Geocoding, where we convert lat-long coordinates to an address.</p>
+<figure><img src="/blog/assets/integrating-google-maps-places-api-and-reverse-geocoding-with-jetpack-compose/img-5-dcec89b5.gif" alt="" loading="lazy" /></figure>
+<p>Handling this case is sufficiently trivial. First, we move the <code>text</code> state variable that's used by the <code>TextField</code> to the ViewModel. Once that's done, let's add a <code>LaunchedEffect</code> that'll tell us when the camera position has changed:</p>
+<pre><code class="language-kotlin">LaunchedEffect(cameraPositionState.isMoving) {
+    if (!cameraPositionState.isMoving) {
+        viewModel.getAddress(cameraPositionState.position.target)
+    }
+}</code></pre>
+<p>This effect is triggered everytime the camera settles down after moving. In our ViewModel, we simply use the Geocoding API to produce an address:</p>
+<pre><code class="language-kotlin">fun getAddress(latLng: LatLng) {
+        viewModelScope.launch {
+            val address = geoCoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+            text = address?.get(0)?.getAddressLine(0).toString()
+        }
+    }</code></pre>
+<p>Since <code>text</code> is the state variable for the <code>TextField</code>, changing it results in the UI being updated as well. And with that, we've achieved all our goals.</p>
+<h1 id="end-result">End Result</h1>
+<p>Otherwise, see <a href="https://user-images.githubusercontent.com/22092047/211208551-d61c4eb2-0890-48c2-9524-42e09c444c0c.mp4" target="_blank" rel="noopener">here</a></p>
+<h1 id="final-words-and-code">Final Words and Code</h1>
+<p>We have successfully built the screen as per the stated goal. There may be <strong>rough edges and bugs</strong> throughout the code, it's meant to be used as a sample of how to implement these features and integrate them with one another.</p>
+<p>After a little bit of cleanup, the codes look like below:</p>
+<div class="embed-gist"><script src="https://gist.github.com/sanskar10100/eeff4187c12dec8510ad895ad72a2a6a.js"></script><noscript><a href="https://gist.github.com/sanskar10100/eeff4187c12dec8510ad895ad72a2a6a" target="_blank" rel="noopener">https://gist.github.com/sanskar10100/eeff4187c12dec8510ad895ad72a2a6a</a></noscript></div>
+<hr />
+<p><strong>I hope this article was helpful to you. Consider leaving a thumbs up if you liked it.</strong></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Developing for Android with a local REST API server</title>
+      <link>https://sanskar10100.dev/blog/developing-for-android-with-a-local-rest-api-server/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/developing-for-android-with-a-local-rest-api-server/</guid>
+      <pubDate>Mon, 26 Dec 2022 00:00:00 GMT</pubDate>
+      <description>When you&apos;re building an Android app, chances are that it&apos;ll be interacting with the internet in some way. More often than not, this is through the use of…</description>
+      <content:encoded><![CDATA[<p>When you're building an Android app, chances are that it'll be interacting with the internet in some way. More often than not, this is through the use of REST API.</p>
+<h2 id="first-a-refresher">First, a refresher</h2>
+<p>Ideally, you'd have a couple of base URLs, one for production usage, and one for testing purposes. You also have several endpoints which expose your resources, and everything is hosted somewhere on the web, which could be on-premises or on the cloud. When you're building your Android app, you use a library like Retrofit and a JSON converter like gson or Moshi to interact with the API.</p>
+<figure><img src="/blog/assets/developing-for-android-with-a-local-rest-api-server/img-1-e4f00620.png" alt="" loading="lazy" /></figure>
+<p>Here, the segment in bold is your base URL and the text after the <code>/</code>, typically called the last path segment, that's your endpoint.</p>
+<h2 id="what-if-your-api-isnt-hosted-anywhere-yet">What if your API isn't hosted anywhere (yet)?</h2>
+<p>Say you're working for a smaller company that wants to save on hosting costs or you're working on a personal project and saving on hosting costs, so you don't deploy the 'dev' or 'test' version of your API to a proper server. You can of course run everything locally and work from there, but how do you connect it to your Android app? What's your BASE URL? How does your app access it?</p>
+<h2 id="its-pretty-easy-actually-barely-an-inconvenience">It's pretty easy actually, barely an inconvenience</h2>
+<p>These steps will allow your app on an Emulator/Physical device to interface with the server running on your development machine:</p>
+<ol>
+<li>Set up the endpoints on Retrofit (or any other networking library that you may use). An endpoint may look like this: <code>/user</code>, <code>/add</code>, <code>/movie/popular</code></li>
+<li>Run the server on your development machine (PC?), and keep the port number in mind. It could be 3000, 8080, or something similar.</li>
+<li>Once your server is up and running, it'll be available on this URL : &gt; <code>http://localhost:&lt;port number here&gt;</code> For example, &gt; <code>http://localhost:3000/</code> This will serve as your <code>BASE_URL</code>. The actual address of localhost is <code>127.0.0.1</code>. You can use this instead of <code>localhost</code> as well. Just <strong>don't forget to add the port number at the end</strong>!</li>
+<li>Notice that in your base URL, the protocol is <strong>HTTP</strong> and not *<em><strong>HTTPS</strong>.</em>* Android does support both, but HTTP support isn't enabled out of the box anymore. If you want to use it, you can add a line in your <code>AndroidManifest.xml</code> file, under the application tag that'll let you use HTTP.</li>
+</ol>
+<pre><code class="language-xml"> &lt;application
+     &lt;!-- ..... --&gt;
+     android:usesCleartextTraffic=&quot;true&quot;
+     &lt;!-- ..... --&gt;
+ &lt;/application&gt;</code></pre>
+<p> You probably don't want to have this flag enabled in production as it's not exactly the best security practice. A solution is available <a href="https://stackoverflow.com/a/53732801" target="_blank" rel="noopener">here</a>.</p>
+<ol>
+<li>Once your code is set up and your server is running, all you need to do is forward your server port from your development machine to the device that's running your app. This allows your test device to communicate with the server and can be simply achieved using <code>adb</code>, the Android Debug Bridge. If you don't have adb, you can find instructions to install it <a href="https://www.xda-developers.com/install-adb-windows-macos-linux/" target="_blank" rel="noopener">here</a>. Once you have adb, execute this to forward the port: &gt; adb reverse tcp:&lt;port number here&gt; tcp:&lt;port number here&gt; Assuming your server is running on port 3000, your command would be: &gt; adb reverse tcp:3000 tcp:3000 This forwards your development machine's port 3000 to your phone's port 3000. You can forward to any port on your device if you want of course, but we're keeping it the same for simplicity's sake. ---</li>
+</ol>
+<p><mark>Psst, If you're an Android Developer or hobbyist, adb can do a lot more than forwarding ports for you. Some cool examples </mark> <a href="https://gist.github.com/Pulimet/5013acf2cd5b28e55036c82c91bd56d8" target="_blank" rel="noopener">on this github gist</a><mark>.</mark></p>
+<h2 id="thats-it-thats-all-that-you-need-to-do">That's it. That's all that you need to do.</h2>
+<p>Some steps need to be done only once, like setting up your endpoints, your manifest, and your BASE URL. Second usage onwards, you just need to spin up your server and forward the right port! You get fast API access while keeping your costs at zero!</p>
+<h2 id="bonus-different-base-urls-for-different-builds">Bonus: Different base URLs for different builds</h2>
+<p>When it comes time to deploy (or maybe your prod server is already deployed?), you might want to keep different versions of your base URL, one for debug, and one for prod at the very least. You can do so by adding a build config field in your app-level <code>build.gradle</code>, and it's extremely easy. All Android projects have two different build types, <code>debug</code> and <code>release</code> by default. You can add more if you like of course, but for these two, you can easily configure different base URLs and even API keys. This is how you do that:</p>
+<figure><img src="/blog/assets/developing-for-android-with-a-local-rest-api-server/img-2-4a04006d.png" alt="" loading="lazy" /></figure>
+<p>So you see, both debug and release variants have a <code>buildConfigField</code>, called <code>BASE_URL</code>. Once that's done, you can use them anywhere in the code by referring <code>BuildConfig.BASE_URL</code> as in here:</p>
+<figure><img src="/blog/assets/developing-for-android-with-a-local-rest-api-server/img-3-27f84107.png" alt="" loading="lazy" /></figure>
+<p>The right <code>BASE_URL</code> will be picked for you automatically depending on your selected build variant.</p>
+<hr />
+<h1 id="hope-this-was-helpful-and-until-next-time">Hope this was helpful, and until next time 👋</h1>]]></content:encoded>
+    </item>
+    <item>
+      <title>Implementing Periodic Notifications with WorkManager</title>
+      <link>https://sanskar10100.dev/blog/implementing-periodic-notifications-with-workmanager/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/implementing-periodic-notifications-with-workmanager/</guid>
+      <pubDate>Sat, 09 Apr 2022 00:00:00 GMT</pubDate>
+      <description>An article on how I implemented daily reminders to log expenses on my app Transactions, first using FCM and then WorkManager.</description>
+      <content:encoded><![CDATA[<p>I had some free time on my hands this morning so I decided to work on an <a href="https://github.com/sanskar10100/Transactions/issues/48" target="_blank" rel="noopener">issue</a> for my app <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Transactions</a>. The issue was to add a recurring notification feature that would remind the users of the app to log their transactions for the day.</p>
+<p>So, I did some research, and decided to use one of two ways:</p>
+<h3 id="1-firebase-cloud-messaging-the-easy-way">1. Firebase Cloud Messaging (the easy way)</h3>
+<p>Firebase Cloud Messaging is a service that allows you to send notifications or data payload to your Android, iOS, or Web app. Sending background notifications (which only work when your app is in the background) is fairly easy. You can either use the firebase <code>admin-sdk</code> or the notification composer in the Firebase Console to send a notification with an optional payload (image, or key-value pairs) to a target token, a topic that the client device subscribed to, or to all the users of the app altogether. When the app is in the background, the notification appears in the system tray, and tapping it launches the app. It's extremely simple to set up a recurring notification as well, you just have to change the frequency.</p>
+<p>For <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Transactions</a>, I simply added the SDK dependencies to my <code>build.gradle</code> file, ran the app, exited the app (so that it's in the background, foreground notifications work very differently), and used the notification composer to send a test notification. Once that worked, I set up a recurring notification for 10 PM daily.</p>
+<figure><img src="/blog/assets/implementing-periodic-notifications-with-workmanager/img-1-27ce2b2f.png" alt="" loading="lazy" /></figure>
+<p>FCM also allows you to modify your notifications on the go, so that's an added advantage. But, I wanted some more features out of this:</p>
+<ul>
+<li>Users should be able to change the default reminder time of 10 PM to a time that they'd prefer</li>
+<li>Users should be able to opt out of this feature if they want to.</li>
+</ul>
+<p>While the second feature could've been implemented by having the app register or deregister from a <code>daily-reminder</code> topic in the FCM, the first one would require either cloud functions or a suitable backend, and I wanted to keep this implementation on-device. So, I moved to the second option.</p>
+<h3 id="2-workmanager-with-periodic-work-requests">2. WorkManager with Periodic work requests</h3>
+<p>I'd taken a <a href="https://developer.android.com/codelabs/android-workmanager" target="_blank" rel="noopener">codelab</a> earlier that taught how to set up notifications with <a href="https://developer.android.com/topic/libraries/architecture/workmanager" target="_blank" rel="noopener">WorkManager</a>. Albeit it was focused on immediate one-time requests, I was aware that <code>WorkManager</code> had the facility of Deferred, Periodic work requests that could execute repeatedly at a fixed interval. I could add some initial delay to this to get the behavior that I wanted.</p>
+<p>I started out by setting up a <code>NotificationHelper</code> Kotlin singleton object, whose purpose was to create the notification channel (required on Android 8+), the <code>PendingIntent</code> that'd launch the app when the notification was tapped, and the notification itself.</p>
+<h4 id="notificationhandler">NotificationHandler</h4>
+<pre><code class="language-kotlin">object NotificationHandler {
+    private const val CHANNEL_ID = &quot;transactions_reminder_channel&quot;
+
+    fun createReminderNotification(context: Context) {
+        //  No back-stack when launched
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        val pendingIntent = PendingIntent.getActivity(context, 0, intent,
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE
+            else PendingIntent.FLAG_UPDATE_CURRENT)
+
+        createNotificationChannel(context) // This won't create a new channel everytime, safe to call
+
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher_round)
+            .setContentTitle(&quot;Remember to add your transactions!&quot;)
+            .setContentText(&quot;Logging your transactions daily can help you manage your finances better.&quot;)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(pendingIntent) // For launching the MainActivity
+            .setAutoCancel(true) // Remove notification when tapped
+            .setVisibility(VISIBILITY_PUBLIC) // Show on lock screen
+
+        with(NotificationManagerCompat.from(context)) {
+            notify(1, builder.build())
+        }
+    }
+
+    /**
+     * Required on Android O+
+     */
+    private fun createNotificationChannel(context: Context) {
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+            val name = &quot;Daily Reminders&quot;
+            val descriptionText = &quot;This channel sends daily reminders to add your transactions&quot;
+            val importance = NotificationManager.IMPORTANCE_HIGH
+            val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
+                description = descriptionText
+            }
+            // Register the channel with the system
+            val notificationManager: NotificationManager =
+                context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+}</code></pre>
+<p>I'd planned for the <code>createReminderNotification</code> method to be called from the <code>Worker</code> when it was invoked. So, I started writing the implementation for the <code>WorkManager</code>. Before we look at the code, this is what <code>WorkManager</code> is, according to the AndroidX team:</p>
+<blockquote><p>WorkManager is the recommended solution for persistent work. Work is persistent when it remains scheduled through app restarts and system reboots. Because most background processing is best accomplished through persistent work, WorkManager is the primary recommended API for background processing.</p></blockquote>
+<p>WorkManager abstracts away the myriads of background processing APIs that Android has, including FirebaseJobDispatcher, GcmNetworkManager, and Job Scheduler. It provides one single surface, which then delegates work to these APIs depending on the context and the API level. These are the type of <code>Work</code> requests that <code>WorkManager</code> supports:</p>
+<figure><img src="/blog/assets/implementing-periodic-notifications-with-workmanager/img-2-b0689caa.png" alt="" loading="lazy" /></figure>
+<p>Its features cannot be described in a single article, so I hope the code and the comments will be able to convey the meaning of what's happening. To start with <code>WorkManager</code>, we add this dependency to our <code>build.gradle</code> (for Kotlin):</p>
+<pre><code class="language-kotlin">implementation &quot;androidx.work:work-runtime-ktx:2.7.1&quot;</code></pre>
+<h4 id="remindernotificationworker">ReminderNotificationWorker</h4>
+<p>These are requests that run at a fixed interval of <code>TimeUnit</code>, such as Days, Hours, Minutes, etc. One important thing to note here is that <code>WorkManager</code> doesn't guarantee that a <code>Work</code> will be executed at the set time. It may be delayed due to battery optimizations and such, but it does guarantee that the <code>Work</code> will be executed, sooner or later. I started out by extending the <code>Worker</code> class to create a new <code>Worker</code> whose <code>doWork()</code> method is executed by the <code>WorkManager</code> when it's fired.</p>
+<pre><code class="language-kotlin">class ReminderNotificationWorker(private val appContext: Context, workerParameters: WorkerParameters) : Worker(appContext, workerParameters) {
+    override fun doWork(): Result {
+        NotificationHandler.createReminderNotification(appContext)
+        return Result.success()
+    }
+}</code></pre>
+<p>Whenever the <code>ReminderNotificationWorker</code> is executed, it creates a new reminder notification. I didn't include any error handling here, which I plan on adding some time later.</p>
+<p>After that, I defined a static, or as Kotlin likes to call it, <code>companion object</code> method, called <code>schedule</code>, which takes in a <code>Context</code>, and the time at which the notification should be generated daily. This method also handles some cases like when the user selects a time that's before the current time, it delays the first firing until the next day. That may sound easy, but it was surprisingly complex to implement manually, and I resorted to the <code>Calendar</code> class in the end.</p>
+<pre><code class="language-kotlin">companion object {
+
+        /**
+         * @param hourOfDay the hour at which daily reminder notification should appear [0-23]
+         * @param minute the minute at which daily reminder notification should appear [0-59]
+         */
+        fun schedule(appContext: Context, hourOfDay: Int, minute: Int) {
+            log(&quot;Reminder scheduling request received for $hourOfDay:$minute&quot;)
+            val now = Calendar.getInstance()
+            val target = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, hourOfDay)
+                set(Calendar.MINUTE, minute)
+            }
+
+            if (target.before(now)) {
+                target.add(Calendar.DAY_OF_YEAR, 1)
+            }
+
+            log(&quot;Scheduling reminder notification for ${target.timeInMillis - System.currentTimeMillis()} ms from now&quot;)
+
+            val notificationRequest = PeriodicWorkRequestBuilder&lt;ReminderNotificationWorker&gt;(24, TimeUnit.HOURS)
+                .addTag(TAG_REMINDER_WORKER)
+                .setInitialDelay(target.timeInMillis - System.currentTimeMillis(), TimeUnit.MILLISECONDS).build()
+            WorkManager.getInstance(appContext)
+                .enqueueUniquePeriodicWork(
+                &quot;reminder_notification_work&quot;,
+                ExistingPeriodicWorkPolicy.REPLACE,
+                notificationRequest
+            )
+        }
+    }</code></pre>
+<p>We use <code>UniquePeriodicWork</code> to ensure that there's ever only one instance of our <code>ReminderNotificationWorker</code> in existence since I didn't want to annoy the user with improper notifications. The tag is used later to identify and cancel all the <code>Work</code> requests should the user choose to opt out. I realized I'd need to handle the user preferences at this point, so I wrote a <code>SharedPreferences</code> helper class that'd help us interact with the <code>SharedPreferences</code> key-value store that Android provides.</p>
+<h4 id="preferencestore">PreferenceStore</h4>
+<pre><code class="language-kotlin">class PreferenceStore(context: Context) {
+    private val sharedPref: SharedPreferences = context.getSharedPreferences(&quot;transactions_shared_pref&quot;, Context.MODE_PRIVATE)
+
+    /**
+     * @return the hour of the day in which the reminder should be shown, default is 22, if canceled -1
+     * @return the minute at which the reminder should be shown, default is 0, if canceled -1
+     */
+    fun getReminderTime(): Pair&lt;Int, Int&gt; {
+        return Pair(
+            sharedPref.getInt(SHARED_PREF_REMINDER_HOUR, 22),
+            sharedPref.getInt(SHARED_PREF_REMINDER_MINUTE, 0)
+        )
+    }
+
+    fun setReminderTime(hour: Int, minute: Int) {
+        sharedPref.edit {
+            putInt(SHARED_PREF_REMINDER_HOUR, hour)
+            putInt(SHARED_PREF_REMINDER_MINUTE, minute)
+        }
+    }
+
+    fun cancelReminder() {
+        sharedPref.edit {
+            putInt(SHARED_PREF_REMINDER_HOUR, -1)
+            putInt(SHARED_PREF_REMINDER_MINUTE, -1)
+        }
+    }
+
+    fun isDefaultReminderSet() = sharedPref.getBoolean(&quot;is_default_reminder_set&quot;, false)
+
+    fun saveDefaultReminderIsSet() {
+        sharedPref.edit { putBoolean(&quot;is_default_reminder_set&quot;, true) }
+    }
+}</code></pre>
+<p>When the app is launched for the first time, we set the default reminder at 10 PM, which is then customizable by the user. I probably could have removed some redundant methods at the bottom, but couldn't find a feasible solution. Now, let's move to the ViewModel.</p>
+<h4 id="mainviewmodel">MainViewModel</h4>
+<pre><code class="language-kotlin">class MainViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val app = application
+    private val prefStore = PreferenceStore(application)
+
+    fun scheduleReminderNotification(hourOfDay: Int, minute: Int) {
+        prefStore.setReminderTime(hourOfDay, minute)
+        ReminderNotificationWorker.schedule(app, hourOfDay, minute)
+    }
+
+    fun getReminderTime() = prefStore.getReminderTime()
+
+    fun cancelReminderNotification() {
+        log(&quot;Cancelling reminder notification&quot;)
+        prefStore.cancelReminder()
+        WorkManager.getInstance(app).cancelAllWorkByTag(TAG_REMINDER_WORKER)
+    }
+
+    /**
+     * This sets the default time at the first launch of the app
+     */
+    private fun checkAndSetDefaultReminder() {
+        if (!prefStore.isDefaultReminderSet()) {
+            scheduleReminderNotification(DEFAULT_REMINDER_HOUR, DEFAULT_REMINDER_MINUTE)
+            prefStore.saveDefaultReminderIsSet()
+        }
+    }</code></pre>
+<p>We extend the <code>AndroidViewModel</code> class, since the application instance, or rather the <code>Context</code>, is needed for initializing the database instance and the shared preferences store, as well as the <code>WorkManager</code>. I plan on adding <strong>Dependency Injection using Hilt</strong> to the app soon, which would eliminate the need for this. In our ViewModel, the <code>checkAndSetDefaultReminder</code> method is called every time the ViewModel is initialized. This is alright for now (or is it? :p) since we use only a single ViewModel shared across fragments because of Transactions being a relatively small app, but it'll soon be migrated to a more appropriate place like the Application class. The intent of the other methods should be clear enough by the names. Now, let's look at the <code>BottomSheetDialogFragment</code> that allows the user to configure notifications:</p>
+<h4 id="notificationsbottomsheet">NotificationsBottomSheet</h4>
+<pre><code class="language-kotlin">class NotificationsBottomSheet : BottomSheetDialogFragment() {
+    private lateinit var binding: FragmentNotificationsBottomSheetBinding
+    private val viewModel by viewModels&lt;MainViewModel&gt;()
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = FragmentNotificationsBottomSheetBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setInitial()
+
+        binding.checkboxReminder.setOnCheckedChangeListener { buttonView, isChecked -&gt;
+            if (isChecked) {
+                // Was previously removed by user, now user wants to re-enable.
+                viewModel.scheduleReminderNotification(DEFAULT_REMINDER_HOUR, DEFAULT_REMINDER_MINUTE)
+                binding.textViewReminderTime.isEnabled = true
+                binding.textViewReminderTime.text = get12HourTime(DEFAULT_REMINDER_HOUR, DEFAULT_REMINDER_MINUTE)
+            } else {
+                viewModel.cancelReminderNotification()
+                binding.textViewReminderTime.isEnabled = false
+                binding.textViewReminderTime.text = &quot;Not set&quot;
+            }
+        }
+
+        binding.textViewReminderTime.setOnClickListener {
+            val time = viewModel.getReminderTime()
+
+            val picker = MaterialTimePicker.Builder()
+                .setTimeFormat(TimeFormat.CLOCK_12H)
+                .setHour(time.first)
+                .setMinute(time.second)
+                .setTitleText(&quot;Select Reminder Time&quot;)
+                .build()
+            picker.show(parentFragmentManager, &quot;notification-time-picker&quot;)
+
+            picker.addOnPositiveButtonClickListener {
+                val hour = picker.hour
+                val minute = picker.minute
+                viewModel.scheduleReminderNotification(hour, minute)
+                val newTime = viewModel.getReminderTime()
+                binding.textViewReminderTime.text = get12HourTime(newTime.first, newTime.second)
+            }
+        }
+    }
+
+    private fun setInitial() {
+        val setTime = viewModel.getReminderTime()
+        if (setTime.first == -1 || setTime.second == -1 ) {
+            binding.checkboxReminder.isChecked = false
+            binding.textViewReminderTime.isEnabled = false
+            binding.textViewReminderTime.text = &quot;Not set&quot;
+        } else {
+            binding.checkboxReminder.isChecked = true
+            binding.textViewReminderTime.isEnabled = true
+            binding.textViewReminderTime.text = get12HourTime(setTime.first, setTime.second)
+        }
+    }
+}</code></pre>
+<p>Initial values are fetched and set from the Preferences. The user can enable or disable the notifications by clicking on the checkbox. Time can be configured by tapping the text and defaulting to the value of 10 PM. We use the Material <code>TimePicker</code> widget to allow the user to select time easily, and it's also super simple to implement, compared to a separate <code>TimerPickerDialog</code>, which is used elsewhere in the app.</p>
+<p>At a fixed interval of every 24 hours, the <code>ReminderNotificationWorker</code> is triggered by the <code>WorkManager</code>. The worker, in turn, creates a notification (this being the <code>Work</code>, tapping which takes the user directly to the app. This allows us to implement the features required above, while also keeping the implementation on the device, by leveraging the awesome AndroidX library that is <code>WorkManager</code>.</p>
+<figure><img src="/blog/assets/implementing-periodic-notifications-with-workmanager/img-3-c4b1cfe2.png" alt="" loading="lazy" /></figure>
+<p>Transactions is available on the <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Play Store</a>, and the full source code is available on <a href="https://github.com/sanskar10100/Transactions" target="_blank" rel="noopener">GitHub</a>. Leave a thumbs up if you liked the article. Cheers!</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>QueryBuilder: How I wrote a runtime SQL query generator for an Android app</title>
+      <link>https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/</guid>
+      <pubDate>Mon, 07 Feb 2022 00:00:00 GMT</pubDate>
+      <description>I&apos;ve been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…</description>
+      <content:encoded><![CDATA[<p>I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses made through cash or digital mediums. I mostly wrote it for my personal use, but it caught on with my friends and is now published on the <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Play Store</a>.</p>
+<h3 id="lets-get-some-context-about-transactions-to-understand-the-problem-better">Let's get some context about Transactions to understand the problem better</h3>
+<p>Transactions use Room ORM under the hood. It's an abstraction layer over the SQLite library and allows you to simplify your database operations on Android</p>
+<p>In a typical addition flow in Transactions, the user adds a transaction through the add transaction fragment, which gets parsed and inserted into the database. Then, Room emits a new list of transactions through a Kotlin Flow, which is an observable data type that Room supports natively. So, a typical get query looks like this:</p>
+<pre><code class="language-kotlin">@Query(&quot;SELECT * FROM `transactions`&quot;)
+fun getAllTransactions(): Flow&lt;List&lt;Transaction&gt;&gt;</code></pre>
+<p>This method emits a new list whenever there's a change in the database. This flow is collected in the ViewModel, which then dispatches the list to the UI controller, that is the fragment. The fragment then submits this list to a DiffUtil based RecyclerView adapter, which efficiently updates the list with the differences along with providing the default animations.</p>
+<h3 id="the-challenge-incremental-sorting-and-filtering">The challenge: Incremental Sorting and Filtering</h3>
+<p>I wanted to implement incremental sorting and filtering in the app. To understand it better, let's say that I only want to see transactions that are labeled as income. On top of that, I only want to see those transactions which carry an amount greater than 500, and then sort those by time. This gives us the pseudo-query</p>
+<pre><code class="language-kotlin">Show me all transactions that are income and which carry an amount greater than 500 ordered by time</code></pre>
+<p>Now, the problem with this incremental filtering approach is that each filter needs to stack on top of the other. How do we implement this?</p>
+<h3 id="solution-1-do-filtering-on-kotlin-lists">Solution 1: Do filtering on Kotlin lists</h3>
+<p>We of course have the option to get a list of all transactions from the database, and then repeatedly apply the <code>.filter { }</code> or the <code>.sort()</code> method on the resultant lists, but that doesn't seem too efficient. After all, that's what SQL is for. Not using it would be a mistake in this scenario, so I moved to the other choice.</p>
+<h3 id="solution-2-write-custom-dao-methods-for-every-combination">Solution 2: Write custom DAO methods for every combination</h3>
+<p>The problem with this approach is that this is extremely repetitive, error-prone and the number of queries that are needed to be saved grows exponentially with every new parameter, which is not scalable at all.</p>
+<h3 id="solution-3-find-a-way-to-feed-the-list-back-a-custom-sql-view-and-then-apply-filtering-on-the-view-incrementally">Solution 3: Find a way to feed the list back a custom SQL view, and then apply filtering on the view incrementally.</h3>
+<p>The problem with this approach is that you have to write a lot of SQLite code bypassing Room, which is incredibly complex for a small project like this.</p>
+<h3 id="my-solution-build-query-in-runtime">My Solution: Build Query in Runtime</h3>
+<p>I found that SQL provides an annotation that allows you to execute a custom raw SQL query and observer the resultant. The syntax looks like this:</p>
+<pre><code class="language-kotlin">@RawQuery(observedEntities = [Transaction::class])
+fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transaction&gt;&gt;</code></pre>
+<p>So, now our DAO method takes in a custom query, runs it, and provides us an observable Kotlin Flow (or LiveData) which will update every time there's a change in the queried view. So, now the challenge was to generate the SQL query dynamically based on the filtering parameters that the user has selected at any given instant. To do that, I wrote a QueryBuilder class.</p>
+<h2 id="the-querybuilder">The QueryBuilder</h2>
+<p>So, I first listed out all the possible choices for any particular filter through the use of enums. For example, a Sort Choices enum looked like this:</p>
+<pre><code class="language-kotlin">enum class SortByChoices(val readableString: String) {
+    AMOUNT_HIGHEST_FIRST(&quot;Highest Amount First&quot;),
+    AMOUNT_LOWEST_FIRST(&quot;Lowest Amount First&quot;),
+    TIME_EARLIEST_FIRST(&quot;Earliest Transaction First&quot;),
+    TIME_NEWEST_FIRST(&quot;Latest Transaction First&quot;),
+    UNSPECIFIED(&quot;Default Order&quot;)
+}</code></pre>
+<p>The enum takes in a constructor, which is the readable string that can be displayed to a user. To use the QueryBuilder, you have to create an object and call its builder methods that set the value of these parameters. A typical set method looks like this:</p>
+<pre><code class="language-kotlin">fun setFilterType(filterTypeChoice: FilterByTypeChoices): QueryBuilder {
+        if (filterTypeChoice != FilterByTypeChoices.UNSPECIFIED) {
+            this.filterTypeChoice = filterTypeChoice
+            this.filterEnabled = true
+        }
+        return this
+    }</code></pre>
+<p>So, you specified the values of these choices, and then called the <code>build()</code> method on the QueryBuilder instance. Now, the build method walks over each of the parameter values and generates the SQL query piece by piece. The query generator for Type Filter is shown below:</p>
+<pre><code class="language-kotlin">// Type filter
+        if (filterTypeChoice != FilterByTypeChoices.UNSPECIFIED) {
+            if (previousFilterExists) query.append(&quot; AND&quot;)
+            query.append(&quot; isExpense&quot;)
+            val typeIsExpense = when (filterTypeChoice) {
+                FilterByTypeChoices.EXPENSE -&gt; &quot;= 1&quot;
+                FilterByTypeChoices.INCOME -&gt; &quot;= 0&quot;
+                else -&gt; &quot;&quot;
+            }
+            query.append(&quot; $typeIsExpense&quot;)
+            previousFilterExists = true
+        }</code></pre>
+<p>In the end, the builder returns a <code>SimpleSQLiteQuery</code> object, like this:</p>
+<pre><code class="language-kotlin">return SimpleSQLiteQuery(query.toString())</code></pre>
+<p>This query object is then received by the caller and sent to the DAO for execution. Since the DAO gives us an observable, any updates to the queried dataset are updated in the UI automatically.</p>
+<p>Once I was done writing the Builder, I wrote a bunch of plain old JUnit4 tests to check if the generated queries were the expected ones. A sample test:</p>
+<pre><code class="language-kotlin">    @Test
+    fun query_filter_amount_greater_and_type_income_and_medium_digital_and_sort_by_time_oldest() {
+        val query = QueryBuilder()
+            .setFilterAmount(FilterByAmountChoices.GREATER_THAN, 100)
+            .setFilterType(FilterByTypeChoices.INCOME)
+            .setFilterMedium(FilterByMediumChoices.DIGITAL)
+            .setSortingChoice(SortByChoices.TIME_EARLIEST_FIRST)
+            .build()
+        assertEquals(&quot;SELECT * FROM `transaction` WHERE amount &gt;= 100 AND isExpense = 0 AND isDigital = 1 ORDER BY timestamp ASC&quot;, query.sql)
+    }</code></pre>
+<p>Now, in the UI, whenever any of the filter parameters are changed, a new Query is built and executed:</p>
+<pre><code class="language-kotlin">/**
+     * Generates an SQL query from the current configuration and executes it through Room.
+     * An observable flow is returned, updates whenever there's a change in the database
+     */
+    private fun executeConfig() {
+        val query = QueryBuilder()
+            .setFilterAmount(QueryConfig.filterAmountChoice, QueryConfig.filterAmountValue)
+            .setFilterType(QueryConfig.filterTypeChoice)
+            .setFilterMedium(QueryConfig.filterMediumChoice)
+            .setSortingChoice(QueryConfig.sortChoice)
+            .build()
+        viewModelScope.launch {
+            db.transactionDao().customTransactionQuery(query).collect {
+                transactions.value = it
+            }
+        }
+    }</code></pre>
+<p>This allows us to efficiently generate our SQL queries dynamically and handle any number of filter parameters in linear code complexity.</p>
+<p>Transactions has a simple philosophy inspired by <a href="https://www.linkedin.com/in/alexander-chiou/" target="_blank" rel="noopener">Alex Chiou</a> and <a href="https://www.linkedin.com/in/rpandey1234/" target="_blank" rel="noopener">Rahul Pandey</a>: In a side-project, build only a few features, but build them well. The entire source code is available on GitHub: https://github.com/sanskar10100/Transactions</p>
+<p>This is what the app looks like now:</p>
+<figure><img src="/blog/assets/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/img-1-ac46c9cf.png" alt="" loading="lazy" /></figure>
+<p>Transactions is available on the Play Store as well. Install it from: https://play.google.com/store/apps/details?id=dev.sanskar.transactions (At the time of writing the incremental filtering update is still in beta, so it may require some time to show up on your device).</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How to get a free .tech domain, connect it to GitHub pages and get a free SSL certificate</title>
+      <link>https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/</guid>
+      <pubDate>Fri, 31 Dec 2021 00:00:00 GMT</pubDate>
+      <description>.tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your…</description>
+      <content:encoded><![CDATA[<p>.tech domains are excellent personal domain names for developers because they basically put up your tech role upfront without even having to open your website. You can get one for free (for a year) by signing up for the GitHub Student Developer Pack <a href="https://education.github.com/pack" target="_blank" rel="noopener">here</a> </p>
+<figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-1-dd33d77a.png" alt="" loading="lazy" /></figure>
+<p>After you've received the confirmation for the student developer pack, head over to https://get.tech and find a domain you like. During checkout, just authorize with your GitHub account to get the license for free for a year.</p>
+<h2 id="setting-up-the-custom-domain">Setting up the custom domain</h2>
+<p>After you get the domain, you'll be redirected to the console. It'll look something like this:</p>
+<figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-2-02d84c6d.png" alt="" loading="lazy" /></figure>
+<p>Open up the list of orders, and navigate to your recently availed domain name. It'll look something like this:</p>
+<figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-3-23452d0a.png" alt="" loading="lazy" /></figure>
+<p>Now, to connect your GitHub pages website to this domain, you need to head over to this document: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site</p>
+<p>The document is a little complex, so in short, you'd want to follow these steps to link your domain name to the GitHub Pages server:</p>
+<ul>
+<li>Find the DNS Console <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-4-75dc6dd5.png" alt="image.png" loading="lazy" /></li>
+<li>Add a CNAME record. Put <code>www</code> in the name field, and your GitHub pages domain in the value field. Leave the TTL at default. After configuring, your CNAME should look like this: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-5-82f80475.png" alt="image.png" loading="lazy" /></li>
+<li>Add a total of 4 A records from the same panel. In all A records, put the hostname as <code>@</code> or <code>www</code>. Leave the TTL at default. In the destination IPv4 addresses, put the following 4 IP addresses sequentially (one IP address in one record):</li>
+</ul>
+<pre><code>185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153</code></pre>
+<p>Each of your A records should look like this:</p>
+<figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-6-9bd2d5c8.png" alt="" loading="lazy" /></figure>
+<p>When you're done, you should have this list:</p>
+<figure><img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-7-e287cdd8.png" alt="" loading="lazy" /></figure>
+<p><strong>Note</strong>: These IP addresses may have changed. Consult this <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain" target="_blank" rel="noopener">page</a> for the latest addresses.</p>
+<ul>
+<li>It may take some time (up to 72 hours) for the new DNS to propagate. Head over to your GitHub page settings, and add your custom domain. If GitHub can verify your domain, you're all set up, and can now use your custom domain. If not, then you're gonna have to come back later.</li>
+</ul>
+<h2 id="to-obtain-the-free-ssl-certificate-from-cloudfare">To Obtain the free SSL certificate from CloudFare</h2>
+<ol>
+<li>Sign up for a Cloudflare account.</li>
+<li>Register your custom domain, as below: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-8-f74c2569.png" alt="image.png" loading="lazy" /></li>
+<li>Now you will have to use CloudFare's nameserver for your domain. Cloudflare will provide you with 2 auto-generated nameservers for your domain. Copy them.</li>
+<li>Head over to the domain management console, and open up the nameservers option: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-9-6eb10b35.png" alt="image.png" loading="lazy" /></li>
+<li>Update the first two nameservers with the ones provided by CloudFare, and delete the rest: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-10-966c8223.png" alt="image.png" loading="lazy" /></li>
+<li>After you've updated the nameserver, it may take up to 4 hours for you to receive a mail from CloudFare about successful website addition. Once that's done, open up the Cloudflare console once more, and head over to the SSL section.</li>
+<li>Enable Full SSL/TLS <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-11-499ddae1.png" alt="image.png" loading="lazy" /></li>
+<li>Enforce HTTPS from GitHub Pages settings: <img src="/blog/assets/how-to-get-a-free-tech-domain-connect-it-to-github-pages-and-get-a-free-ssl-certificate/img-12-c1973afd.png" alt="image.png" loading="lazy" /></li>
+</ol>
+<p>That's it! You just connected your free for 1 year .tech custom domain to your GitHub pages site and got a free universal SSL certificate!</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Android App Shortcuts</title>
+      <link>https://sanskar10100.dev/blog/android-app-shortcuts/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/android-app-shortcuts/</guid>
+      <pubDate>Sat, 11 Dec 2021 00:00:00 GMT</pubDate>
+      <description>Learn how to build launcher shortcuts into your Android apps.</description>
+      <content:encoded><![CDATA[<p>Most popular apps on Android phones have launcher shortcuts; app-specific destinations or features that appear when you long tap their icon in the launcher.</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-1-71852420.jpeg" alt="App Shortcuts" loading="lazy" /><figcaption>App Shortcuts</figcaption></figure>
+<p>Users can even drag the shortcuts outside to your home screen as demoed below:</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-2-c7f3b8c2.gif" alt="" loading="lazy" /></figure>
+<p>This has been available since Android Nougat (Android 7.1). Even if your app has a lower minSdkVersion (Around Lollipop or even lower), you can set an attribute <code>tools:targetApi=&quot;n_mr1&quot;</code> in the shortcuts.xml that we'll define soon.</p>
+<h2 id="static-shortcuts">Static Shortcuts</h2>
+<p>In this article, we're gonna look at static shortcuts <strong>only</strong>, which are basically intents that open up different activities in your app. I'll also offer the solution that I used for my fragment-centric app. There are also dynamic shortcuts that apps like WhatsApp and Telegram use which change with time - they won't be covered here. For more information, consider checking the official docs: <a href="https://developer.android.com/guide/topics/ui/shortcuts/" target="_blank" rel="noopener">App Shortcuts</a></p>
+<h2 id="how-to-add-a-static-shortcut">How to add a static shortcut?</h2>
+<p>Create an Android Resource Directory under <code>res</code> and name it <code>xml</code></p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-3-c5cfd6ad.png" alt="" loading="lazy" /></figure>
+<p>Add a new <strong>XML Resource File</strong> under <code>xml</code> with the name shortcuts</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-4-6dfd95dc.png" alt="" loading="lazy" /></figure>
+<p>A newly generated shortcuts.xml appears. Replace it with this XML:</p>
+<pre><code class="language-XML">&lt;shortcuts xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;shortcut
+        android:shortcutId=&quot;your_id_here&quot;
+        android:enabled=&quot;true&quot;
+        android:icon=&quot;your_icon_drawable_here&quot;
+        android:shortcutShortLabel=&quot;your_string_resource_label_here&quot;
+        android:shortcutLongLabel=&quot;your_string_resource_long_label_here&quot;
+        tools:targetApi=&quot;n_mr1&quot;&gt;
+        &lt;intent
+            android:action=&quot;some_action_name&quot;
+            android:targetPackage=&quot;your.package.name&quot; 
+            android:targetClass=&quot;activity.package.name&quot; /&gt;
+    &lt;/shortcut&gt;
+    &lt;!-- More Shortcut Tags --&gt;
+&lt;/shortcuts&gt;</code></pre>
+<p>Here is a screenshot of mine:</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-5-1901020d.png" alt="" loading="lazy" /></figure>
+<p>Add your shortcut meta-data under the host or target <code>activity</code> tag in your <code>AndroidManifests.xml</code> like this:</p>
+<figure><img src="/blog/assets/android-app-shortcuts/img-6-ea65546d.png" alt="" loading="lazy" /></figure>
+<h2 id="optional-if-youre-using-fragment-centric-architecture">Optional: If you're using fragment centric architecture</h2>
+<p>If you're using a single activity with multiple fragments or similar architecture in your app, just match the intent action attribute inside your host activity with the one you specified in <code>shortcuts.xml</code>, like this:</p>
+<pre><code class="language-Kotlin">when (intent.action) {
+           // If intent action matches, navigate to that fragment.
+            &quot;shortcut_add_transaction&quot; -&gt; navController.navigate(HomeFragmentDirections.actionHomeFragmentToAddTransactionFragment())
+}</code></pre>
+<p>And Ta-Da! You just added an app shortcut! Now users can easily access top destinations in your app, right from the launcher.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>To CP or not to CP</title>
+      <link>https://sanskar10100.dev/blog/to-cp-or-not-to-cp/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/to-cp-or-not-to-cp/</guid>
+      <pubDate>Sun, 14 Nov 2021 00:00:00 GMT</pubDate>
+      <description>My very personal take on whether CP is important to your career</description>
+      <content:encoded><![CDATA[<p>Before we start, I'd like to clarify where I'm coming from. I like Nikola Tesla, Guido van Rossum and Steve Wozniak. Money is important, but it's not as important as doing good engineering.</p>
+<h3 id="how-is-this-relevant">How is this relevant?</h3>
+<p>I want you to know where I'm coming from, because my opinion will be heavily influenced by my background and my goals. I want to be a good engineer, first and foremost. Money comes later.</p>
+<h3 id="cp-a-refresher">CP: A refresher</h3>
+<p>Competitive Programming, generally shortened as CP, aka Sport Programming is as the name implies, a sport. It's like a puzzle, a mental exercise, something to tickle your brain. You're given a problem, and you have to solve that problem while facing a set of constraints like limited time, language choice and coding environment. Competitive Programming as a sport has existed for about 3+ decades, and is supported by nearly every tech company on the face of the planet.</p>
+<h3 id="why-do-people-do-competitive-programming">Why do people do competitive programming?</h3>
+<p>Why do people like solving Sudoku? It engages your brain's higher functions, stimulates it, and makes the time pass. If you do it long enough you also become really good at it, and can apply the skills learned from it elsewhere in life too. Same goes for competitive programming. When you get in the habit of building solutions quickly within a set of constraints you're basically preparing yourself to do it more and more in real life, making you a better engineer and problem solver. And, if you have a good competitive programming rank, you'll probably get noticed by big tech recruiters.</p>
+<h3 id="the-problem-with-competitive-programming">The problem with Competitive Programming</h3>
+<p>Competitive Programming evolved from a sport which people used to enjoy in their downtime to something that is seen as an entrance to the Big Tech companies now. While this is true to a degree, there are other methods to get into Big Tech. One of them is to just be an excellent engineer. Make good apps, or contribute to open source.</p>
+<h3 id="the-criticism-of-cp">The criticism of CP:</h3>
+<p>The Software community for the most part is as divided on CP as they are on vim vs emacs. There are fighters on both side of the camp and both provide very good arguments as to why their side is correct. Generally, the points that the opposers of CP present are:</p>
+<ul>
+<li>Bad coding habits: Use of macros, tricks, shortcuts, poor variable names</li>
+<li>Doesn't reflect actual software engineering experiences. Software Engineering problems are typically very complex and model real world issues, which is not correctly translated in small, constrained algorithmic problems.</li>
+<li>It's a waste of time; programmers should focus their efforts on solving real world problems.</li>
+</ul>
+<p>My biggest gripe with CP is probably the first point mentioned above. If you ever want to see it for yourself, look at Google's HashCode's problems. They're inspired by a real life engineering challenge that Googlers faced during their day-to-day, and your CP macro tricks won't help you solve them, at all.</p>
+<h3 id="the-difference-between-problem-solving-practice-and-cp">The difference between problem solving practice and CP:</h3>
+<p>Practicing solving problems is a crucial professional skill for any engineer. But, CP isn't an accurate reflection of the problems that you'll face day to day as an engineer. You'll be more concerned with the overall system and structure of the problem and your solutions will range from thousands to hundreds of thousands of lines of code. But that does not mean that you should absolutely stop solving any algorithmic challenges.</p>
+<h3 id="leetcode-is-important-why">Leetcode is important. Why?</h3>
+<p>Most of the people in colleges, when they start off with problem solving, will head straight to something like Codechef and start taking the challenges. That's good. Solving those puzzles is a valuable skill, but again, it's not reflective of the kind of problem solving you'll be doing in your professional life later on. Build an app, and tackle the bugs that'll inevitably come with it, and that, in my opinion, will make you a far better engineer. Still, solving these challenges is crucial. Why? Because you most companies will give you these challenges during their interview round, and having lots of practice is a good thing.&lt;br /&gt;CS is one of those fields where the interviews are generally tougher than the actual job, so it makes sense that you'd want to practice under the same constraints. But, that's where the differences between Leetcode and Codechef become even more apparent.&lt;br /&gt;When you're on Codechef, solving a challenge, your target is to get an AC (Solution Accepted). You're much less concerned with how you're solving the problem, and whether you're using the correct methodology or not. On the other hand, interviews are not competitions. You'll need to design a good, readable solution that can be communicated properly to the interviewer. Leetcode will help there, since the problems are more foundational in nature, and the focus is on writing clean, structured code without constraints. In an interview you'll probably have some time limit, but even then, the environment will be much more relaxed. You'll get hints from the interviewer along the way, and communication is vital. All this gets lost when you're doing pure CP on Codechef or Codeforces.</p>
+<h3 id="why-i-dont-do-cp">Why I don't do CP</h3>
+<p>Because I'd rather be building apps. I like building apps. Even since I played GTA:SA for the first time, I wanted to build cool apps and games, and that's what I do. That's precisely why I'm in this field, and I feel like building is a more appropriate use of my time.</p>
+<h3 id="difficulties">Difficulties</h3>
+<p>We're going through campus placements right now, and the lack of practice in solving coding challenges is really apparent to me. I can get through the easier, foundational problems just fine, but when deep concepts like Dynamic Programming and Backtracking are required, I'm of no use. This hurts my chances, I know, and I'm always thinking about doing more Leetcode and solving some challenges, but then again, I can never bring myself to actually do it. Why? First, because they're difficult, and quite demotivating. Second, I am lazy. That's it. It's not like you can't build apps and solve one problem on Leetcode daily.</p>
+<h3 id="my-recommendation">My recommendation</h3>
+<p>If you like competitive programming, good for you. You've got a bright future ahead. If you're like me, and think that sport programming is not a good fit for you, build. Keep building good apps. Contribute to open source. There are companies now that hire on the basis of take home assignments and how you tackle an engineering problems rather than having your draw an algorithm on a board.</p>
+<h3 id="but">BUT</h3>
+<p>If you want to get into Big Tech, I have some sad news for you: you'll need to do Leetcode. There's absolutely no other way around it. The way their assessments work is centerd on solving these algorithmic challenges, where they want to see how well you can design a solution to a problem. Aim to do anywhere between 1 to 3-4 problems on Leetcode daily and you'll be fine. Just keep in mind, that this is not a competition. Focus on writing clean, structured, modular code, and try explaining your solution to people. That'll help more than doing CP.</p>
+<h2 id="in-conclusion">In Conclusion,</h2>
+<p>Doing sport programming boils down a lot to your personal preferences. If you find it stimulating and interesting, by all means, devote your time to it. But, don't do it just because you think it's a gateway to big tech companies. There are other ways to get in, and besides, being a good engineer is far more important in my eyes than working at MAANG. That being said, do try to solve a couple questions daily on Leetcode, but remember to build a clean, modular solution with good conventions. They'll certainly help with your technical interviews.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Why it&apos;s completely fine to not work at a MAANG</title>
+      <link>https://sanskar10100.dev/blog/why-i-do-not-want-to-work-for-maang/</link>
+      <guid isPermaLink="true">https://sanskar10100.dev/blog/why-i-do-not-want-to-work-for-maang/</guid>
+      <pubDate>Mon, 08 Nov 2021 00:00:00 GMT</pubDate>
+      <description>A look at why I think not working at MAANG is not the end of the world.</description>
+      <content:encoded><![CDATA[<p>Perhaps a little bit of clarification is in order: I do want to work at Google. They have an amazing engineering culture and excellent tooling for people like me. I'm just not aiming for it like it's the end of the world and the sole goal of my life.</p>
+<h3 id="so-the-first-thing-that-youd-obviously-ask-why-tho">So, the first thing that you'd obviously ask: Why tho?</h3>
+<p>Why. Alright.&lt;br /&gt;The first and the last thing that I wanna be is a good engineer that creates value. That's it. You don't necessarily have to be at MAANG to do that. You could do that in a homegrown startup or a small to medium company too. <strong>In my opinion, you'd get to create even more value there.</strong></p>
+<h3 id="how-do-i-create-more-value-while-not-working-at-maang">How do I create more value while not working at MAANG?</h3>
+<p>Let's first go ahead and take a peek at my perception of what this so-called term <em>value</em> means.&lt;br /&gt;When I say I'm creating value, in my mind, I'm doing one of the following things:</p>
+<ul>
+<li>I'm writing good quality code that will help users and earn my company a good profit.</li>
+<li>I'm building an internal tool that'll help me and my fellow developers</li>
+<li>I'm helping someone understand something</li>
+</ul>
+<p>So any positive stuff like that falls into the &quot;creating value&quot; bracket for me.
+<strong>Now,</strong> coming to the crux of the question, how do you create more value out of MAANG?</p>
+<ul>
+<li>You get to decide on the direction of the product more freely</li>
+<li>You get to build and roll out cool new features rapidly</li>
+<li>You can build tools for automation, auditing, and monitoring</li>
+<li>You'll almost be forced to use your engineering skills to solve very unique challenges.</li>
+</ul>
+<h3 id="everything-comes-at-a-price">Everything comes at a price</h3>
+<p>You'll probably get less pay, fewer perks, and most probably longer working hours (if you're working at a startup building its first product, bid your work-life balance goodbye). But if you're ultimately happy while working, it won't matter.</p>
+<h3 id="my-personal-take">My personal take</h3>
+<p>The world's top engineering talent works at MAANG, but what most people forget is that most of these people were already the world's topmost engineers before they joined. They were hired at MAANG because they had a knack for good engineering, not because they could solve 40 algorithm questions in 10 minutes. Right now, joining MAANG in India has become a bit like JEE. People are mindlessly completing courses and solving DSA questions like idiots, and in the process forget what Engineering is really about. While I myself occasionally enjoy an algorithmic puzzle every now and then, I find more joy in building cool apps.</p>
+<p>Engineering is about building good products that can help people. You can do that anywhere, MAANG or not.</p>
+<hr />
+<p>If you liked this article even the slightest bit, you'd probably want to give this one a read:  <a href="https://stackoverflow.blog/2021/02/17/the-pros-and-cons-of-being-a-software-engineer-at-a-big-tech-company/" target="_blank" rel="noopener">The pros and cons of being a software engineer at a BIG tech company</a>. It's much better written than mine.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

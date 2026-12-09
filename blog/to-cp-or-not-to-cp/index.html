@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>To CP or not to CP — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/to-cp-or-not-to-cp/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="My very personal take on whether CP is important to your career" />
+    <meta property="og:title" content="To CP or not to CP" />
+    <meta property="og:description" content="My very personal take on whether CP is important to your career" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/to-cp-or-not-to-cp/" />
+    <meta property="og:image" content="https://sanskar10100.dev/favicon.png" />
+    <meta property="article:published_time" content="2021-11-14T00:00:00Z" />
+    <meta property="article:modified_time" content="2021-11-14T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"To CP or not to CP","description":"My very personal take on whether CP is important to your career","url":"https://sanskar10100.dev/blog/to-cp-or-not-to-cp/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/to-cp-or-not-to-cp/"},"datePublished":"2021-11-14T00:00:00Z","dateModified":"2021-11-14T00:00:00Z","wordCount":1284,"image":"https://sanskar10100.dev/favicon.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"To CP or not to CP","item":"https://sanskar10100.dev/blog/to-cp-or-not-to-cp/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 24px 0;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-footer {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>To CP or not to CP</h1>
+        <p class="post-meta"><time datetime="2021-11-14">14 November 2021</time> &middot; 6 min read</p>
+        
+        <details class="toc">
+        <summary>Table of contents</summary>
+        <ul>
+<li class="toc-l3"><a href="#how-is-this-relevant">How is this relevant?</a></li>
+<li class="toc-l3"><a href="#cp-a-refresher">CP: A refresher</a></li>
+<li class="toc-l3"><a href="#why-do-people-do-competitive-programming">Why do people do competitive programming?</a></li>
+<li class="toc-l3"><a href="#the-problem-with-competitive-programming">The problem with Competitive Programming</a></li>
+<li class="toc-l3"><a href="#the-criticism-of-cp">The criticism of CP:</a></li>
+<li class="toc-l3"><a href="#the-difference-between-problem-solving-practice-and-cp">The difference between problem solving practice and CP:</a></li>
+<li class="toc-l3"><a href="#leetcode-is-important-why">Leetcode is important. Why?</a></li>
+<li class="toc-l3"><a href="#why-i-dont-do-cp">Why I don't do CP</a></li>
+<li class="toc-l3"><a href="#difficulties">Difficulties</a></li>
+<li class="toc-l3"><a href="#my-recommendation">My recommendation</a></li>
+<li class="toc-l3"><a href="#but">BUT</a></li>
+<li class="toc-l2"><a href="#in-conclusion">In Conclusion,</a></li>
+        </ul>
+    </details>
+        <p>Before we start, I'd like to clarify where I'm coming from. I like Nikola Tesla, Guido van Rossum and Steve Wozniak. Money is important, but it's not as important as doing good engineering.</p>
+<h3 id="how-is-this-relevant">How is this relevant?</h3>
+<p>I want you to know where I'm coming from, because my opinion will be heavily influenced by my background and my goals. I want to be a good engineer, first and foremost. Money comes later.</p>
+<h3 id="cp-a-refresher">CP: A refresher</h3>
+<p>Competitive Programming, generally shortened as CP, aka Sport Programming is as the name implies, a sport. It's like a puzzle, a mental exercise, something to tickle your brain. You're given a problem, and you have to solve that problem while facing a set of constraints like limited time, language choice and coding environment. Competitive Programming as a sport has existed for about 3+ decades, and is supported by nearly every tech company on the face of the planet.</p>
+<h3 id="why-do-people-do-competitive-programming">Why do people do competitive programming?</h3>
+<p>Why do people like solving Sudoku? It engages your brain's higher functions, stimulates it, and makes the time pass. If you do it long enough you also become really good at it, and can apply the skills learned from it elsewhere in life too. Same goes for competitive programming. When you get in the habit of building solutions quickly within a set of constraints you're basically preparing yourself to do it more and more in real life, making you a better engineer and problem solver. And, if you have a good competitive programming rank, you'll probably get noticed by big tech recruiters.</p>
+<h3 id="the-problem-with-competitive-programming">The problem with Competitive Programming</h3>
+<p>Competitive Programming evolved from a sport which people used to enjoy in their downtime to something that is seen as an entrance to the Big Tech companies now. While this is true to a degree, there are other methods to get into Big Tech. One of them is to just be an excellent engineer. Make good apps, or contribute to open source.</p>
+<h3 id="the-criticism-of-cp">The criticism of CP:</h3>
+<p>The Software community for the most part is as divided on CP as they are on vim vs emacs. There are fighters on both side of the camp and both provide very good arguments as to why their side is correct. Generally, the points that the opposers of CP present are:</p>
+<ul>
+<li>Bad coding habits: Use of macros, tricks, shortcuts, poor variable names</li>
+<li>Doesn't reflect actual software engineering experiences. Software Engineering problems are typically very complex and model real world issues, which is not correctly translated in small, constrained algorithmic problems.</li>
+<li>It's a waste of time; programmers should focus their efforts on solving real world problems.</li>
+</ul>
+<p>My biggest gripe with CP is probably the first point mentioned above. If you ever want to see it for yourself, look at Google's HashCode's problems. They're inspired by a real life engineering challenge that Googlers faced during their day-to-day, and your CP macro tricks won't help you solve them, at all.</p>
+<h3 id="the-difference-between-problem-solving-practice-and-cp">The difference between problem solving practice and CP:</h3>
+<p>Practicing solving problems is a crucial professional skill for any engineer. But, CP isn't an accurate reflection of the problems that you'll face day to day as an engineer. You'll be more concerned with the overall system and structure of the problem and your solutions will range from thousands to hundreds of thousands of lines of code. But that does not mean that you should absolutely stop solving any algorithmic challenges.</p>
+<h3 id="leetcode-is-important-why">Leetcode is important. Why?</h3>
+<p>Most of the people in colleges, when they start off with problem solving, will head straight to something like Codechef and start taking the challenges. That's good. Solving those puzzles is a valuable skill, but again, it's not reflective of the kind of problem solving you'll be doing in your professional life later on. Build an app, and tackle the bugs that'll inevitably come with it, and that, in my opinion, will make you a far better engineer. Still, solving these challenges is crucial. Why? Because you most companies will give you these challenges during their interview round, and having lots of practice is a good thing.&lt;br /&gt;CS is one of those fields where the interviews are generally tougher than the actual job, so it makes sense that you'd want to practice under the same constraints. But, that's where the differences between Leetcode and Codechef become even more apparent.&lt;br /&gt;When you're on Codechef, solving a challenge, your target is to get an AC (Solution Accepted). You're much less concerned with how you're solving the problem, and whether you're using the correct methodology or not. On the other hand, interviews are not competitions. You'll need to design a good, readable solution that can be communicated properly to the interviewer. Leetcode will help there, since the problems are more foundational in nature, and the focus is on writing clean, structured code without constraints. In an interview you'll probably have some time limit, but even then, the environment will be much more relaxed. You'll get hints from the interviewer along the way, and communication is vital. All this gets lost when you're doing pure CP on Codechef or Codeforces.</p>
+<h3 id="why-i-dont-do-cp">Why I don't do CP</h3>
+<p>Because I'd rather be building apps. I like building apps. Even since I played GTA:SA for the first time, I wanted to build cool apps and games, and that's what I do. That's precisely why I'm in this field, and I feel like building is a more appropriate use of my time.</p>
+<h3 id="difficulties">Difficulties</h3>
+<p>We're going through campus placements right now, and the lack of practice in solving coding challenges is really apparent to me. I can get through the easier, foundational problems just fine, but when deep concepts like Dynamic Programming and Backtracking are required, I'm of no use. This hurts my chances, I know, and I'm always thinking about doing more Leetcode and solving some challenges, but then again, I can never bring myself to actually do it. Why? First, because they're difficult, and quite demotivating. Second, I am lazy. That's it. It's not like you can't build apps and solve one problem on Leetcode daily.</p>
+<h3 id="my-recommendation">My recommendation</h3>
+<p>If you like competitive programming, good for you. You've got a bright future ahead. If you're like me, and think that sport programming is not a good fit for you, build. Keep building good apps. Contribute to open source. There are companies now that hire on the basis of take home assignments and how you tackle an engineering problems rather than having your draw an algorithm on a board.</p>
+<h3 id="but">BUT</h3>
+<p>If you want to get into Big Tech, I have some sad news for you: you'll need to do Leetcode. There's absolutely no other way around it. The way their assessments work is centerd on solving these algorithmic challenges, where they want to see how well you can design a solution to a problem. Aim to do anywhere between 1 to 3-4 problems on Leetcode daily and you'll be fine. Just keep in mind, that this is not a competition. Focus on writing clean, structured, modular code, and try explaining your solution to people. That'll help more than doing CP.</p>
+<h2 id="in-conclusion">In Conclusion,</h2>
+<p>Doing sport programming boils down a lot to your personal preferences. If you find it stimulating and interesting, by all means, devote your time to it. But, don't do it just because you think it's a gateway to big tech companies. There are other ways to get in, and besides, being a good engineer is far more important in my eyes than working at MAANG. That being said, do try to solve a couple questions daily on Leetcode, but remember to build a clean, modular solution with good conventions. They'll certainly help with your technical interviews.</p>
+    </article>
+    <hr />
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/to-cp-or-not-to-cp/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>

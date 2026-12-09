@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>QueryBuilder: How I wrote a runtime SQL query generator for an Android app — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…" />
+    <meta property="og:title" content="QueryBuilder: How I wrote a runtime SQL query generator for an Android app" />
+    <meta property="og:description" content="I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/cover-ac46c9cf.png" />
+    <meta property="article:published_time" content="2022-02-07T00:00:00Z" />
+    <meta property="article:modified_time" content="2024-10-08T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"QueryBuilder: How I wrote a runtime SQL query generator for an Android app","description":"I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses…","url":"https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/"},"datePublished":"2022-02-07T00:00:00Z","dateModified":"2024-10-08T00:00:00Z","wordCount":879,"image":"https://sanskar10100.dev/blog/assets/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/cover-ac46c9cf.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"QueryBuilder: How I wrote a runtime SQL query generator for an Android app","item":"https://sanskar10100.dev/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 24px 0;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-footer {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>QueryBuilder: How I wrote a runtime SQL query generator for an Android app</h1>
+        <p class="post-meta"><time datetime="2022-02-07">7 February 2022</time> &middot; Updated 8 October 2024 &middot; 4 min read</p>
+        <figure><img src="/blog/assets/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/cover-ac46c9cf.png" alt="QueryBuilder: How I wrote a runtime SQL query generator for an Android app" /></figure>
+        <details class="toc">
+        <summary>Table of contents</summary>
+        <ul>
+<li class="toc-l3"><a href="#lets-get-some-context-about-transactions-to-understand-the-problem-better">Let's get some context about Transactions to understand the problem better</a></li>
+<li class="toc-l3"><a href="#the-challenge-incremental-sorting-and-filtering">The challenge: Incremental Sorting and Filtering</a></li>
+<li class="toc-l3"><a href="#solution-1-do-filtering-on-kotlin-lists">Solution 1: Do filtering on Kotlin lists</a></li>
+<li class="toc-l3"><a href="#solution-2-write-custom-dao-methods-for-every-combination">Solution 2: Write custom DAO methods for every combination</a></li>
+<li class="toc-l3"><a href="#solution-3-find-a-way-to-feed-the-list-back-a-custom-sql-view-and-then-apply-filtering-on-the-view-incrementally">Solution 3: Find a way to feed the list back a custom SQL view, and then apply filtering on the view incrementally.</a></li>
+<li class="toc-l3"><a href="#my-solution-build-query-in-runtime">My Solution: Build Query in Runtime</a></li>
+<li class="toc-l2"><a href="#the-querybuilder">The QueryBuilder</a></li>
+        </ul>
+    </details>
+        <p>I've been building an app called Transactions for some time. As the name suggests, Transactions offers you the capability to track your income and expenses made through cash or digital mediums. I mostly wrote it for my personal use, but it caught on with my friends and is now published on the <a href="https://play.google.com/store/apps/details?id=dev.sanskar.transactions" target="_blank" rel="noopener">Play Store</a>.</p>
+<h3 id="lets-get-some-context-about-transactions-to-understand-the-problem-better">Let's get some context about Transactions to understand the problem better</h3>
+<p>Transactions use Room ORM under the hood. It's an abstraction layer over the SQLite library and allows you to simplify your database operations on Android</p>
+<p>In a typical addition flow in Transactions, the user adds a transaction through the add transaction fragment, which gets parsed and inserted into the database. Then, Room emits a new list of transactions through a Kotlin Flow, which is an observable data type that Room supports natively. So, a typical get query looks like this:</p>
+<pre><code class="language-kotlin">@Query(&quot;SELECT * FROM `transactions`&quot;)
+fun getAllTransactions(): Flow&lt;List&lt;Transaction&gt;&gt;</code></pre>
+<p>This method emits a new list whenever there's a change in the database. This flow is collected in the ViewModel, which then dispatches the list to the UI controller, that is the fragment. The fragment then submits this list to a DiffUtil based RecyclerView adapter, which efficiently updates the list with the differences along with providing the default animations.</p>
+<h3 id="the-challenge-incremental-sorting-and-filtering">The challenge: Incremental Sorting and Filtering</h3>
+<p>I wanted to implement incremental sorting and filtering in the app. To understand it better, let's say that I only want to see transactions that are labeled as income. On top of that, I only want to see those transactions which carry an amount greater than 500, and then sort those by time. This gives us the pseudo-query</p>
+<pre><code class="language-kotlin">Show me all transactions that are income and which carry an amount greater than 500 ordered by time</code></pre>
+<p>Now, the problem with this incremental filtering approach is that each filter needs to stack on top of the other. How do we implement this?</p>
+<h3 id="solution-1-do-filtering-on-kotlin-lists">Solution 1: Do filtering on Kotlin lists</h3>
+<p>We of course have the option to get a list of all transactions from the database, and then repeatedly apply the <code>.filter { }</code> or the <code>.sort()</code> method on the resultant lists, but that doesn't seem too efficient. After all, that's what SQL is for. Not using it would be a mistake in this scenario, so I moved to the other choice.</p>
+<h3 id="solution-2-write-custom-dao-methods-for-every-combination">Solution 2: Write custom DAO methods for every combination</h3>
+<p>The problem with this approach is that this is extremely repetitive, error-prone and the number of queries that are needed to be saved grows exponentially with every new parameter, which is not scalable at all.</p>
+<h3 id="solution-3-find-a-way-to-feed-the-list-back-a-custom-sql-view-and-then-apply-filtering-on-the-view-incrementally">Solution 3: Find a way to feed the list back a custom SQL view, and then apply filtering on the view incrementally.</h3>
+<p>The problem with this approach is that you have to write a lot of SQLite code bypassing Room, which is incredibly complex for a small project like this.</p>
+<h3 id="my-solution-build-query-in-runtime">My Solution: Build Query in Runtime</h3>
+<p>I found that SQL provides an annotation that allows you to execute a custom raw SQL query and observer the resultant. The syntax looks like this:</p>
+<pre><code class="language-kotlin">@RawQuery(observedEntities = [Transaction::class])
+fun customTransactionQuery(query: SupportSQLiteQuery): Flow&lt;List&lt;Transaction&gt;&gt;</code></pre>
+<p>So, now our DAO method takes in a custom query, runs it, and provides us an observable Kotlin Flow (or LiveData) which will update every time there's a change in the queried view. So, now the challenge was to generate the SQL query dynamically based on the filtering parameters that the user has selected at any given instant. To do that, I wrote a QueryBuilder class.</p>
+<h2 id="the-querybuilder">The QueryBuilder</h2>
+<p>So, I first listed out all the possible choices for any particular filter through the use of enums. For example, a Sort Choices enum looked like this:</p>
+<pre><code class="language-kotlin">enum class SortByChoices(val readableString: String) {
+    AMOUNT_HIGHEST_FIRST(&quot;Highest Amount First&quot;),
+    AMOUNT_LOWEST_FIRST(&quot;Lowest Amount First&quot;),
+    TIME_EARLIEST_FIRST(&quot;Earliest Transaction First&quot;),
+    TIME_NEWEST_FIRST(&quot;Latest Transaction First&quot;),
+    UNSPECIFIED(&quot;Default Order&quot;)
+}</code></pre>
+<p>The enum takes in a constructor, which is the readable string that can be displayed to a user. To use the QueryBuilder, you have to create an object and call its builder methods that set the value of these parameters. A typical set method looks like this:</p>
+<pre><code class="language-kotlin">fun setFilterType(filterTypeChoice: FilterByTypeChoices): QueryBuilder {
+        if (filterTypeChoice != FilterByTypeChoices.UNSPECIFIED) {
+            this.filterTypeChoice = filterTypeChoice
+            this.filterEnabled = true
+        }
+        return this
+    }</code></pre>
+<p>So, you specified the values of these choices, and then called the <code>build()</code> method on the QueryBuilder instance. Now, the build method walks over each of the parameter values and generates the SQL query piece by piece. The query generator for Type Filter is shown below:</p>
+<pre><code class="language-kotlin">// Type filter
+        if (filterTypeChoice != FilterByTypeChoices.UNSPECIFIED) {
+            if (previousFilterExists) query.append(&quot; AND&quot;)
+            query.append(&quot; isExpense&quot;)
+            val typeIsExpense = when (filterTypeChoice) {
+                FilterByTypeChoices.EXPENSE -&gt; &quot;= 1&quot;
+                FilterByTypeChoices.INCOME -&gt; &quot;= 0&quot;
+                else -&gt; &quot;&quot;
+            }
+            query.append(&quot; $typeIsExpense&quot;)
+            previousFilterExists = true
+        }</code></pre>
+<p>In the end, the builder returns a <code>SimpleSQLiteQuery</code> object, like this:</p>
+<pre><code class="language-kotlin">return SimpleSQLiteQuery(query.toString())</code></pre>
+<p>This query object is then received by the caller and sent to the DAO for execution. Since the DAO gives us an observable, any updates to the queried dataset are updated in the UI automatically.</p>
+<p>Once I was done writing the Builder, I wrote a bunch of plain old JUnit4 tests to check if the generated queries were the expected ones. A sample test:</p>
+<pre><code class="language-kotlin">    @Test
+    fun query_filter_amount_greater_and_type_income_and_medium_digital_and_sort_by_time_oldest() {
+        val query = QueryBuilder()
+            .setFilterAmount(FilterByAmountChoices.GREATER_THAN, 100)
+            .setFilterType(FilterByTypeChoices.INCOME)
+            .setFilterMedium(FilterByMediumChoices.DIGITAL)
+            .setSortingChoice(SortByChoices.TIME_EARLIEST_FIRST)
+            .build()
+        assertEquals(&quot;SELECT * FROM `transaction` WHERE amount &gt;= 100 AND isExpense = 0 AND isDigital = 1 ORDER BY timestamp ASC&quot;, query.sql)
+    }</code></pre>
+<p>Now, in the UI, whenever any of the filter parameters are changed, a new Query is built and executed:</p>
+<pre><code class="language-kotlin">/**
+     * Generates an SQL query from the current configuration and executes it through Room.
+     * An observable flow is returned, updates whenever there's a change in the database
+     */
+    private fun executeConfig() {
+        val query = QueryBuilder()
+            .setFilterAmount(QueryConfig.filterAmountChoice, QueryConfig.filterAmountValue)
+            .setFilterType(QueryConfig.filterTypeChoice)
+            .setFilterMedium(QueryConfig.filterMediumChoice)
+            .setSortingChoice(QueryConfig.sortChoice)
+            .build()
+        viewModelScope.launch {
+            db.transactionDao().customTransactionQuery(query).collect {
+                transactions.value = it
+            }
+        }
+    }</code></pre>
+<p>This allows us to efficiently generate our SQL queries dynamically and handle any number of filter parameters in linear code complexity.</p>
+<p>Transactions has a simple philosophy inspired by <a href="https://www.linkedin.com/in/alexander-chiou/" target="_blank" rel="noopener">Alex Chiou</a> and <a href="https://www.linkedin.com/in/rpandey1234/" target="_blank" rel="noopener">Rahul Pandey</a>: In a side-project, build only a few features, but build them well. The entire source code is available on GitHub: https://github.com/sanskar10100/Transactions</p>
+<p>This is what the app looks like now:</p>
+<figure><img src="/blog/assets/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/img-1-ac46c9cf.png" alt="" loading="lazy" /></figure>
+<p>Transactions is available on the Play Store as well. Install it from: https://play.google.com/store/apps/details?id=dev.sanskar.transactions (At the time of writing the incremental filtering update is still in beta, so it may require some time to show up on your device).</p>
+    </article>
+    <hr />
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/querybuilder-how-i-wrote-a-runtime-sql-query-generator-for-an-android-app/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>
