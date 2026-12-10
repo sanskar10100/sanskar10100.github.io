@@ -959,6 +959,13 @@ function main() {
   if (fs.existsSync(ogScript)) {
     const ogJobs = [
       {
+        outPath: path.join(ogDir, 'home.png'),
+        title: 'Android Engineer',
+        subtitle: 'Building Android apps with Kotlin and Jetpack Compose. Writing about mobile engineering, AI, and developer tooling.',
+        meta: 'sanskar10100',
+        footerUrl: 'sanskar10100.dev',
+      },
+      {
         outPath: path.join(ogDir, 'blog-index.png'),
         title: SITE_TITLE,
         subtitle: SITE_DESC,
@@ -990,6 +997,26 @@ function main() {
   fs.writeFileSync(path.join(BLOG_DIR, 'feed.xml'), buildRss(posts));
   fs.writeFileSync(path.join(REPO_ROOT, 'sitemap.xml'), buildSitemap(posts));
   fs.writeFileSync(path.join(REPO_ROOT, 'llms.txt'), buildLlmsTxt(posts));
+
+  // Inject recent posts into homepage index.html if markers exist
+  const homePath = path.join(REPO_ROOT, 'index.html');
+  if (fs.existsSync(homePath)) {
+    const homeHtml = fs.readFileSync(homePath, 'utf8');
+    const recentMarkerRe = /(<!-- RECENT_POSTS_START -->)[\s\S]*?(<!-- RECENT_POSTS_END -->)/;
+    if (recentMarkerRe.test(homeHtml)) {
+      const recent = posts.slice(0, 5);
+      const recentItems = recent
+        .map((p) => {
+          const href = p.externalUrl ? escapeHtml(p.externalUrl) : `/blog/${p.slug}/`;
+          const attrs = p.externalUrl ? ' target="_blank" rel="noopener"' : '';
+          const extBadge = p.source ? ` <span class="muted">&middot; ${escapeHtml(p.source)} &#8599;</span>` : '';
+          return `            <li><span class="muted">${formatDate(p.date)}</span> &mdash; <a href="${href}"${attrs}>${escapeHtml(p.title)}</a>${extBadge}</li>`;
+        })
+        .join('\n');
+      const block = `\n        <ul class="post-list">\n${recentItems}\n        </ul>\n        <p><a href="/blog/">All ${posts.length} articles &rarr;</a> &middot; <a href="/blog/feed.xml">RSS</a></p>\n        `;
+      fs.writeFileSync(homePath, homeHtml.replace(recentMarkerRe, `$1${block}$2`));
+    }
+  }
 
   console.log(`Built ${posts.length} posts -> blog/index.html, blog/feed.xml, sitemap.xml, llms.txt`);
 }

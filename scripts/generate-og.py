@@ -42,7 +42,7 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
-def render_card(out_path, title, subtitle="", meta=""):
+def render_card(out_path, title, subtitle="", meta="", footer_url="sanskar10100.dev/blog"):
     W, H = 1200, 630
     bg = (17, 19, 23)
     card_border = (42, 47, 56)
@@ -87,7 +87,7 @@ def render_card(out_path, title, subtitle="", meta=""):
     # Footer bar
     font_meta = load_font(FONT_REG_CANDIDATES, 24)
     draw.line([(pad_x, H - 122), (W - pad_x, H - 122)], fill=card_border, width=2)
-    draw.text((pad_x, H - 98), "sanskar10100.dev/blog", fill=muted, font=font_meta)
+    draw.text((pad_x, H - 98), footer_url, fill=muted, font=font_meta)
 
     if meta:
         bbox = draw.textbbox((0, 0), meta, font=font_meta)
@@ -106,6 +106,7 @@ def main():
             item["title"],
             item.get("subtitle", ""),
             item.get("meta", ""),
+            item.get("footerUrl", "sanskar10100.dev/blog"),
         )
 
 
