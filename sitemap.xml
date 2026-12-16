@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sanskar10100.dev/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sanskar10100.dev/blog/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -19,6 +19,11 @@
     <loc>https://sanskar10100.dev/talks/the-state-of-android-engineering/</loc>
     <lastmod>2026-09-12</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sanskar10100.dev/blog/theres-no-going-back/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sanskar10100.dev/blog/android-dev-summit-2026/</loc>

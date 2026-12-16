@@ -11,6 +11,7 @@
 
 ## Blog Posts (Markdown)
 
+- [There's no going back](https://sanskar10100.dev/blog/theres-no-going-back/index.md) (2026-12-16): Why we'll never write code by hand again, learning to trust coding agents, and what remains for software engineers.
 - [Android Dev Summit 2026](https://sanskar10100.dev/blog/android-dev-summit-2026/index.md) (2026-11-04): Standout announcements from Android Dev Summit 2026: A2UI, Android MCP, new Graphics backdrop APIs, and Android CLI updates.
 - [A note on Context Windows](https://sanskar10100.dev/blog/a-note-on-context-windows/index.md) (2026-07-03): Practical habits for keeping LLM context windows lean, accurate, and cost-effective in long coding agent sessions.
 - [Drawing Custom Alerts on Top of Bottom Sheets in Jetpack Compose](https://sanskar10100.dev/blog/drawing-custom-alerts-on-top-of-bottom-sheets-in-jetpack-compose/index.md) (2024-10-08): How to render custom global alerts and snackbars above Material 3 ModalBottomSheet in Jetpack Compose without z-order glitches.

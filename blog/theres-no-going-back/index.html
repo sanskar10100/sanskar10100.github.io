@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>There's no going back — Sanskar Agrawal</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://sanskar10100.dev/blog/theres-no-going-back/" />
+    <link rel="alternate" type="application/rss+xml" title="Sanskar Agrawal's Blog" href="/blog/feed.xml" />
+    <meta name="description" content="Why we'll never write code by hand again, learning to trust coding agents, and what remains for software engineers." />
+    <meta property="og:title" content="There's no going back" />
+    <meta property="og:description" content="Why we'll never write code by hand again, learning to trust coding agents, and what remains for software engineers." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://sanskar10100.dev/blog/theres-no-going-back/" />
+    <meta property="og:image" content="https://sanskar10100.dev/blog/assets/og/theres-no-going-back.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="article:published_time" content="2026-12-16T00:00:00Z" />
+    <meta property="article:modified_time" content="2026-12-16T00:00:00Z" />
+    <meta property="article:author" content="Sanskar Agrawal" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sanskar10100.dev/blog/assets/og/theres-no-going-back.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"There's no going back","description":"Why we'll never write code by hand again, learning to trust coding agents, and what remains for software engineers.","url":"https://sanskar10100.dev/blog/theres-no-going-back/","mainEntityOfPage":{"@type":"WebPage","@id":"https://sanskar10100.dev/blog/theres-no-going-back/"},"datePublished":"2026-12-16T00:00:00Z","dateModified":"2026-12-16T00:00:00Z","wordCount":773,"keywords":"ai, career","image":"https://sanskar10100.dev/blog/assets/og/theres-no-going-back.png","author":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev","sameAs":["https://github.com/sanskar10100","https://linkedin.com/in/sanskar10100","https://g.dev/sanskar10100"]},"publisher":{"@type":"Person","name":"Sanskar Agrawal","url":"https://sanskar10100.dev"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sanskar Agrawal","item":"https://sanskar10100.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://sanskar10100.dev/blog/"},{"@type":"ListItem","position":3,"name":"There's no going back","item":"https://sanskar10100.dev/blog/theres-no-going-back/"}]}]</script>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid currentColor;
+            opacity: 0.2;
+            margin: 24px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figure {
+            margin: 24px 0;
+            text-align: center;
+        }
+        figure img {
+            border-radius: 12px;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        figcaption {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+        .embed-wrap {
+            margin: 24px 0;
+        }
+        .embed-frame {
+            width: 100%;
+            border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+        .embed-gist {
+            margin: 24px 0;
+        }
+        mark {
+            background: color-mix(in srgb, #facc15 35%, transparent);
+            color: inherit;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            position: relative;
+            overflow-x: auto;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 5%, transparent);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 0.75rem;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+            background: Canvas;
+            color: CanvasText;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .h-anchor {
+            text-decoration: none;
+            opacity: 0.25;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus {
+            opacity: 0.85;
+        }
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 1px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+        }
+        :not(pre) > code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: color-mix(in srgb, currentColor 8%, transparent);
+        }
+        blockquote {
+            margin: 16px 0;
+            padding: 4px 0 4px 16px;
+            border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+            opacity: 0.9;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin: -8px 0 12px 0;
+        }
+        .post-tags {
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .toc {
+            margin: 0 0 24px 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+            background: color-mix(in srgb, currentColor 4%, transparent);
+            font-size: 0.92rem;
+        }
+        .toc summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toc ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .toc li {
+            margin: 4px 0;
+        }
+        .toc .toc-l3 {
+            margin-left: 14px;
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 24px 0 16px 0;
+            font-size: 0.92rem;
+        }
+        .post-nav-prev, .post-nav-next {
+            display: flex;
+            flex-direction: column;
+            max-width: 48%;
+        }
+        .post-nav-next {
+            text-align: right;
+            margin-left: auto;
+        }
+        .post-nav-label {
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-bottom: 2px;
+        }
+        .post-footer {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Sanskar Agrawal</a> / <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+        <h1>There's no going back</h1>
+        <p class="post-meta"><time datetime="2026-12-16">16 December 2026</time> &middot; 4 min read</p>
+        <p class="post-tags"><a class="tag-pill" href="/blog/?tag=ai">#ai</a> <a class="tag-pill" href="/blog/?tag=career">#career</a></p>
+        
+        
+        <p>Despite the ominous title, I'm actually quite excited by the changes agents have brought. I started using GitHub Copilot back in 2021, and I sort of understood where it was all heading when I wrote <a href="https://lnkd.in/p/gqtQivWD" target="_blank" rel="noopener">this post</a> back in Mar 2023 after using the first version of Cursor, but I don't think I quite understood the magnitude of change that I said was coming. DHH best described the feeling in <a href="https://youtu.be/vDjW_dRyKXY?si=sOzSPT9bEaQiSGvL" target="_blank" rel="noopener">his Rails World keynote</a>.</p>
+<p>Agents of late 2026 are not the ones we used in 2024 or 2025. Opus 4.5 brought a change in how I develop software. Things went from AI-assisted to fully AI-generated with just me in the loop for judgement. The biggest hurdle, by far, was trusting what the agents had built. Looking at the code itself is neither possible nor required to maintain velocity. I do trust the agents a lot more too. If they tell me X file has Y content, I trust them on that and don't check myself. They also allow me to operate in environments with which I'm not entirely familiar, e.g. web apps. Good software engineering skill transfers everywhere regardless of language or platform.</p>
+<p>That's not to say I'm not looking at ANY code. I still skim the diff before committing, not to read every line, but because I know agents LOVE to overengineer and generate too much code. Code was, and still is, a liability, whether for me or the agent. So you have to find those cases and ask for a trim. But I also very well know, based on what I have seen in the last 3-5 years, that these smells will be trained away eventually.</p>
+<p>There was a time I used to believe that the code written by agents would have to be untangled by human developers, in times of a crisis or if the model is truly not able to understand it. I no longer believe that is the case. Model improvement has not, and I believe will not, hit a wall. Models of today: Claude Opus 5.5 and Gemini 4 Neon, are enough to handle the complexity of most software work. Even as work gets more complex, there's reason to believe better models will be available to tackle harder problems. If agents can solve the Riemann Hypothesis, it's difficult to imagine code will be much harder for them. Only thing I can think of is that no one will be willing to throw that kind of money on a shader 😂</p>
+<p>There's no going back, we'll unfortunately never write code by hand again. This is sad as I have spent a considerable amount of my life learning how to write good code and how to debug it even better, but all of that is now moot.</p>
+<p>What remains then?</p>
+<p>Human communication, decision making and judgement. I constantly remind myself that 95% of stuff on X and other social media platforms is incorrect, though the remaining 5% is useful and revolutionary. Consider agent swarms for example. Fantastic for closed problems where solutions can be verified easily. Feature work that requires a lot of decision making and judgement? Single threaded work still wins out there in terms of both attention and cost.</p>
+<figure><img src="/blog/assets/theres-no-going-back/developer-judgement.png" alt="Example of human judgement still being important" loading="lazy" /><figcaption>Example of human judgement still being important</figcaption></figure>
+<p>They say focus on being a more complete software engineer. You know, before software became a thing, most engineers weren't translating spec to code. I was recently reading <em>The Idea Factory</em>, and engineers at Bell Labs were very different from what I have seen at most SWE places. The work they did laid the foundation of our world today. They were talking to business, customers and figuring out how to solve a problem within the constraints while also being super ambitious. That's engineering at its core, and requires a lot of human interaction still, which won't really change. For anyone thinking product or sales people can do an engineer's job: Good luck with that!</p>
+<h2 id="conclusion">Conclusion <a class="h-anchor" href="#conclusion" aria-label="Link to this section">#</a></h2>
+<p>Agents of today are ridiculously capable. Good models + harnesses are capable of executing anything you can think of in the digital space, and all priors have to be questioned. If in 2025 you thought something was not doable, or would take too much time, try again. Might not be the same result this time.</p>
+<p>What they do need though, is verification and occasional human judgement. Agents currently make a lot of mistakes in long-horizon work, and verification engineering is a really important topic since we can't review the current output volumes, so you start asking for proofs. There's still work to be done, it's just more ambiguous now.</p>
+    </article>
+    <hr />
+    <nav class="post-nav" aria-label="Adjacent articles">
+        <div class="post-nav-prev"><span class="post-nav-label">&larr; Older</span><a href="/blog/android-dev-summit-2026/">Android Dev Summit 2026</a></div>
+        <div class="post-nav-next"></div>
+    </nav>
+    <footer class="post-footer">
+        <a href="/blog/">&larr; All articles</a> &middot; <a href="/blog/theres-no-going-back/index.md">View as Markdown</a> &middot; <a href="/blog/feed.xml">RSS</a>
+    </footer>
+</body>
+</html>
