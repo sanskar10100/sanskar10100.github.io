@@ -459,6 +459,7 @@ function buildPostPage(post, prevPost, nextPost) {
         sameAs: [
           'https://github.com/sanskar10100',
           'https://linkedin.com/in/sanskar10100',
+          'https://x.com/sanskar10100',
           'https://g.dev/sanskar10100',
         ],
       },
