@@ -1,6 +1,12 @@
 # https://www.robotstxt.org/robotstxt.html
+User-agent: Googlebot
+Disallow: /blog/backup/
+Disallow: /blog/posts/
+Disallow: /blog/*/index.md
+
 User-agent: *
 Disallow: /blog/backup/
+Disallow: /blog/posts/
 
 Sitemap: https://sanskar10100.dev/sitemap.xml
 
